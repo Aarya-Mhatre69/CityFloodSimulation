@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { SHADOW_LAYER } from "./shadows";
 import { GLSL_COMMON, U } from "./env";
 import { fetchBuildings, type CityManifest, type ChunkRef } from "./data/source";
 import { WorkerPool, type WorkerLike } from "./workerPool";
@@ -81,6 +82,7 @@ export function createBuildingMaterial(windows: boolean): THREE.ShaderMaterial {
         // ground-contact darkening and tall-wall gradient (cheap fake AO)
         float ao = wall ? mix(0.62, 1.0, smoothstep(-2.0, 6.0, v)) : 1.0;
         vec3 albedo = mix(base, vec3(0.03, 0.05, 0.08), glass * 0.75) * ao;
+        gSun = sunShadow(vW, n);
         vec3 col = lightLambert(n, albedo);
         // glass catches a little sky
         col += glass * skyColor(reflect(normalize(vW - cameraPosition), n)) * 0.12;
@@ -164,7 +166,7 @@ export class BuildingManager {
       g.setDrawRange(0, r.lod[0]);
       const mesh = new THREE.Mesh(g, this.material);
       mesh.position.set(s.minE, 0, -s.minN);
-      mesh.matrixAutoUpdate = false; mesh.updateMatrix();
+      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.layers.enable(SHADOW_LAYER);
       s.mesh = mesh; s.lodCounts = r.lod; s.lod = 0; s.state = "ready"; s.buildings = r.count;
       this.group.add(mesh);
     } catch (err) {

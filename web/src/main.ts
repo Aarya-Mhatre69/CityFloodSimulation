@@ -4,10 +4,11 @@ import { cityIdFromUrl, loadManifest, type CityManifest } from "./data/source";
 import { loadHeightfield, sampleHF, lonLatToLocal, type Heightfield } from "./data/heightfield";
 import { PRESETS, setHour, U } from "./env";
 import { createSky } from "./sky";
+import { SunShadow } from "./shadows";
 import { buildTerrain, type TerrainHandle } from "./terrain";
 import { BuildingManager } from "./buildings";
 import { CameraRig } from "./camera";
-import { SETTINGS, TIERS, autoPrefFresh, fitPixelRatio, gpuString, loadPref, probeGpu, savePref, stepDown, type Tier } from "./quality";
+import { SETTINGS, SOFTWARE_RE, TIERS, autoPrefFresh, fitPixelRatio, gpuString, loadPref, probeGpu, savePref, stepDown, type Tier } from "./quality";
 import { Bench, FrameStats, downloadJson } from "./stats";
 import { Loading, renderAbout, $ } from "./ui";
 import { setupFlood, type FloodBoot } from "./sim/boot"; // FLOOD-SCENARIO HOOK (scenario demo, see src/sim/)
@@ -56,6 +57,7 @@ async function main() {
     renderer.info.autoReset = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     const rendererName = gpuString(renderer.getContext());
+    if (SOFTWARE_RE.test(rendererName)) showSoftwareNotice();
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, 1, 3, 60000);
     // MSAA tiers (High/Ultra) render into a 4x multisampled HDR target, then tone-map to the canvas; no context re-creation needed.
@@ -156,9 +158,17 @@ async function main() {
     const qText = () => { qNote.textContent = `${auto ? "Auto picked " : "Using "}${tier}${probeMs != null ? ` (probe ${probeMs.toFixed(0)} ms)` : ""}. ${rendererName}`; };
     qSel.value = auto ? "auto" : tier; qText();
     let rebuilding = false, rebuildTimer = 0;
+    // sun shadows: High (2048 map) and Ultra (4096 map) only; ?shadows=0 turns them off
+    let shadow: SunShadow | null = null;
+    const syncShadow = () => {
+      const want = qs.get("shadows") === "0" ? 0 : tier === "ultra" ? 4096 : tier === "high" ? 2048 : 0;
+      if ((shadow?.size ?? 0) === want) return;
+      shadow?.dispose(); shadow = want ? new SunShadow(want) : null;
+    };
+    syncShadow();
     const applyTier = (t: Tier) => {
       const next = SETTINGS[t];
-      tier = t; Q = next; applySize(true); bm.setQuality(Q, Q.windows); applyHour(Number(tod.value)); qText(); flood?.setTier(t, Q); // FLOOD-SCENARIO HOOK
+      tier = t; Q = next; syncShadow(); applySize(true); bm.setQuality(Q, Q.windows); applyHour(Number(tod.value)); qText(); flood?.setTier(t, Q); // FLOOD-SCENARIO HOOK
       clearTimeout(rebuildTimer);                       // coalesce rapid switches: only the latest target is built
       if (terrain.waterQuality === Q.waterLevel && terrain.stepPx === Q.terrainStepPx) { rebuilding = false; $("notice").hidden = true; return; }
       const nt = $("notice"); rebuilding = true; nt.hidden = false; nt.textContent = "Rebuilding terrain for the new quality tier...";
@@ -194,7 +204,7 @@ async function main() {
     let disposed = false;
     addEventListener("pagehide", (e: PageTransitionEvent) => {      // teardown: release GPU resources, but NOT when the page enters the bfcache
       if (e.persisted) return;
-      disposed = true; bm.dispose(); terrain.dispose(); sky.geometry.dispose(); (sky.material as THREE.Material).dispose(); msaaRT?.dispose(); blitMat.dispose(); renderer.dispose();
+      disposed = true; shadow?.dispose(); bm.dispose(); terrain.dispose(); sky.geometry.dispose(); (sky.material as THREE.Material).dispose(); msaaRT?.dispose(); blitMat.dispose(); renderer.dispose();
     });
     addEventListener("pageshow", (e: PageTransitionEvent) => { if (e.persisted && (disposed || renderer.getContext().isContextLost())) location.reload(); lastT = performance.now(); });
     // frame-time governor: in Auto, sustained slow frames step the tier down (at most once per 10 s)
@@ -224,6 +234,8 @@ async function main() {
       if (now - lastStream > 200) { lastStream = now; bm.update(camera.position); }
       sky.position.copy(camera.position);
       flood?.update(dt, now); // FLOOD-SCENARIO HOOK: runs the sim passes before the per-frame render stats reset
+      if (shadow) { if (rig.mode === "orbit") shadow.update(renderer, scene, rig.target, Math.min(1500, Math.max(300, rig.dist * 0.8)));
+        else shadow.update(renderer, scene, camera.position.clone().addScaledVector(camera.getWorldDirection(v3), 250), 400); }
       renderer.info.reset(); const tr0 = firstFrameDone ? 0 : performance.now();
       if (msaaRT && useMsaa()) { renderer.setRenderTarget(msaaRT); renderer.render(scene, camera); renderer.setRenderTarget(null); const c = renderer.info.render.calls, t = renderer.info.render.triangles; renderer.render(blitScene, blitCam); lastCalls = c; lastTris = t; }
       else { renderer.render(scene, camera); lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles; }
@@ -263,12 +275,20 @@ async function main() {
       requestAnimationFrame(frame); await firstFrame;
     });
     loading.hide();
-    (window as any).__city = { manifest: m, stageMs, tier, renderer: rendererName, totalLoadMs: tFirstFrame, firstRenderMs, view: () => ({ yawDeg: (rig.yaw * 180) / Math.PI, pitchDeg: (rig.pitch * 180) / Math.PI, dist: rig.dist, mode: rig.mode }), ready: true, probeMs, probeRenderer,
+    (window as any).__city = { manifest: m, stageMs, tier, renderer: rendererName, totalLoadMs: tFirstFrame, firstRenderMs, view: () => ({ yawDeg: (rig.yaw * 180) / Math.PI, pitchDeg: (rig.pitch * 180) / Math.PI, dist: rig.dist, mode: rig.mode }), setView: (yawDeg: number, dist: number, pitchDeg: number) => rig.setOrbit(rig.target, dist, yawDeg, pitchDeg, true), ready: true, probeMs, probeRenderer,
       info: () => ({ calls: lastCalls, tris: lastTris, chunks: bm.loaded }) };
     $("gl").focus({ preventScroll: true });
   } catch (err: any) {
     console.error(err); loading.error(`Could not load: ${String(err?.message ?? err)}`);
   }
+}
+
+/** The browser is drawing on the CPU (no usable GPU): the app will be slow whatever the tier, so say why and what helps. */
+function showSoftwareNotice() {
+  const n = document.createElement("div"); n.className = "sw-notice"; n.setAttribute("role", "status");
+  n.textContent = "Your browser is drawing without the graphics card (software rendering), so this will be slow. Turn on hardware acceleration in the browser settings, or update the graphics driver.";
+  const x = document.createElement("button"); x.type = "button"; x.className = "link"; x.textContent = "Dismiss"; x.onclick = () => n.remove();
+  n.append(" ", x); document.body.append(n);
 }
 
 function setupEstBadge(m: CityManifest) {

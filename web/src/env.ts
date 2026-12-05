@@ -16,6 +16,11 @@ export const U = {
   uTime: { value: 0 },
   uSunVis: { value: 1 },
   uEstMode: { value: 1 },
+  // sun shadow map (shadows.ts); uShadowOn = 0 on Lite/Balanced, at night, or before the first pass
+  uShadowMap: { value: null as THREE.Texture | null },
+  uShadowMat: { value: new THREE.Matrix4() },
+  uShadowP: { value: new THREE.Vector3(1 / 2048, 1e-4, 1) }, // texel (uv), depth bias, texel (m)
+  uShadowOn: { value: 0 },
 };
 
 /** 0.98 fog at 0.9*D needs (0.9*D*k)^2 = ln(50) => k = 2.198/D. */
@@ -68,6 +73,18 @@ export function setHour(hour: number, drawDistance: number): void {
 export const GLSL_COMMON = /* glsl */ `
 uniform vec3 uSunDir, uSunColor, uMoonDir, uMoonColor, uAmbSky, uAmbGround, uZenith, uHorizon, uFogColor;
 uniform float uFogDensity, uNight, uTime, uSunVis;
+uniform sampler2D uShadowMap; uniform mat4 uShadowMat; uniform vec3 uShadowP; uniform float uShadowOn;
+float gSun = 1.0; // sun visibility for lightLambert; set with gSun = sunShadow(vW, n)
+float sunShadow(vec3 w, vec3 n){
+  if (uShadowOn < 0.5) return 1.0;
+  vec4 p = uShadowMat * vec4(w + n * uShadowP.z * 1.5, 1.0);
+  vec2 e = min(p.xy, 1.0 - p.xy);
+  if (min(e.x, e.y) <= 0.0) return 1.0;
+  float s = 0.0;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++)
+    s += step(p.z - uShadowP.y, texture2D(uShadowMap, p.xy + vec2(float(i), float(j)) * uShadowP.x).r);
+  return mix(1.0, s / 9.0, smoothstep(0.0, 0.08, min(e.x, e.y))); // fade out at the map edge
+}
 
 vec3 skyColor(vec3 d){
   float up = clamp(d.y, -1.0, 1.0);
@@ -84,7 +101,7 @@ vec3 applyFog(vec3 col, float dist){
 vec3 lightLambert(vec3 n, vec3 albedo){
   float hs = n.y * 0.5 + 0.5;
   vec3 amb = mix(uAmbGround, uAmbSky, hs);
-  vec3 l = amb + uSunColor * max(dot(n, uSunDir), 0.0) + uMoonColor * max(dot(n, uMoonDir), 0.0);
+  vec3 l = amb + uSunColor * gSun * max(dot(n, uSunDir), 0.0) + uMoonColor * max(dot(n, uMoonDir), 0.0);
   return albedo * l;
 }
 float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }

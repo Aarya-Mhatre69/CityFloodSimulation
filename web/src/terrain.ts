@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { SHADOW_LAYER } from "./shadows";
 import { GLSL_COMMON, U } from "./env";
 import { hfExtent, sampleHF, type Heightfield } from "./data/heightfield";
 
@@ -101,6 +102,7 @@ export function buildTerrain(hf: Heightfield, stepPx: number, waterQuality: numb
         float line = 1.0 - min(min(g.x, g.y), 1.0);
         float dist = length(vW - cameraPosition);
         c += vec3(0.03, 0.035, 0.04) * line * (1.0 - smoothstep(400.0, 2500.0, dist)) * step(0.0, h);
+        gSun = sunShadow(vW, n);
         vec3 col = lightLambert(n, c);
         col = applyFog(col, dist);
         gl_FragColor = vec4(col, 1.0);
@@ -108,7 +110,7 @@ export function buildTerrain(hf: Heightfield, stepPx: number, waterQuality: numb
         #include <colorspace_fragment>
       }`,
   });
-  const terrain = new THREE.Mesh(geo, tmat);
+  const terrain = new THREE.Mesh(geo, tmat); terrain.layers.enable(SHADOW_LAYER);
 
   const wmat = new THREE.ShaderMaterial({
     uniforms: { ...U, uHeightTex: { value: tex }, uExt: ext, uWaterY },

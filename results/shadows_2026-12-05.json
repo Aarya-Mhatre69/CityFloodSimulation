@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-05",
+  "what": "Cost of sun shadows (src/shadows.ts) on the High tier: same 20 s ?bench=1 orbit with and without ?shadows=0",
+  "tool": "web/scripts/bench-headless.mjs, vite preview of the production build, 1280x720",
+  "machine": "Windows 11, i5-13420H, RTX 4050 Laptop; a GNN training job was running at the same time",
+  "high_shadows_on":  { "frame_ms_p50": 6.9, "frame_ms_p99": 7.3, "fps_avg": 143.9, "raw": "results/_runs_shadows/high_shadows_on.json" },
+  "high_shadows_off": { "frame_ms_p50": 6.9, "frame_ms_p99": 7.2, "fps_avg": 144.0, "raw": "results/_runs_shadows/high_shadows_off.json" },
+  "conclusion": "No measurable difference on this GPU: both runs are capped by the 144 Hz display. The cost on weaker GPUs is unmeasured, which is why shadows are only on High and Ultra."
+}

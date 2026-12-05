@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-05",
+ "tool": "web/scripts/bench-headless.mjs --profile <p>, vite preview of the production build, ?bench=1 20 s orbit, Auto tier",
+ "machine": "Windows 11, i5-13420H (12 logical cores), RTX 4050 Laptop",
+ "concurrent_load": "3 GNN training processes (3 torch threads each) were running during both runs; CPU-bound numbers are pessimistic",
+ "runs": {
+  "swiftshader_auto": {
+   "profile": "software GPU (ANGLE SwiftShader)",
+   "tier_auto_chose": "lite",
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "first_frame_ms": 4111,
+   "frame_ms": {
+    "avg": 143.0,
+    "p50": 145.6,
+    "p95": 201.2,
+    "p99": 249.8,
+    "max": 256.7,
+    "min": 83.2
+   },
+   "fps_avg": 7.0,
+   "frames_over_33ms": 139,
+   "triangles_p50": 103791,
+   "chunks": "34/41",
+   "console_issues": 0,
+   "caveat": "No GPU at all: a floor, far slower than any integrated GPU. Not an iGPU measurement.",
+   "raw": "results/_runs_devices/swiftshader_auto.json"
+  },
+  "mobile_emul_auto": {
+   "profile": "phone emulation: 390x844 @3x, touch, mobile UA, 4x CPU throttle",
+   "tier_auto_chose": "balanced",
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 3,
+   "first_frame_ms": 5243,
+   "frame_ms": {
+    "avg": 15.6,
+    "p50": 13.9,
+    "p95": 21,
+    "p99": 27.9,
+    "max": 180.5,
+    "min": 6.2
+   },
+   "fps_avg": 64.1,
+   "frames_over_33ms": 9,
+   "triangles_p50": 110458,
+   "chunks": "41/41",
+   "console_issues": 0,
+   "caveat": "GPU is still the RTX 4050, so this is NOT a phone measurement: it checks layout, tier choice and CPU-side load cost.",
+   "raw": "results/_runs_devices/mobile_emul_auto.json"
+  }
+ },
+ "still_unmeasured": "A real phone and a real integrated GPU (Intel Iris Xe / AMD Radeon iGPU)."
+}

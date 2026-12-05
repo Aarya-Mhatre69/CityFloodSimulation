@@ -137,3 +137,5 @@ select option { background: #11151b; }
   body .flood-btn, body .flood-ctrl select { min-height: 44px; }
   body #tod, body .flood-row input[type="range"] { min-height: 32px; }
 }
+.sw-notice { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 30; max-width: min(560px, calc(100vw - 32px));
+  padding: 8px 12px; border-radius: 10px; background: rgba(120, 60, 20, 0.92); color: #fff; font-size: 13px; line-height: 1.4; }
