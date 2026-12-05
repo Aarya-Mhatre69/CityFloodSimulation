@@ -67,8 +67,15 @@ How we test it: automatic tests check that a basin fills to the right level, tha
 simulation stays stable (`npm test`). In the browser, `window.__flood.selfTest()` checks the graphics-card version
 against the plain version on the real terrain.
 
-**Sharing results:** `window.__flood.exportResult()` saves the current water depths in the **FloodResult** format shared
-with the FloodSense project, so results from different sources can be compared in one format.
+**Data source box** (in the flood panel): the water on screen can come from three places, all in the **FloodResult**
+format shared with FloodSense:
+* the live simulation (default);
+* **Open FloodResult file**: e.g. one you saved earlier with **Save current water**; press Play to keep simulating from it;
+* **Ask FloodSense API**: asks the FloodSense model for this city. FloodSense has no Navi Mumbai drainage data yet, so it
+  answers "no network for this city", and nothing is drawn. Results made for another place are always refused, so nothing
+  is shown in the wrong spot.
+The banner always says where the water came from (scenario, model status, synthetic or not, calibrated or not).
+In development, `/api` is forwarded to the FloodSense API (`FLOODSENSE_API`, default `http://localhost:8000`).
 
 **Not FloodSense:** the flood demo does not use the FloodSense neural network. That model was trained on a made-up
 drainage network and has no Mumbai drain data.
@@ -93,7 +100,7 @@ Tests: `python -m pytest tests/pipeline -q`, and in `web/`: `npm test && npm run
 * A flood model checked against real events.
 * Shadows.
 * Testing on phones and laptops with built-in graphics.
-* Showing FloodSense results inside the 3D view.
+* FloodSense results for this city (needs a real drainage network first).
 * Going live (see `docs/RELEASE_CHECKLIST.md`).
 
 ## More docs

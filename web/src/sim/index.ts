@@ -9,12 +9,13 @@ import { GpuSolver, floatTargetsSupported } from "./gpuSolver";
 import { applyBuildings, gridFromHeightfield, type SimGrid } from "./grid";
 import type { Heightfield } from "../data/heightfield";
 import { createHud, type Hud } from "./hud";
-import { CLOUDBURST_TOTAL_MM, cflDt, DEFAULTS, FLOOD_THRESHOLD_M, MM_H, rainAt, type RainMode, type Scenario } from "./params";
+import { CLOUDBURST_TOTAL_MM, cflDt, DEFAULTS, DEPTH_STOPS, FLOOD_THRESHOLD_M, MM_H, rainAt, type RainMode, type Scenario } from "./params";
 import { createRain, type RainHandle } from "./rainFx";
 import { RainAudio } from "./audio";
 import { createWaterMesh, type WaterHandle } from "./waterMesh";
 import { applyWeather } from "./weather";
-import { scenarioToFloodResult, type FloodResult } from "../contract/floodresult";
+import { gridDepthOnSim, nodesOnMap, placementError, provenanceLabel, scenarioToFloodResult, type FloodResult } from "../contract/floodresult";
+import { downloadResult, fetchApiResult, readResultFile } from "./source";
 
 export interface FloodDeps {
   renderer: THREE.WebGLRenderer; scene: THREE.Scene;
@@ -58,20 +59,82 @@ export function createFlood(deps: FloodDeps): FloodApi {
   let simTime = 0, budget = 0, hCfl = 0.5, lagging = false, rainTime = 0;
   let weatherCur = 0, weatherApplied = 0;
   let statsMeta = { rainCumM: 0, initialM: 0 };
+  let external: FloodResult | null = null, markers: THREE.InstancedMesh | null = null;
   let lastStats = 0, lastHud = 0, stats: SimStats | null = null, statsMs = 0, stepCpuMs = 0, stepsLastFrame = 0, lastDt = 0;
   let stepsTotal = 0;
   const audio = new RainAudio();
   const hud: Hud = createHud(deps.root, deps.btn, {
     onEnable: (on) => void api.setEnabled(on),
-    onPlay: (p) => { playing = p; },
-    onReset: () => resetSim(),
+    onPlay: (p) => { playing = p; if (p && external) { clearExternal(); hud.setStatus("Simulation continued from the loaded water (now an uncalibrated scenario again)."); } },
+    onReset: () => { clearExternal(); resetSim(); },
     onTimeScale: (x) => { timeScale = x; },
     onMode: (m: RainMode) => { scn.mode = m; resetSim(); },
     onRain: (v) => { scn.rainMmH = v; }, onDrain: (v) => { scn.drainMmH = v; },
     onTide: (v) => { scn.tideM = v; applyTide(); },
     onRainFx: (on) => { rainFxOn = on; },
     onSound: (on) => { soundOn = on; if (on) audio.start(); else audio.stop(); },
+    onOpenFile: (f) => void loadExternal(() => readResultFile(f)),
+    onApi: () => void loadExternal(() => fetchApiResult(deps.manifest.id, scn.rainMmH)),
+    onSave: () => { const r = external ?? currentResult(); if (r) downloadResult(r); else hud.setStatus("Nothing to save yet: turn the flood layer on first.", true); },
+    onLive: () => { clearExternal(); resetSim(); playing = true; hud.setPlaying(true); hud.setStatus(""); },
   }, timeScale);
+
+  const mapFrame = () => ({ id: deps.manifest.id, origin: deps.manifest.origin, mPerDeg: deps.manifest.mPerDeg, bbox: deps.manifest.bbox });
+
+  function clearExternal() {
+    external = null; hud.setSource(null);
+    if (markers) { markers.removeFromParent(); markers.geometry.dispose(); (markers.material as THREE.Material).dispose(); markers = null; }
+  }
+
+  /** Validate, place and draw a FloodResult. Grids replace the water; nodes become depth-coloured markers. */
+  async function loadExternal(get: () => Promise<FloodResult>) {
+    hud.setStatus("Loading result...");
+    let r: FloodResult;
+    try { r = await get(); } catch (e) { hud.setStatus(String((e as Error).message ?? e), true); return; }
+    const err = placementError(r, mapFrame());
+    if (err) { hud.setStatus(err, true); return; }
+    if (!enabled || !ready) await api.setEnabled(true);
+    if (!solver || !grid) { hud.setStatus("The flood layer is not available, so the result cannot be drawn.", true); return; }
+    clearExternal();
+    playing = false; hud.setPlaying(false);
+    if (r.geometry.grid) {
+      const { depth, covered } = gridDepthOnSim(r, grid);
+      if (!covered) { hud.setStatus("The result's grid does not overlap this map.", true); return; }
+      solver.loadDepth(depth); simTime = 0; stats = null; lastStats = 0;
+      hud.setStatus(`Loaded ${r.geometry.grid.nx}x${r.geometry.grid.ny} grid (${r.provenance.producer}). Press Play to keep simulating from it.`);
+    } else {
+      resetSim();
+      const p = nodesOnMap(r, mapFrame());
+      if (!p.ids.length) { hud.setStatus("None of the result's nodes fall inside this map.", true); return; }
+      markers = nodeMarkers(p.x, p.y, p.depth); scene.add(markers);
+      hud.setStatus(`Showing ${p.ids.length} nodes from ${r.provenance.producer}${p.dropped ? ` (${p.dropped} outside the map skipped)` : ""}. Column height and colour = flood depth.`);
+    }
+    external = r; hud.setSource({ label: provenanceLabel(r), disclaimer: r.provenance.disclaimer });
+  }
+
+  function nodeMarkers(x: Float32Array, y: Float32Array, depth: Float32Array): THREE.InstancedMesh {
+    const hf = deps.hf, geo = new THREE.CylinderGeometry(5, 5, 1, 10); geo.translate(0, 0.5, 0);
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ toneMapped: false }), x.length);
+    const m4 = new THREE.Matrix4(), col = new THREE.Color(), top = DEPTH_STOPS[DEPTH_STOPS.length - 1];
+    for (let k = 0; k < x.length; k++) {
+      const i = Math.min(hf.w - 1, Math.max(0, Math.round((x[k] - hf.minE) / hf.step))), j = Math.min(hf.h - 1, Math.max(0, Math.round((y[k] - hf.minN) / hf.step)));
+      const ground = hf.data[j * hf.w + i] || 0, d = depth[k];
+      m4.makeScale(1, 4 + d * 30, 1).setPosition(x[k], ground, -y[k]); mesh.setMatrixAt(k, m4);
+      const s = DEPTH_STOPS.find((q) => d <= q.d) ?? top; col.setRGB(s.rgb[0], s.rgb[1], s.rgb[2]); mesh.setColorAt(k, col);
+    }
+    mesh.frustumCulled = false; return mesh;
+  }
+
+  /** The water on screen as a FloodResult (kind "scenario"); null before the sim is ready. */
+  function currentResult(): FloodResult | null {
+    if (!solver || !grid) return null;
+    const mb = solver.massBalance(solver.readStats()); // solver-side totals: statsMeta lags behind fastForward()
+    const hours = Math.max(1, Math.ceil(simTime / 3600));
+    const rainSeries = Array.from({ length: hours }, (_, i) => +rainAt(scn, Math.min(simTime, i * 3600 + 1800)).toFixed(2));
+    return scenarioToFloodResult({ city: deps.manifest.id, originLonLat: deps.manifest.origin, grid, depth: solver.readDepth(), simTimeS: simTime,
+      rainMmHr: rainSeries, rainDtMin: 60, rainSource: scn.mode === "cloudburst" ? "scripted" : "manual", thresholdM: FLOOD_THRESHOLD_M,
+      massBalanceErrPct: +(mb.relative * 100).toFixed(4) });
+  }
 
   const applyTide = () => { if (solver) solver.tide = scn.tideM; const p = deps.seaPlane(); if (p) p.position.y = enabled ? scn.tideM : 0; };
 
@@ -108,7 +171,7 @@ export function createFlood(deps: FloodDeps): FloodApi {
     ready = true; hud.setStatus("");
   }
   function teardown() {
-    ready = false;
+    ready = false; clearExternal(); // a rebuilt grid cannot keep a loaded result
     if (water) { water.mesh.removeFromParent(); water.dispose(); water = null; }
     if (rain) { rain.mesh.removeFromParent(); rain.dispose(); rain = null; }
     solver?.dispose(); solver = null;
@@ -136,7 +199,7 @@ export function createFlood(deps: FloodDeps): FloodApi {
 
     update(dtMs, now) {
       // weather eases toward the current rain intensity; env is refreshed only when it moved noticeably
-      const rainNow = enabled && ready ? rainAt(scn, simTime) : 0;
+      const rainNow = enabled && ready && !external ? rainAt(scn, simTime) : 0;
       const wTarget = enabled && ready && (playing || rainNow > 0) ? Math.min(1, rainNow / 50) : 0;
       weatherCur += (wTarget - weatherCur) * (1 - Math.exp(-dtMs / 1500));
       if (Math.abs(weatherCur - weatherApplied) > 0.015 || (wTarget === 0 && weatherCur < 0.002 && weatherApplied !== 0)) { if (wTarget === 0 && weatherCur < 0.002) weatherCur = 0; deps.refreshEnv(); }
@@ -217,15 +280,8 @@ export function createFlood(deps: FloodDeps): FloodApi {
     },
     CpuSolver, FLOOD_THRESHOLD_M,
     /** Current water depth as a FloodResult v1 (kind "scenario"); null before the sim is ready. Reads the full field (slow). */
-    exportResult(): FloodResult | null {
-      if (!solver || !grid) return null;
-      const s = solver.readStats(), mb = solver.massBalance(s); // solver-side totals: statsMeta lags behind fastForward()
-      const hours = Math.max(1, Math.ceil(simTime / 3600));
-      const rain = Array.from({ length: hours }, (_, i) => +rainAt(scn, Math.min(simTime, i * 3600 + 1800)).toFixed(2));
-      return scenarioToFloodResult({ city: deps.manifest.id, originLonLat: deps.manifest.origin, grid, depth: solver.readDepth(), simTimeS: simTime,
-        rainMmHr: rain, rainDtMin: 60, rainSource: scn.mode === "cloudburst" ? "scripted" : "manual", thresholdM: FLOOD_THRESHOLD_M,
-        massBalanceErrPct: +(mb.relative * 100).toFixed(4) });
-    },
+    exportResult: (): FloodResult | null => currentResult(),
+    loadResult: (r: FloodResult) => loadExternal(async () => r),
     selfTest: async (opts?: any) => (await import("./selftest")).runSelfTest({ renderer, grid: () => grid!, solver: () => solver!, scn, resetSim, setPlaying: (p: boolean) => { playing = p; } }, opts),
   };
 

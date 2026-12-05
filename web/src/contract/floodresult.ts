@@ -115,3 +115,46 @@ export function scenarioToFloodResult(s: ScenarioExportInput): FloodResult {
       max_depth_m: maxD, mass_balance_error_pct: s.massBalanceErrPct ?? null },
   };
 }
+
+// ── Placing a FloodResult on this city's map ─────────────────────────────────
+
+export interface MapFrame { id: string; origin: [number, number]; mPerDeg: [number, number]; bbox: [number, number, number, number] }
+export interface SimGridLike { w: number; h: number; dx: number; minE: number; minN: number; sea?: Uint8Array }
+
+/** Why a result cannot be drawn on this map, or null when it can. Never draw a result for another city. */
+export function placementError(r: FloodResult, map: MapFrame): string | null {
+  if (r.crs.city !== map.id) return `This result is for "${r.crs.city}", not for this map ("${map.id}"). It is not drawn, to avoid showing it in the wrong place.`;
+  if (r.geometry.grid && r.crs.kind !== "local_m") return "Grid results must use the city's local metre frame (crs.kind local_m).";
+  return null;
+}
+
+/** Last time step of a grid result, resampled (nearest cell) onto the simulation grid. Sea and out-of-range cells get 0. */
+export function gridDepthOnSim(r: FloodResult, sim: SimGridLike): { depth: Float32Array; covered: number } {
+  const g = r.geometry.grid!; const all = decodeField(r.fields.depth_m, r.time.steps);
+  const n = g.nx * g.ny, last = all.subarray((r.time.steps - 1) * n, r.time.steps * n);
+  const out = new Float32Array(sim.w * sim.h); let covered = 0;
+  for (let j = 0; j < sim.h; j++) {
+    const sj = Math.floor((sim.minN + j * sim.dx - g.origin_m[1]) / g.cell_m);
+    for (let i = 0; i < sim.w; i++) {
+      const k = j * sim.w + i, si = Math.floor((sim.minE + i * sim.dx - g.origin_m[0]) / g.cell_m);
+      if (si < 0 || sj < 0 || si >= g.nx || sj >= g.ny) continue;
+      covered++;
+      if (sim.sea && sim.sea[k]) continue;
+      const v = last[sj * g.nx + si]; out[k] = Number.isFinite(v) && v > 0 ? v : 0;
+    }
+  }
+  return { depth: out, covered };
+}
+
+/** Node positions in local metres (x east, y north) for the last step, dropping nodes outside the map. */
+export function nodesOnMap(r: FloodResult, map: MapFrame): { x: Float32Array; y: Float32Array; depth: Float32Array; ids: string[]; dropped: number } {
+  const nd = r.geometry.nodes!; const n = nd.ids.length, all = decodeField(r.fields.depth_m, r.time.steps), last = all.subarray((r.time.steps - 1) * n);
+  const [w, s, e, nn] = map.bbox, xs: number[] = [], ys: number[] = [], ds: number[] = [], ids: string[] = []; let dropped = 0;
+  for (let i = 0; i < n; i++) {
+    const [a, b] = nd.coords[i]; let x = a, y = b;
+    if (r.crs.kind === "wgs84") { if (a < w || a > e || b < s || b > nn) { dropped++; continue; } x = (a - map.origin[0]) * map.mPerDeg[0]; y = (b - map.origin[1]) * map.mPerDeg[1]; }
+    else { const W = (e - w) * map.mPerDeg[0], H = (nn - s) * map.mPerDeg[1]; if (x < 0 || y < 0 || x > W || y > H) { dropped++; continue; } }
+    xs.push(x); ys.push(y); ds.push(Math.max(0, last[i] || 0)); ids.push(nd.ids[i]);
+  }
+  return { x: Float32Array.from(xs), y: Float32Array.from(ys), depth: Float32Array.from(ds), ids, dropped };
+}

@@ -34,6 +34,9 @@ const releaseGate = (): Plugin => ({
 export default defineConfig({
   publicDir: "../out",
   plugins: [brHeaders(), csp(), headersFile(), releaseGate()],
+  // /api goes to the FloodSense API in dev and preview (same origin, so CSP connect-src 'self' holds; deploy the same way).
+  server: { proxy: { "/api": { target: process.env.FLOODSENSE_API ?? "http://localhost:8000", changeOrigin: true } } },
+  preview: { proxy: { "/api": { target: process.env.FLOODSENSE_API ?? "http://localhost:8000", changeOrigin: true } } },
   worker: { format: "es" },
   build: { target: "es2022", chunkSizeWarningLimit: 900 },
   test: { environment: "node" },
