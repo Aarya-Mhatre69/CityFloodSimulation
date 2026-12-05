@@ -1,0 +1,49 @@
+citytwin: data attributions and licences
+=======================================
+
+The source code is MIT (see LICENSE). The DATA and the tiles the pipeline derives
+from it are NOT MIT. Engineering reading of the sources' terms, not legal advice;
+re-verify at the URLs below before public release (see docs/data-licences.md).
+
+1. Buildings: OpenStreetMap and Overture Maps
+---------------------------------------------
+  (c) OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits.
+  Written form for display: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits"
+
+  - OpenStreetMap data: Open Database Licence (ODbL) 1.0, https://www.openstreetmap.org/copyright
+  - Overture Maps buildings theme: ODbL; sub-sources include OpenStreetMap and
+    Microsoft ML Buildings (ODbL) and Google Open Buildings and Esri Community Maps
+    (CC BY 4.0). Per-source credits: https://docs.overturemaps.org/attribution/
+    The exact sub-sources and licence strings found in a build are listed in
+    manifest.json (sources[].licence) of that build.
+    Checked 2026-11-23 against https://docs.overturemaps.org/attribution/ : Microsoft
+    Global ML Building Footprints = ODbL; Google Open Buildings = CC BY 4.0; Esri
+    Community Maps contributors = CC BY 4.0. In the Navi Mumbai build Google (7,477
+    footprints) and Microsoft (2,486) are credited by name: "Google Open Buildings",
+    "Microsoft Global ML Building Footprints". KNOWN MISMATCH: the pipeline's manifest
+    currently records Google Open Buildings as ODbL-1.0; that string is wrong versus
+    Overture's page and must be fixed in the pipeline before release.
+  - The building tiles produced by this pipeline (out/<city>/buildings/*) are a
+    Derivative Database / Produced Work of that data and are made available under the
+    ODbL 1.0 (share-alike). The pipeline code that produced them is published in this
+    repository.
+
+2. Terrain: Copernicus DEM GLO-30
+---------------------------------
+  Produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+  Written form for display: "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+
+  - Licence: Copernicus free licence for GLO-30; DOI https://doi.org/10.5270/ESA-c5d3d65
+  - Accessed from the AWS Open Data registry, https://registry.opendata.aws/copernicus-dem
+    (date of access is recorded in manifest.json release_pins.dem_accessed).
+  - MODIFIED DATA: the terrain tiles (out/<city>/terrain/*) are resampled to a
+    regular grid and ground-corrected (low-percentile filter under built-up areas), so
+    they are a modified product. They are not ODbL and are kept in separate files from
+    the building tiles. Redistribution of derived terrain tiles under the full licence
+    text (License-COPDEM-30.pdf) is not yet confirmed [unverified].
+
+3. Third parties
+----------------
+  The pipeline sends one polite Overpass API query per city (descriptive User-Agent, no
+  parallel requests) and reads public S3 buckets anonymously. OSM and Overture data are
+  fetched fresh by the build; they are not stored in this repository.

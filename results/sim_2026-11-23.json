@@ -1,0 +1,1050 @@
+{
+ "date": "2026-11-23T13:09:47.352Z",
+ "what": "Flood scenario demo (src/sim): frame time with the flood layer on vs off per quality tier, solver step cost, numerical validation",
+ "tool": "web/src/sim/tools/sim-bench.mjs (puppeteer-core, Chrome headless=new on the real GPU (ANGLE/D3D11), production build via vite preview), ?bench=1 20 s orbit, flood runs add ?flood=1&fscale=600 (cloudburst plays at 600x during the run)",
+ "machine": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 12,
+  "deviceMemoryGB": 16,
+  "platform": "Win32",
+  "viewport": [
+   1280,
+   720
+  ],
+  "devicePixelRatio": 1,
+  "screen": [
+   800,
+   600
+  ]
+ },
+ "chrome": "Chrome/157.0.8103.79",
+ "displayRefreshCap": "Runs are vsync-limited by the display; fps at the cap shows the refresh rate was held. Frame-time percentiles and p95/p99 are the informative numbers. Other agents/processes were using the same machine, so absolute numbers carry noise.",
+ "tiers": {
+  "balanced": {
+   "flood_off": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 145,
+     "median": 145,
+     "max": 145,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 129.6735890025459,
+     "median": 141.820997808405,
+     "max": 141.820997808405,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 6.900000000001455,
+     "median": 6.900000000001455,
+     "max": 6.900000000001455,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 7.600000000000364,
+     "median": 13.900000000000546,
+     "max": 13.900000000000546,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 13.700000000000728,
+     "median": 20.899999999999636,
+     "max": 20.899999999999636,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 27.800000000000182,
+     "median": 34.70000000000073,
+     "max": 34.70000000000073,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 1,
+     "max": 1,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 26,
+     "median": 26,
+     "max": 26,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 148197,
+     "median": 148276,
+     "max": 148276,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "flood_on": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 143,
+     "median": 145,
+     "max": 145,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 136.60551991615318,
+     "median": 138.9866024203712,
+     "max": 138.9866024203712,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 6.900000000001455,
+     "median": 7,
+     "max": 7,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 7.799999999999272,
+     "median": 13.200000000000728,
+     "max": 13.200000000000728,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 13.900000000001455,
+     "median": 14,
+     "max": 14,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 21.100000000002183,
+     "median": 21.399999999999636,
+     "max": 21.399999999999636,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 0,
+     "max": 0,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 28,
+     "median": 28,
+     "max": 28,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 246501,
+     "median": 246580,
+     "max": 246580,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "floodInfoAtEndOfBench": {
+    "enabled": true,
+    "ready": true,
+    "tier": "balanced",
+    "grid": {
+     "w": 385,
+     "h": 513,
+     "dx": 15.625,
+     "cells": 197505,
+     "landCells": 169939,
+     "seaCells": 27566
+    },
+    "waterStride": 2,
+    "waterTriangles": 98304,
+    "rainSegments": 8000,
+    "buildingsRasterised": 22704,
+    "footprintRasterMs": 674,
+    "timeScale": 600,
+    "simTimeS": 13097.03999999972,
+    "stepsTotal": 11093,
+    "stepsLastFrame": 4,
+    "submitMsLastFrame": 0.2999999523162842,
+    "statsReadbackMs": 11.700000047683716,
+    "lagging": false,
+    "stats": {
+     "floodedCells": 25356,
+     "maxDepth": 6.694950103759766,
+     "storedM": 11203.1393286487,
+     "drainedM": 9608.628146648407,
+     "seaNetM": 954.9778794236481,
+     "peakFloodedCells": 37618,
+     "peakMaxDepth": 6.7768707275390625,
+     "nLand": 169939,
+     "deepCells": 3204
+    },
+    "scenario": {
+     "rainMmH": 60,
+     "drainMmH": 25,
+     "tideM": 0,
+     "manning": 0.04,
+     "mode": "cloudburst"
+    },
+    "floodedKm2": 6.1904296875
+   },
+   "solver": {
+    "gridCells": {
+     "w": 385,
+     "h": 513,
+     "dx": 15.625,
+     "landCells": 169939
+    },
+    "gpuStepMs": {
+     "min": 0.15,
+     "median": 0.20700000047683717,
+     "max": 0.20700000047683717,
+     "n": 2
+    },
+    "parity": [
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.013770818710327148,
+      "rmseDepthM": 0.00018933279809063946,
+      "cpuMaxDepthM": 1.2465405464172363,
+      "gpuMaxDepthM": 1.2445943355560303,
+      "storedVolumeRelDiff": 0.0000012466554707935728,
+      "floodedCellsCpu": 3720,
+      "floodedCellsGpu": 3712,
+      "cpuMassBalanceRel": 4.103031456150058e-8,
+      "cpuStepMs": 147.40199999968212
+     },
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.013770818710327148,
+      "rmseDepthM": 0.00018933279809063946,
+      "cpuMaxDepthM": 1.2465405464172363,
+      "gpuMaxDepthM": 1.2445943355560303,
+      "storedVolumeRelDiff": 0.0000012466554707935728,
+      "floodedCellsCpu": 3720,
+      "floodedCellsGpu": 3712,
+      "cpuMassBalanceRel": 4.103031456150058e-8,
+      "cpuStepMs": 147.24400000015893
+     }
+    ],
+    "massBalance": [
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12600.156249542186,
+      "steps": 9362,
+      "rainVolumeCellM": 21767.1024422657,
+      "storedCellM": 11244.822568382777,
+      "drainedCellM": 9602.630206439644,
+      "seaNetOutflowCellM": 920.23972832039,
+      "residualCellM": 0.5900608771116822,
+      "relativeResidual": 0.000027107920251523557,
+      "floodedKm2End": 6.187744140625,
+      "peakFloodedKm2": 9.37158203125,
+      "peakMaxDepthM": 6.802036285400391,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     },
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12600.156249542186,
+      "steps": 9362,
+      "rainVolumeCellM": 21767.1024422657,
+      "storedCellM": 11244.822568382777,
+      "drainedCellM": 9602.630206439644,
+      "seaNetOutflowCellM": 920.23972832039,
+      "residualCellM": 0.5900608771116822,
+      "relativeResidual": 0.000027107920251523557,
+      "floodedKm2End": 6.187744140625,
+      "peakFloodedKm2": 9.37158203125,
+      "peakMaxDepthM": 6.802036285400391,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     }
+    ]
+   }
+  },
+  "high": {
+   "flood_off": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 145,
+     "median": 145,
+     "max": 145,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 142.4788484225556,
+     "median": 143.18697342838624,
+     "max": 143.18697342838624,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 6.900000000001455,
+     "median": 6.900000000001455,
+     "max": 6.900000000001455,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 7.399999999999636,
+     "median": 7.5,
+     "max": 7.5,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 8,
+     "median": 13.600000000002183,
+     "max": 13.600000000002183,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 14.5,
+     "median": 20.900000000001455,
+     "max": 20.900000000001455,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 0,
+     "max": 0,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 27,
+     "median": 27,
+     "max": 27,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 238995,
+     "median": 238995,
+     "max": 238995,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "flood_on": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 143,
+     "median": 143,
+     "max": 143,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 131.39580201547798,
+     "median": 133.31308068150173,
+     "max": 133.31308068150173,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 7,
+     "median": 7,
+     "max": 7,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 13.799999999999272,
+     "median": 13.899999999999636,
+     "max": 13.899999999999636,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 14.300000000000182,
+     "median": 14.300000000000182,
+     "max": 14.300000000000182,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 27.700000000000728,
+     "median": 27.799999999999272,
+     "max": 27.799999999999272,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 0,
+     "max": 0,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 29,
+     "median": 29,
+     "max": 29,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 632875,
+     "median": 632994,
+     "max": 632994,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "floodInfoAtEndOfBench": {
+    "enabled": true,
+    "ready": true,
+    "tier": "high",
+    "grid": {
+     "w": 385,
+     "h": 513,
+     "dx": 15.625,
+     "cells": 197505,
+     "landCells": 169939,
+     "seaCells": 27566
+    },
+    "waterStride": 1,
+    "waterTriangles": 393216,
+    "rainSegments": 16000,
+    "buildingsRasterised": 22704,
+    "footprintRasterMs": 677,
+    "timeScale": 600,
+    "simTimeS": 12888.90000000087,
+    "stepsTotal": 10893,
+    "stepsLastFrame": 4,
+    "submitMsLastFrame": 0.20000004768371582,
+    "statsReadbackMs": 10.799999952316284,
+    "lagging": false,
+    "stats": {
+     "floodedCells": 25453,
+     "maxDepth": 6.6977667808532715,
+     "storedM": 11228.385018384579,
+     "drainedM": 9583.455273263156,
+     "seaNetM": 954.8567030616105,
+     "peakFloodedCells": 37688,
+     "peakMaxDepth": 6.778115749359131,
+     "nLand": 169939,
+     "deepCells": 3210
+    },
+    "scenario": {
+     "rainMmH": 60,
+     "drainMmH": 25,
+     "tideM": 0,
+     "manning": 0.04,
+     "mode": "cloudburst"
+    },
+    "floodedKm2": 6.214111328125
+   },
+   "solver": {
+    "gridCells": {
+     "w": 385,
+     "h": 513,
+     "dx": 15.625,
+     "landCells": 169939
+    },
+    "gpuStepMs": {
+     "min": 0.16100000023841857,
+     "median": 0.16849999964237214,
+     "max": 0.16849999964237214,
+     "n": 2
+    },
+    "parity": [
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.013770818710327148,
+      "rmseDepthM": 0.00018933279809063946,
+      "cpuMaxDepthM": 1.2465405464172363,
+      "gpuMaxDepthM": 1.2445943355560303,
+      "storedVolumeRelDiff": 0.0000012466554707935728,
+      "floodedCellsCpu": 3720,
+      "floodedCellsGpu": 3712,
+      "cpuMassBalanceRel": 4.103031456150058e-8,
+      "cpuStepMs": 145.95533333301543
+     },
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.013770818710327148,
+      "rmseDepthM": 0.00018933279809063946,
+      "cpuMaxDepthM": 1.2465405464172363,
+      "gpuMaxDepthM": 1.2445943355560303,
+      "storedVolumeRelDiff": 0.0000012466554707935728,
+      "floodedCellsCpu": 3720,
+      "floodedCellsGpu": 3712,
+      "cpuMassBalanceRel": 4.103031456150058e-8,
+      "cpuStepMs": 169.11599999984105
+     }
+    ],
+    "massBalance": [
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12600.156249542186,
+      "steps": 9362,
+      "rainVolumeCellM": 21767.1024422657,
+      "storedCellM": 11244.822568382777,
+      "drainedCellM": 9602.630206439644,
+      "seaNetOutflowCellM": 920.23972832039,
+      "residualCellM": 0.5900608771116822,
+      "relativeResidual": 0.000027107920251523557,
+      "floodedKm2End": 6.187744140625,
+      "peakFloodedKm2": 9.37158203125,
+      "peakMaxDepthM": 6.802036285400391,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     },
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12600.156249542186,
+      "steps": 9362,
+      "rainVolumeCellM": 21767.1024422657,
+      "storedCellM": 11244.822568382777,
+      "drainedCellM": 9602.630206439644,
+      "seaNetOutflowCellM": 920.23972832039,
+      "residualCellM": 0.5900608771116822,
+      "relativeResidual": 0.000027107920251523557,
+      "floodedKm2End": 6.187744140625,
+      "peakFloodedKm2": 9.37158203125,
+      "peakMaxDepthM": 6.802036285400391,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     }
+    ]
+   }
+  },
+  "lite": {
+   "flood_off": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 145,
+     "median": 145,
+     "max": 145,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 134.6315480349566,
+     "median": 137.92335228682387,
+     "max": 137.92335228682387,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 6.900000000001455,
+     "median": 6.900000000001455,
+     "max": 6.900000000001455,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 7.200000000000728,
+     "median": 7.200000000000728,
+     "max": 7.200000000000728,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 20.799999999999272,
+     "median": 20.899999999999636,
+     "max": 20.899999999999636,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 27.899999999999636,
+     "median": 34.79999999999927,
+     "max": 34.79999999999927,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 1,
+     "max": 1,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 19,
+     "median": 19,
+     "max": 19,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 91292,
+     "median": 91392,
+     "max": 91392,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "flood_on": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 145,
+     "median": 145,
+     "max": 145,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 129.01004536616978,
+     "median": 132.20052353635134,
+     "max": 132.20052353635134,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 6.900000000001455,
+     "median": 6.900000000001455,
+     "max": 6.900000000001455,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 13.799999999999272,
+     "median": 14,
+     "max": 14,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 20.80000000000291,
+     "median": 20.90000000000009,
+     "max": 20.90000000000009,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 62.29999999999927,
+     "median": 69.39999999999782,
+     "max": 69.39999999999782,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 21,
+     "median": 21,
+     "max": 21,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 115567,
+     "median": 115567,
+     "max": 115567,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "floodInfoAtEndOfBench": {
+    "enabled": true,
+    "ready": true,
+    "tier": "lite",
+    "grid": {
+     "w": 193,
+     "h": 257,
+     "dx": 31.25,
+     "cells": 49601,
+     "landCells": 42686,
+     "seaCells": 6915
+    },
+    "waterStride": 2,
+    "waterTriangles": 24576,
+    "rainSegments": 3000,
+    "buildingsRasterised": 22704,
+    "footprintRasterMs": 170,
+    "timeScale": 600,
+    "simTimeS": 12933.713241155489,
+    "stepsTotal": 6032,
+    "stepsLastFrame": 2,
+    "submitMsLastFrame": 0.20000004768371582,
+    "statsReadbackMs": 1.5,
+    "lagging": false,
+    "stats": {
+     "floodedCells": 6552,
+     "maxDepth": 5.897803783416748,
+     "storedM": 2778.059739328921,
+     "drainedM": 2433.2096778452396,
+     "seaNetM": 256.79456459358335,
+     "peakFloodedCells": 9494,
+     "peakMaxDepth": 5.928258895874023,
+     "nLand": 42686,
+     "deepCells": 719
+    },
+    "scenario": {
+     "rainMmH": 60,
+     "drainMmH": 25,
+     "tideM": 0,
+     "manning": 0.04,
+     "mode": "cloudburst"
+    },
+    "floodedKm2": 6.3984375
+   },
+   "solver": {
+    "gridCells": {
+     "w": 193,
+     "h": 257,
+     "dx": 31.25,
+     "landCells": 42686
+    },
+    "gpuStepMs": {
+     "min": 0.0425,
+     "median": 0.0525,
+     "max": 0.0525,
+     "n": 2
+    },
+    "parity": [
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.005415484309196472,
+      "rmseDepthM": 0.00016386086456666974,
+      "cpuMaxDepthM": 0.5707770586013794,
+      "gpuMaxDepthM": 0.5713618993759155,
+      "storedVolumeRelDiff": 0.000006461870913215152,
+      "floodedCellsCpu": 496,
+      "floodedCellsGpu": 496,
+      "cpuMassBalanceRel": 3.6302663024395554e-8,
+      "cpuStepMs": 15.829333333174388
+     },
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.005415484309196472,
+      "rmseDepthM": 0.00016386086447827948,
+      "cpuMaxDepthM": 0.5707770586013794,
+      "gpuMaxDepthM": 0.5713618993759155,
+      "storedVolumeRelDiff": 0.000006461873021736578,
+      "floodedCellsCpu": 496,
+      "floodedCellsGpu": 496,
+      "cpuMassBalanceRel": 3.6302663024395554e-8,
+      "cpuStepMs": 21.318666666348776
+     }
+    ],
+    "massBalance": [
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12602.08593810267,
+      "steps": 4525,
+      "rainVolumeCellM": 5468.140327890866,
+      "storedCellM": 2788.1205280479044,
+      "drainedCellM": 2440.33534405753,
+      "seaNetOutflowCellM": 239.65589489229023,
+      "residualCellM": -0.028560893140820554,
+      "relativeResidual": 0.000005223145608597955,
+      "floodedKm2End": 6.4267578125,
+      "peakFloodedKm2": 9.4697265625,
+      "peakMaxDepthM": 5.939220905303955,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     },
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12602.08593810267,
+      "steps": 4525,
+      "rainVolumeCellM": 5468.140327890866,
+      "storedCellM": 2788.1205280479044,
+      "drainedCellM": 2440.33534405753,
+      "seaNetOutflowCellM": 239.65589489229023,
+      "residualCellM": -0.028560893140820554,
+      "relativeResidual": 0.000005223145608597955,
+      "floodedKm2End": 6.4267578125,
+      "peakFloodedKm2": 9.4697265625,
+      "peakMaxDepthM": 5.939220905303955,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     }
+    ]
+   }
+  },
+  "ultra": {
+   "flood_off": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 145,
+     "median": 145,
+     "max": 145,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 143.64193311561732,
+     "median": 144.09936630696657,
+     "max": 144.09936630696657,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 6.900000000001455,
+     "median": 6.900000000001455,
+     "max": 6.900000000001455,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 7.399999999999636,
+     "median": 7.5,
+     "max": 7.5,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 7.799999999999272,
+     "median": 8.099999999999454,
+     "max": 8.099999999999454,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 13.799999999999272,
+     "median": 14.5,
+     "max": 14.5,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 0,
+     "max": 0,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 27,
+     "median": 27,
+     "max": 27,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 565388,
+     "median": 565388,
+     "max": 565388,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "flood_on": {
+    "runs": 2,
+    "allValidVisible": true,
+    "refreshHzEstimate": {
+     "min": 143,
+     "median": 143,
+     "max": 143,
+     "n": 2
+    },
+    "fpsAvg": {
+     "min": 132.15435385580952,
+     "median": 132.40238172391443,
+     "max": 132.40238172391443,
+     "n": 2
+    },
+    "frameMsP50": {
+     "min": 7,
+     "median": 7,
+     "max": 7,
+     "n": 2
+    },
+    "frameMsP95": {
+     "min": 13.799999999999272,
+     "median": 13.800000000001091,
+     "max": 13.800000000001091,
+     "n": 2
+    },
+    "frameMsP99": {
+     "min": 14.399999999999636,
+     "median": 14.400000000000546,
+     "max": 14.400000000000546,
+     "n": 2
+    },
+    "frameMsMax": {
+     "min": 26.399999999999636,
+     "median": 28.100000000000364,
+     "max": 28.100000000000364,
+     "n": 2
+    },
+    "framesOver33ms": {
+     "min": 0,
+     "median": 0,
+     "max": 0,
+     "n": 2
+    },
+    "drawCallsP50": {
+     "min": 29,
+     "median": 29,
+     "max": 29,
+     "n": 2
+    },
+    "trianglesP50": {
+     "min": 959282,
+     "median": 960264,
+     "max": 960264,
+     "n": 2
+    },
+    "consoleIssues": []
+   },
+   "floodInfoAtEndOfBench": {
+    "enabled": true,
+    "ready": true,
+    "tier": "ultra",
+    "grid": {
+     "w": 385,
+     "h": 513,
+     "dx": 15.625,
+     "cells": 197505,
+     "landCells": 169939,
+     "seaCells": 27566
+    },
+    "waterStride": 1,
+    "waterTriangles": 393216,
+    "rainSegments": 28000,
+    "buildingsRasterised": 22704,
+    "footprintRasterMs": 720,
+    "timeScale": 600,
+    "simTimeS": 13100.700000000004,
+    "stepsTotal": 11043,
+    "stepsLastFrame": 4,
+    "submitMsLastFrame": 0.10000002384185791,
+    "statsReadbackMs": 12.200000047683716,
+    "lagging": false,
+    "stats": {
+     "floodedCells": 25349,
+     "maxDepth": 6.683274269104004,
+     "storedM": 11200.640926939726,
+     "drainedM": 9611.293973848224,
+     "seaNetM": 955.0390793979168,
+     "peakFloodedCells": 37602,
+     "peakMaxDepth": 6.765456676483154,
+     "nLand": 169939,
+     "deepCells": 3204
+    },
+    "scenario": {
+     "rainMmH": 60,
+     "drainMmH": 25,
+     "tideM": 0,
+     "manning": 0.04,
+     "mode": "cloudburst"
+    },
+    "floodedKm2": 6.188720703125
+   },
+   "solver": {
+    "gridCells": {
+     "w": 385,
+     "h": 513,
+     "dx": 15.625,
+     "landCells": 169939
+    },
+    "gpuStepMs": {
+     "min": 0.14450000047683717,
+     "median": 0.16399999976158142,
+     "max": 0.16399999976158142,
+     "n": 2
+    },
+    "parity": [
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.013770818710327148,
+      "rmseDepthM": 0.00018933279809063946,
+      "cpuMaxDepthM": 1.2465405464172363,
+      "gpuMaxDepthM": 1.2445943355560303,
+      "storedVolumeRelDiff": 0.0000012466554707935728,
+      "floodedCellsCpu": 3720,
+      "floodedCellsGpu": 3712,
+      "cpuMassBalanceRel": 4.103031456150058e-8,
+      "cpuStepMs": 147.07333333333332
+     },
+     {
+      "steps": 150,
+      "dt": 2,
+      "rainMmH": 150,
+      "drainMmH": 10,
+      "tideM": 0.5,
+      "simSeconds": 300,
+      "maxAbsDepthDiffM": 0.013770818710327148,
+      "rmseDepthM": 0.00018933279809063946,
+      "cpuMaxDepthM": 1.2465405464172363,
+      "gpuMaxDepthM": 1.2445943355560303,
+      "storedVolumeRelDiff": 0.0000012466554707935728,
+      "floodedCellsCpu": 3720,
+      "floodedCellsGpu": 3712,
+      "cpuMassBalanceRel": 4.103031456150058e-8,
+      "cpuStepMs": 379.82599999984103
+     }
+    ],
+    "massBalance": [
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12600.156249542186,
+      "steps": 9362,
+      "rainVolumeCellM": 21767.1024422657,
+      "storedCellM": 11244.822568382777,
+      "drainedCellM": 9602.630206439644,
+      "seaNetOutflowCellM": 920.23972832039,
+      "residualCellM": 0.5900608771116822,
+      "relativeResidual": 0.000027107920251523557,
+      "floodedKm2End": 6.187744140625,
+      "peakFloodedKm2": 9.37158203125,
+      "peakMaxDepthM": 6.802036285400391,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     },
+     {
+      "scenario": "cloudburst script, drain 25 mm/h, tide 0 -> +1.0 m (1-2 h) -> +0.2 m",
+      "simSeconds": 12600.156249542186,
+      "steps": 9362,
+      "rainVolumeCellM": 21767.1024422657,
+      "storedCellM": 11244.822568382777,
+      "drainedCellM": 9602.630206439644,
+      "seaNetOutflowCellM": 920.23972832039,
+      "residualCellM": 0.5900608771116822,
+      "relativeResidual": 0.000027107920251523557,
+      "floodedKm2End": 6.187744140625,
+      "peakFloodedKm2": 9.37158203125,
+      "peakMaxDepthM": 6.802036285400391,
+      "note": "float32 GPU accumulation; identity stored + drained + net sea outflow = rain * landCells (cells x metres)"
+     }
+    ]
+   }
+  }
+ },
+ "validation": {
+  "date": "2026-11-23T12:34:17.609Z",
+  "damBreakFlatBed": {
+   "grid": "41x41, dx 5 m, 4 m column on 12 of 41 columns, 600 s",
+   "initialMaxDepthM": 4,
+   "cflAlpha07": {
+    "worstDepthM": 4,
+    "nan": false,
+    "negative": false,
+    "massRel": 3.184716224791558e-8,
+    "steps": 429,
+    "finalDt": null
+   },
+   "fixedDt2s_about4xCfl": {
+    "worstDepthM": 7.8959550857543945,
+    "nan": false,
+    "negative": false,
+    "massRel": 3.4340437713677323e-7,
+    "steps": 300,
+    "finalDt": 2
+   },
+   "fixedDt6s_about12xCfl": {
+    "worstDepthM": 8.59713363647461,
+    "nan": false,
+    "negative": false,
+    "massRel": 2.447076656430798e-7,
+    "steps": 100,
+    "finalDt": 6
+   }
+  },
+  "massBalanceCpuCoast": {
+   "simSeconds": 9001.244295998853,
+   "steps": 2980,
+   "rainCellM": 72.90685917496864,
+   "storedCellM": 8.914676589192823,
+   "drainedCellM": 29.493928123265505,
+   "seaAndEdgeNetOutflowCellM": 34.493228286504745,
+   "residualCellM": -0.00502617600557187,
+   "relativeResidual": 0.00006893968636763773
+  }
+ }
+}

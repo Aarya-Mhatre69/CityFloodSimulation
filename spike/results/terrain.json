@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-23T01:22:02.163416+05:30",
+  "hardware": {
+    "cpu": "13th Gen Intel i5-13420H",
+    "ram_gb": 15.6,
+    "python": "3.12.10"
+  },
+  "source": "Copernicus DEM GLO-30 (DSM) COG tiles from AWS s3://copernicus-dem-30m (no auth)",
+  "files": [
+    "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif"
+  ],
+  "raw_download_bytes": 59202100,
+  "native_resolution_deg": 0.0002777777777777778,
+  "native_arcsec": 1.0,
+  "approx_m_per_px": {
+    "x": 29.2282986002619,
+    "y": 30.715
+  },
+  "bbox_grid_px": [
+    180,
+    235
+  ],
+  "elevation_m": {
+    "min": -10.96037769317627,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p25": 3.848856210708618,
+    "p50": 7.0576794147491455,
+    "p75": 13.839338302612305,
+    "p95": 40.29966964721679,
+    "p99": 79.9355982208252,
+    "max": 123.2890853881836
+  },
+  "sea_mask": {
+    "rule": "DSM <= 0.5 m",
+    "share_of_bbox": 0.18167848699763595
+  },
+  "dsm_at_building_centroids_m": {
+    "n": 22782,
+    "median": 12.232308321392917,
+    "mean": 15.304552828939428
+  },
+  "dsm_at_random_non_building_points_m": {
+    "n": 17244,
+    "median": 6.451353513597321,
+    "mean": 11.161810213228343
+  },
+  "terrarium_tiles": {
+    "zooms": "9-14",
+    "count": 26,
+    "total_png_bytes": 1387132,
+    "note": "derived from GLO-30 by bilinear resample; DEM native ~30 m so z>=13 is oversampled"
+  }
+}

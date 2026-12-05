@@ -1,0 +1,367 @@
+{
+  "name": "navi_mumbai",
+  "date": "2026-11-23T18:01:32+05:30",
+  "hardware": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "ram_gb": 15.6
+  },
+  "config_bbox": [
+    72.985,
+    19.02,
+    73.035,
+    19.085
+  ],
+  "chunk_m": 1000,
+  "grid": [
+    6,
+    8
+  ],
+  "build_secs_total": 28.16,
+  "stage_secs": {
+    "fetch_secs": 0.22,
+    "read_join_prep_secs": 4.64,
+    "dem_ground_secs": 11.61,
+    "heights_secs": 0.02,
+    "chunks_secs": 4.0,
+    "terrain_secs": 0.95
+  },
+  "release_pins": {
+    "overture": "2026-11-18.0",
+    "osm": "2026-11-22T20:37:19Z",
+    "osm_requested_date": "2026-11-18T00:00:00Z",
+    "osm_pinned": false,
+    "dem": "Copernicus GLO-30 tiles Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif, Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif",
+    "dem_accessed": "2026-11-23",
+    "sha256": {
+      "overture_parquet": "fb79e6365c3fa9df812773261f0239fa4916607bfd6fc5201c8e972babe3e8b7",
+      "osm_json": "c6c814321b283dcfe538d01c5adebb705036dd733f8efc89d1facf0815c45eeb",
+      "dem": {
+        "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif": "b90f91a2b8cd69da327d8c133417d119a44f9880c8bb080114be5d8e9cf3dcdd",
+        "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif": "9e2f952a8d5b1a880382a4e440bd44637c6f0011edf59ca35a4e352c7f4bfceb"
+      }
+    }
+  },
+  "counts": {
+    "overture_features_fetched": 22782,
+    "overture_features_kept": 22714,
+    "bbox_rule": "centroid",
+    "underground_dropped": 0,
+    "features_with_parts": 1,
+    "features_with_min_height": 0,
+    "polygons_after_explode": 22716,
+    "overlap_duplicates_dropped": 12,
+    "buildings_written": 22704,
+    "dropped_degenerate": 0,
+    "rings": 22795,
+    "hole_rings": 91,
+    "buildings_with_holes": 59,
+    "vertices": 115893,
+    "building_chunks": 41,
+    "terrain_chunks": 48,
+    "osm_tagged_elements": 91,
+    "osm_tagged_unusable_geometry": 3,
+    "osm_tagged_matched_to_overture": 91,
+    "overture_height_present": 6,
+    "overture_num_floors_present": 93,
+    "overture_footprint_dataset_counts": {
+      "Google Open Buildings": 7477,
+      "Microsoft ML Buildings": 2486,
+      "OpenStreetMap": 12751
+    },
+    "tag_outliers_dropped": {
+      "overture_height": 0,
+      "osm_height": 0,
+      "overture_levels": 0,
+      "osm_levels": 0,
+      "max_height_m": 850.0,
+      "max_levels": 200
+    }
+  },
+  "height_source_counts": {
+    "osm_height": 0,
+    "osm_levels": 83,
+    "overture": 9,
+    "estimated": 22612
+  },
+  "height_source_shares": {
+    "osm_height": 0.0,
+    "osm_levels": 0.0036557434813248766,
+    "overture": 0.0003964059196617336,
+    "estimated": 0.9959478505990134
+  },
+  "height_calibration": {
+    "n_tagged": 92,
+    "min_tagged": 30,
+    "cv": {
+      "folds": 5,
+      "repeats": 5,
+      "seed": 0,
+      "note": "random k-fold out-of-fold error on tagged buildings (no spatial blocking: tagged buildings cluster, so this is optimistic)"
+    },
+    "selected": "prior_by_footprint_class",
+    "calibrated": false,
+    "candidates_cv": {
+      "constant_median": {
+        "mae_m": 18.565217391304348,
+        "rmse_m": 25.056457989039906,
+        "median_abs_err_m": 12.0,
+        "bias_m": -10.434782608695652
+      },
+      "ln_area": {
+        "mae_m": 19.59484260049764,
+        "rmse_m": 25.008045630380508,
+        "median_abs_err_m": 15.12799479095467,
+        "bias_m": -7.265088222528034
+      },
+      "ln_area_compactness": {
+        "mae_m": 19.7327726145285,
+        "rmse_m": 25.054793240058046,
+        "median_abs_err_m": 15.008891700152763,
+        "bias_m": -7.149223037845642
+      }
+    },
+    "baseline_constant_median_cv": {
+      "mae_m": 18.565217391304348,
+      "rmse_m": 25.056457989039906,
+      "median_abs_err_m": 12.0,
+      "bias_m": -10.434782608695652
+    },
+    "held_out": {
+      "mae_m": 19.59484260049764,
+      "rmse_m": 25.008045630380508,
+      "median_abs_err_m": 15.12799479095467,
+      "bias_m": -7.265088222528034
+    },
+    "improvement_vs_constant_mae_m": -1.0296252091932914,
+    "shows_skill_vs_constant": false,
+    "model": {
+      "kind": "prior_classes",
+      "classes": [
+        {
+          "max_area_m2": 60,
+          "height_m": 3.5
+        },
+        {
+          "max_area_m2": 200,
+          "height_m": 6.0
+        },
+        {
+          "height_m": 9.0
+        }
+      ]
+    },
+    "estimate_clip_m": [
+      2.5,
+      9.0
+    ],
+    "tagged_height_m": {
+      "min": 3.0,
+      "median": 21.0,
+      "max": 84.0
+    },
+    "fit_calibrated": true,
+    "fit_selected": "ln_area",
+    "estimate_mode": {
+      "requested": "auto",
+      "used": "prior",
+      "reason": "fitted model has no held-out skill vs a constant median; tagged median footprint is 5.9x the untagged one (limit 3.0x)",
+      "tagged_to_untagged_median_footprint_ratio": 5.882992461193873,
+      "shows_skill_vs_constant": false
+    },
+    "prior_classes": [
+      {
+        "max_area_m2": 60,
+        "height_m": 3.5
+      },
+      {
+        "max_area_m2": 200,
+        "height_m": 6.0
+      },
+      {
+        "height_m": 9.0
+      }
+    ],
+    "heldout_on_tagged": {
+      "note": "tagged buildings are a biased sample (mostly towers): these errors say the estimators cannot recover tower heights, which is expected; they are NOT the error on the untagged huts. No ground truth exists for those.",
+      "fit_cv_mae_m": 19.59484260049764,
+      "constant_median_cv_mae_m": 18.565217391304348,
+      "prior_mae_m": 23.26086956521739,
+      "flat_mae_m": 25.58695652173913,
+      "tagged_median_m": 21.0
+    },
+    "m_per_level": 3.0,
+    "m_per_level_source": "config_default",
+    "level_height_pairs": 5,
+    "estimates_clipped": 0,
+    "tag_outliers_dropped": {
+      "overture_height": 0,
+      "osm_height": 0,
+      "overture_levels": 0,
+      "osm_levels": 0,
+      "max_height_m": 850.0,
+      "max_levels": 200
+    },
+    "tagged_median_footprint_m2": 526.6893715283225,
+    "untagged_median_footprint_m2": 89.52745987735602,
+    "heights_clamped_to_uint16": 0,
+    "estimated_height_m": {
+      "n": 22612,
+      "mean": 5.855541305501504,
+      "min": 3.5,
+      "p5": 3.5,
+      "p25": 3.5,
+      "p50": 6.0,
+      "p75": 9.0,
+      "p95": 9.0,
+      "p99": 9.0,
+      "max": 9.0
+    },
+    "caveat": "Heights of untagged buildings are ESTIMATES (height_source=estimated). Tagged buildings are few and skew to larger towers, so a model fitted on them would paint every hut as a tower; when it shows no held-out skill a footprint-class prior is used instead (see estimate_mode). No ground truth exists for the untagged buildings."
+  },
+  "ground_correction": {
+    "method": "low-percentile of the DSM in a window, applied only on built-up DEM pixels; water/void pixels are excluded from the window; building base = median of that surface under the footprint (vertices + representative point)",
+    "mode": "footprint_percentile",
+    "percentile": 10,
+    "window_px": 3,
+    "coverage_threshold": 0.2,
+    "water_max_m": 0.0,
+    "dem_pixels": 122472,
+    "built_up_pixels": 10628,
+    "built_up_share": 0.0867790188777843,
+    "water_or_void_pixels": 40670,
+    "water_or_void_share": 0.3320759030635574,
+    "dem_nodata_set_to_zero_px": 0,
+    "dem_nodata_interpolated_px": 0,
+    "dem_nodata_filled_px": 0,
+    "dsm_minus_ground_at_buildings_m": {
+      "n": 22704,
+      "mean": 2.536312145120563,
+      "min": 0.0,
+      "p5": 0.0,
+      "p25": 0.7141146580774937,
+      "p50": 1.9636959460266636,
+      "p75": 3.541259806713507,
+      "p95": 6.963707633498795,
+      "p99": 13.089180867584124,
+      "max": 30.57863756323922
+    },
+    "coastal_buildings": 222,
+    "dsm_minus_ground_coastal_buildings_m": {
+      "n": 222,
+      "mean": 1.2748203492850974,
+      "min": 0.0,
+      "p5": 0.0,
+      "p25": 0.0,
+      "p50": 0.39875603716525587,
+      "p75": 1.7436776366477467,
+      "p95": 4.851012217713473,
+      "p99": 9.213051800285227,
+      "max": 12.631813121134128
+    },
+    "dsm_minus_ground_inland_buildings_m": {
+      "n": 22482,
+      "mean": 2.5487688295203252,
+      "min": 0.0,
+      "p5": 0.0,
+      "p25": 0.7275646058274106,
+      "p50": 1.9740308259354942,
+      "p75": 3.551138529227055,
+      "p95": 6.971008578723063,
+      "p99": 13.17535673597942,
+      "max": 30.57863756323922
+    },
+    "share_buildings_lowered_over_1m": 0.6939746300211417,
+    "share_buildings_lowered_over_3m": 0.32179351656095845,
+    "median_shift_m_by_percentile": {
+      "5": 2.3819493083821928,
+      "10": 1.9636959460266636,
+      "25": 1.1384553705537073,
+      "50": 0.2498970782168577
+    },
+    "raw_dsm_at_buildings_m": {
+      "n": 22704,
+      "mean": 15.271760178612235,
+      "min": -1.6139720940101774,
+      "p5": 5.217939769154492,
+      "p25": 8.29674435104573,
+      "p50": 12.204634489774204,
+      "p75": 18.24343690161575,
+      "p95": 35.37427926881199,
+      "p99": 52.51198248602838,
+      "max": 90.55856313637952
+    },
+    "corrected_ground_at_buildings_m": {
+      "n": 22704,
+      "mean": 12.735448033491673,
+      "min": -1.6139720940101774,
+      "p5": 4.3003460924764,
+      "p25": 6.22019447917672,
+      "p50": 9.457441042138003,
+      "p75": 15.67538381548256,
+      "p95": 31.863101242689925,
+      "p99": 51.208147597687905,
+      "max": 90.55856313637952
+    },
+    "validated_against_dtm": false,
+    "flood_use_gate": "NOT validated against a DTM or survey benchmarks: do not present flood depths from this ground as accurate",
+    "caveat": "No ground-truth DTM in the pipeline: this measures how much the correction moves the surface, not its accuracy. At 30 m a pixel mixes roofs, trees and ground; a low percentile reduces the bias, it is not a bare-earth DTM."
+  },
+  "bytes": {
+    "buildings_raw": 669628,
+    "buildings_brotli": 332572,
+    "terrain_raw": 406464,
+    "terrain_brotli": 164457,
+    "buildings_brotli_per_building": 14.648167723749118,
+    "manifest": 28504,
+    "overture_parquet": 3428273,
+    "osm_json": 84455,
+    "dem_tifs": 59202100
+  },
+  "fetch": {
+    "overture": {
+      "source": "overture",
+      "release": "2026-11-18.0",
+      "theme": "buildings",
+      "type": "building",
+      "bbox": [
+        72.985,
+        19.02,
+        73.035,
+        19.085
+      ],
+      "rule": "bbox-overlap (intersect) at fetch; centroid filter applied in build",
+      "rows": 22782,
+      "bytes": 3428273,
+      "secs": 48.89,
+      "sha256": "fb79e6365c3fa9df812773261f0239fa4916607bfd6fc5201c8e972babe3e8b7"
+    },
+    "osm": {
+      "source": "osm-overpass",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:180][date:\"2026-11-18T00:00:00Z\"];(way[\"building\"][\"height\"](19.02,72.985,19.085,73.035);way[\"building\"][\"building:levels\"](19.02,72.985,19.085,73.035);relation[\"building\"][\"height\"](19.02,72.985,19.085,73.035);relation[\"building\"][\"building:levels\"](19.02,72.985,19.085,73.035););out tags geom;",
+      "requested_date_pin": "2026-11-18T00:00:00Z",
+      "osm_base_timestamp": "2026-11-22T20:37:19Z",
+      "elements": 94,
+      "bytes": 84455,
+      "secs": 81.6,
+      "user_agent": "citytwin (student project; https://github.com/<placeholder>)",
+      "sha256": "c6c814321b283dcfe538d01c5adebb705036dd733f8efc89d1facf0815c45eeb"
+    },
+    "dem": {
+      "files": [
+        "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif",
+        "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif"
+      ],
+      "missing_tiles": [],
+      "bytes": 59202100,
+      "sha256": {
+        "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif": "b90f91a2b8cd69da327d8c133417d119a44f9880c8bb080114be5d8e9cf3dcdd",
+        "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif": "9e2f952a8d5b1a880382a4e440bd44637c6f0011edf59ca35a4e352c7f4bfceb"
+      },
+      "secs": 0.21
+    }
+  }
+}

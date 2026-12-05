@@ -1,0 +1,33 @@
+/* Flood scenario demo styles. Uses the app's CSS variables (style.css). */
+.flood-toggle { position: fixed; top: var(--pad); right: calc(var(--pad) + 98px); z-index: 56; padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--glass); backdrop-filter: blur(10px); cursor: pointer; }
+.flood-toggle.on { border-color: rgba(230, 184, 92, 0.7); }
+.flood-toggle[aria-expanded="true"] { border-color: rgba(227, 165, 106, 0.55); }
+.flood-banner { position: fixed; top: var(--pad); left: 50%; transform: translateX(-50%); z-index: 58; padding: 6px 14px; border: 1px solid rgba(230, 184, 92, 0.7); border-radius: 99px; background: rgba(28, 20, 4, 0.82); color: #f3d68a; font: 600 11.5px/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.flood-panel { position: fixed; left: var(--pad); top: 188px; width: 296px; z-index: 54; max-height: calc(100dvh - 188px - var(--stack-h, 210px) - 12px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass); backdrop-filter: blur(14px); display: grid; gap: 10px; }
+.flood-head h2 { font: 500 10.5px var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.flood-warn { margin: 0; color: #f3d68a; font-size: 11.5px; }
+.flood-status { margin: 0; font-size: 11.5px; color: var(--dim); } .flood-status.err { color: #f08a7a; }
+.flood-ctrl { display: grid; grid-template-columns: 1fr 1fr 78px; gap: 6px; }
+.flood-btn { padding: 7px 0; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.05); cursor: pointer; }
+.flood-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.flood-panel .seg button { font-size: 12px; }
+.flood-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.flood-row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 24px; }
+.flood-lab { display: flex; gap: 6px; align-items: baseline; color: var(--ink); }
+.flood-tag { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #f3d68a; border: 1px solid rgba(230, 184, 92, 0.45); border-radius: 99px; padding: 0 6px; }
+.flood-row output { font-variant-numeric: tabular-nums; color: var(--dim); }
+.flood-fx { display: flex; gap: 14px; flex-wrap: wrap; }
+.flood-readouts { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12px; }
+.flood-readouts dt { color: var(--dim); } .flood-readouts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.flood-legend { display: grid; gap: 3px; font-size: 11px; }
+.flood-leg-t { color: var(--dim); }
+.flood-ramp { display: block; height: 10px; border-radius: 3px; border: 1px solid var(--line); }
+.flood-ticks { display: flex; justify-content: space-between; color: var(--faint); font-variant-numeric: tabular-nums; }
+.flood-leg-n { color: var(--faint); }
+.flood-det { font-size: 11.5px; color: var(--dim); } .flood-det summary { cursor: pointer; color: var(--ink); }
+.flood-det ul { margin: 6px 0 0; padding-left: 16px; display: grid; gap: 5px; }
+@media (max-width: 720px) {
+  .flood-toggle { right: calc(var(--pad) + 92px); }
+  .flood-banner { top: auto; bottom: calc(var(--stack-h, 210px) + 8px); font-size: 10px; letter-spacing: 0.08em; }
+  .flood-panel { top: auto; left: 0; right: 0; width: auto; bottom: var(--attrib-h, 44px); max-height: 56dvh; border-radius: 16px 16px 0 0; border-width: 1px 0 0; background: rgba(10, 13, 18, 0.94); }
+}

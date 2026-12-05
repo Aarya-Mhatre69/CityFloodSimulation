@@ -1,0 +1,19 @@
+# data and caches
+cache/
+out/
+spike/data/
+spike/web/public/
+spike/web/dist/
+# scratch and run artefacts (derived data, personal paths)
+results/_*
+vite.log
+nul
+# tooling
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+*.parquet
+*.state
+.env

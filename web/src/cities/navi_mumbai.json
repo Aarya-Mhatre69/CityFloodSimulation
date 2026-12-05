@@ -1,0 +1,12 @@
+{
+  "source": "OpenStreetMap (ODbL), queried via Overpass on 2026-11-23; coordinates are the OSM node or way-centre position",
+  "landmarks": [
+    {"name": "Inorbit Mall Vashi", "lat": 19.0655048, "lon": 73.0009522, "osm": "way/353826897"},
+    {"name": "Sanpada Station", "lat": 19.0659856, "lon": 73.0095329, "osm": "way/151769149"},
+    {"name": "APMC Fruit & Vegetable Market", "lat": 19.0754565, "lon": 73.0118132, "osm": "way/48790495"},
+    {"name": "Nerul Railway Station", "lat": 19.0341403, "lon": 73.0196832, "osm": "node/4662975890"},
+    {"name": "Dr. DY Patil Sports Stadium", "lat": 19.0420503, "lon": 73.0267308, "osm": "node/6569571978"},
+    {"name": "Jewel of Navi Mumbai", "lat": 19.0265626, "lon": 73.009436, "osm": "way/371121969"},
+    {"name": "Wonders Park", "lat": 19.0251233, "lon": 73.0259807, "osm": "way/235978553"}
+  ]
+}

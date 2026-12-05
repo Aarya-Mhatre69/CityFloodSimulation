@@ -1,0 +1,634 @@
+{
+  "date": "2026-11-22",
+  "data": "out/navi_mumbai (CTB2/CTT1, manifest v1)",
+  "build_date": "2026-11-23T02:13:31+05:30",
+  "buildings": 22716,
+  "heightSourceShares": {
+    "osm_height": 0,
+    "osm_levels": 0.003741855960556436,
+    "overture": 0.0003961965134706815,
+    "estimated": 0.9958619475259729
+  },
+  "dataBytes": {
+    "buildingsRaw": 670192,
+    "buildingsBr": 346796,
+    "terrainRaw": 406464,
+    "terrainBr": 164706
+  },
+  "bundle": {
+    "index-BfsTFiPX.js": {
+      "raw": 512151,
+      "gzip": 135135,
+      "brotli": 112296
+    },
+    "index-Cl6guXEm.css": {
+      "raw": 9528,
+      "gzip": 3022,
+      "brotli": 2650
+    },
+    "worker-DP6oIo5m.js": {
+      "raw": 10839,
+      "gzip": 4761,
+      "brotli": 4284
+    }
+  },
+  "tool": "web/scripts/bench-headless.mjs, headed Chrome (puppeteer-core), ?bench=1 20 s orbit, 1280x720, 3 repeats per tier",
+  "machine": "Windows 11, i5-13420H, RTX 4050 Laptop; renderer string inside each run file",
+  "displayRefreshCap": "All runs were vsync-limited by the monitor (see refreshHzEstimate). fps at the cap shows the tier holds the refresh rate; it is NOT a measure of GPU headroom.",
+  "tiers": {
+    "lite": {
+      "runs": 3,
+      "allValidVisible": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "refreshHzEstimate": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsAvg": {
+        "min": 75.21803613097859,
+        "median": 110.59723506912327,
+        "max": 120.14778075813554,
+        "n": 3
+      },
+      "fpsP50": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsP95slow": {
+        "min": 120.48192771085394,
+        "median": 120.48192771085394,
+        "max": 120.48192771085394,
+        "n": 3
+      },
+      "frameMsP50": {
+        "min": 8,
+        "median": 8,
+        "max": 8,
+        "n": 3
+      },
+      "frameMsP95": {
+        "min": 8.299999999999272,
+        "median": 8.299999999999272,
+        "max": 8.299999999999272,
+        "n": 3
+      },
+      "frameMsMax": {
+        "min": 511,
+        "median": 519.1999999999998,
+        "max": 519.7999999999993,
+        "n": 3
+      },
+      "framesOver33ms": {
+        "min": 2,
+        "median": 5,
+        "max": 16,
+        "n": 3
+      },
+      "drawCallsP50": {
+        "min": 18,
+        "median": 19,
+        "max": 19,
+        "n": 3
+      },
+      "trianglesDrawnPerFrameP50": {
+        "min": 87876,
+        "median": 91288,
+        "max": 91288,
+        "n": 3
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "maxFrameMs": 511,
+          "framesOver33ms": 2,
+          "framesTotal": 2374,
+          "worstFrames": null,
+          "trianglesP50": 91288,
+          "drawCallsP50": 19
+        },
+        {
+          "run": 2,
+          "maxFrameMs": 519.8,
+          "framesOver33ms": 5,
+          "framesTotal": 2212,
+          "worstFrames": null,
+          "trianglesP50": 87876,
+          "drawCallsP50": 19
+        },
+        {
+          "run": 3,
+          "maxFrameMs": 519.2,
+          "framesOver33ms": 16,
+          "framesTotal": 1486,
+          "worstFrames": null,
+          "trianglesP50": 91288,
+          "drawCallsP50": 18
+        }
+      ],
+      "stallNote": "frameMs max / framesOver33ms are reported per run in perRun; single frames of ~220-520 ms occur in most runs (see stallStudy for the empty-page control).",
+      "buildingsLoaded": {
+        "min": 21577,
+        "median": 21577,
+        "max": 21577,
+        "n": 3
+      },
+      "loadToFirstFrameMs": {
+        "min": 0,
+        "median": 0,
+        "max": 1031.9000000953674,
+        "n": 3
+      },
+      "loadWallClockMs": {
+        "min": 1198,
+        "median": 1457,
+        "max": 1983,
+        "n": 3
+      },
+      "loadStagesMsMedian": {
+        "manifest": 64,
+        "tiles": 148,
+        "mesh": 8,
+        "chunks": 387,
+        "frame": 308
+      },
+      "consoleIssues": []
+    },
+    "balanced": {
+      "runs": 3,
+      "allValidVisible": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "refreshHzEstimate": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsAvg": {
+        "min": 69.7002238034544,
+        "median": 78.75171446936224,
+        "max": 81.57770884045281,
+        "n": 3
+      },
+      "fpsP50": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsP95slow": {
+        "min": 120.48192771084074,
+        "median": 120.48192771085394,
+        "max": 120.48192771085394,
+        "n": 3
+      },
+      "frameMsP50": {
+        "min": 8,
+        "median": 8,
+        "max": 8,
+        "n": 3
+      },
+      "frameMsP95": {
+        "min": 8.299999999999272,
+        "median": 8.299999999999272,
+        "max": 8.300000000000182,
+        "n": 3
+      },
+      "frameMsMax": {
+        "min": 514,
+        "median": 517.0999999999985,
+        "max": 521.2000000000007,
+        "n": 3
+      },
+      "framesOver33ms": {
+        "min": 14,
+        "median": 15,
+        "max": 18,
+        "n": 3
+      },
+      "drawCallsP50": {
+        "min": 25,
+        "median": 26,
+        "max": 26,
+        "n": 3
+      },
+      "trianglesDrawnPerFrameP50": {
+        "min": 148148,
+        "median": 148148,
+        "max": 148435,
+        "n": 3
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "maxFrameMs": 521.2,
+          "framesOver33ms": 14,
+          "framesTotal": 1612,
+          "worstFrames": null,
+          "trianglesP50": 148148,
+          "drawCallsP50": 25
+        },
+        {
+          "run": 2,
+          "maxFrameMs": 514,
+          "framesOver33ms": 15,
+          "framesTotal": 1556,
+          "worstFrames": null,
+          "trianglesP50": 148148,
+          "drawCallsP50": 26
+        },
+        {
+          "run": 3,
+          "maxFrameMs": 517.1,
+          "framesOver33ms": 18,
+          "framesTotal": 1389,
+          "worstFrames": null,
+          "trianglesP50": 148435,
+          "drawCallsP50": 26
+        }
+      ],
+      "stallNote": "frameMs max / framesOver33ms are reported per run in perRun; single frames of ~220-520 ms occur in most runs (see stallStudy for the empty-page control).",
+      "buildingsLoaded": {
+        "min": 22716,
+        "median": 22716,
+        "max": 22716,
+        "n": 3
+      },
+      "loadToFirstFrameMs": {
+        "min": 0,
+        "median": 1075.5,
+        "max": 1826.5999999046326,
+        "n": 3
+      },
+      "loadWallClockMs": {
+        "min": 1273,
+        "median": 1478,
+        "max": 2250,
+        "n": 3
+      },
+      "loadStagesMsMedian": {
+        "manifest": 62,
+        "tiles": 139,
+        "mesh": 11,
+        "chunks": 577,
+        "frame": 315
+      },
+      "consoleIssues": []
+    },
+    "high": {
+      "runs": 3,
+      "allValidVisible": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "refreshHzEstimate": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsAvg": {
+        "min": 78.74972164301477,
+        "median": 88.08253434712618,
+        "max": 126.41245798064072,
+        "n": 3
+      },
+      "fpsP50": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsP95slow": {
+        "min": 120.48192771084074,
+        "median": 120.48192771085394,
+        "max": 120.48192771085394,
+        "n": 3
+      },
+      "frameMsP50": {
+        "min": 8,
+        "median": 8,
+        "max": 8,
+        "n": 3
+      },
+      "frameMsP95": {
+        "min": 8.299999999999272,
+        "median": 8.299999999999272,
+        "max": 8.300000000000182,
+        "n": 3
+      },
+      "frameMsMax": {
+        "min": 8.700000000000728,
+        "median": 514.8999999999978,
+        "max": 520,
+        "n": 3
+      },
+      "framesOver33ms": {
+        "min": 0,
+        "median": 12,
+        "max": 15,
+        "n": 3
+      },
+      "drawCallsP50": {
+        "min": 27,
+        "median": 27,
+        "max": 27,
+        "n": 3
+      },
+      "trianglesDrawnPerFrameP50": {
+        "min": 238247,
+        "median": 238413,
+        "max": 239513,
+        "n": 3
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "maxFrameMs": 520,
+          "framesOver33ms": 15,
+          "framesTotal": 1556,
+          "worstFrames": null,
+          "trianglesP50": 239513,
+          "drawCallsP50": 27
+        },
+        {
+          "run": 2,
+          "maxFrameMs": 8.7,
+          "framesOver33ms": 0,
+          "framesTotal": 2497,
+          "worstFrames": null,
+          "trianglesP50": 238413,
+          "drawCallsP50": 27
+        },
+        {
+          "run": 3,
+          "maxFrameMs": 514.9,
+          "framesOver33ms": 12,
+          "framesTotal": 1740,
+          "worstFrames": null,
+          "trianglesP50": 238247,
+          "drawCallsP50": 27
+        }
+      ],
+      "stallNote": "frameMs max / framesOver33ms are reported per run in perRun; single frames of ~220-520 ms occur in most runs (see stallStudy for the empty-page control).",
+      "buildingsLoaded": {
+        "min": 22716,
+        "median": 22716,
+        "max": 22716,
+        "n": 3
+      },
+      "loadToFirstFrameMs": {
+        "min": 0,
+        "median": 0,
+        "max": 1633.6000000238419,
+        "n": 3
+      },
+      "loadWallClockMs": {
+        "min": 1482,
+        "median": 1606,
+        "max": 1706,
+        "n": 3
+      },
+      "loadStagesMsMedian": {
+        "manifest": 63,
+        "tiles": 208,
+        "mesh": 16,
+        "chunks": 708,
+        "frame": 314
+      },
+      "consoleIssues": []
+    },
+    "ultra": {
+      "runs": 3,
+      "allValidVisible": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "refreshHzEstimate": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsAvg": {
+        "min": 72.28805880238733,
+        "median": 76.09264753546586,
+        "max": 78.61181556341842,
+        "n": 3
+      },
+      "fpsP50": {
+        "min": 125,
+        "median": 125,
+        "max": 125,
+        "n": 3
+      },
+      "fpsP95slow": {
+        "min": 120.48192771082753,
+        "median": 120.48192771085394,
+        "max": 120.48192771085394,
+        "n": 3
+      },
+      "frameMsP50": {
+        "min": 8,
+        "median": 8,
+        "max": 8,
+        "n": 3
+      },
+      "frameMsP95": {
+        "min": 8.299999999999272,
+        "median": 8.299999999999272,
+        "max": 8.300000000001091,
+        "n": 3
+      },
+      "frameMsMax": {
+        "min": 511.5,
+        "median": 522.5,
+        "max": 524.5,
+        "n": 3
+      },
+      "framesOver33ms": {
+        "min": 15,
+        "median": 16,
+        "max": 17,
+        "n": 3
+      },
+      "drawCallsP50": {
+        "min": 26,
+        "median": 27,
+        "max": 27,
+        "n": 3
+      },
+      "trianglesDrawnPerFrameP50": {
+        "min": 565742,
+        "median": 565742,
+        "max": 569715,
+        "n": 3
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "maxFrameMs": 524.5,
+          "framesOver33ms": 16,
+          "framesTotal": 1526,
+          "worstFrames": null,
+          "trianglesP50": 565742,
+          "drawCallsP50": 27
+        },
+        {
+          "run": 2,
+          "maxFrameMs": 522.5,
+          "framesOver33ms": 17,
+          "framesTotal": 1428,
+          "worstFrames": null,
+          "trianglesP50": 565742,
+          "drawCallsP50": 26
+        },
+        {
+          "run": 3,
+          "maxFrameMs": 511.5,
+          "framesOver33ms": 15,
+          "framesTotal": 1553,
+          "worstFrames": null,
+          "trianglesP50": 569715,
+          "drawCallsP50": 27
+        }
+      ],
+      "stallNote": "frameMs max / framesOver33ms are reported per run in perRun; single frames of ~220-520 ms occur in most runs (see stallStudy for the empty-page control).",
+      "buildingsLoaded": {
+        "min": 22716,
+        "median": 22716,
+        "max": 22716,
+        "n": 3
+      },
+      "loadToFirstFrameMs": {
+        "min": 1227.3999999761581,
+        "median": 1371.3999999761581,
+        "max": 1530.8999999761581,
+        "n": 3
+      },
+      "loadWallClockMs": {
+        "min": 1336,
+        "median": 1462,
+        "max": 2490,
+        "n": 3
+      },
+      "loadStagesMsMedian": {
+        "manifest": 55,
+        "tiles": 129,
+        "mesh": 24,
+        "chunks": 712,
+        "frame": 303
+      },
+      "consoleIssues": []
+    }
+  },
+  "stallStudy": {
+    "note": "A/B of renderer.compile() warm-up (High tier, 3 runs each) and a control: an empty page's rAF loop in the same headed Chrome for 20 s.",
+    "withCompile": [
+      {
+        "maxFrameMs": 524.3,
+        "framesOver33ms": 11,
+        "firstRenderCallMs": 0,
+        "loadToFirstFrameMs": 2018
+      },
+      {
+        "maxFrameMs": 511.2,
+        "framesOver33ms": 17,
+        "firstRenderCallMs": 0,
+        "loadToFirstFrameMs": 1947
+      },
+      {
+        "maxFrameMs": 521.5,
+        "framesOver33ms": 12,
+        "firstRenderCallMs": 0,
+        "loadToFirstFrameMs": 2505
+      }
+    ],
+    "withoutCompile": [
+      {
+        "maxFrameMs": 524.3,
+        "framesOver33ms": 17,
+        "firstRenderCallMs": 0,
+        "loadToFirstFrameMs": 2124
+      },
+      {
+        "maxFrameMs": 517.5,
+        "framesOver33ms": 17,
+        "firstRenderCallMs": 0,
+        "loadToFirstFrameMs": 2099
+      },
+      {
+        "maxFrameMs": 523.6,
+        "framesOver33ms": 16,
+        "firstRenderCallMs": 0,
+        "loadToFirstFrameMs": 1641
+      }
+    ],
+    "emptyPageControl": [
+      {
+        "frames": 2481,
+        "stallsOver100ms": [
+          {
+            "ms": 129.4,
+            "atS": 0.1
+          },
+          {
+            "ms": 180,
+            "atS": 0.3
+          }
+        ]
+      },
+      {
+        "frames": 2490,
+        "stallsOver100ms": [
+          {
+            "ms": 216.5,
+            "atS": 0.3
+          }
+        ]
+      },
+      {
+        "frames": 2385,
+        "stallsOver100ms": [
+          {
+            "ms": 109.2,
+            "atS": 0.1
+          },
+          {
+            "ms": 187.9,
+            "atS": 0.3
+          },
+          {
+            "ms": 429.5,
+            "atS": 7.3
+          },
+          {
+            "ms": 430.7,
+            "atS": 18.5
+          }
+        ]
+      }
+    ]
+  },
+  "brotliRun": {
+    "tier": "high",
+    "loadToFirstFrameMs": 1202.5,
+    "fpsP50": 125,
+    "consoleIssues": []
+  },
+  "caveats": [
+    "Only one machine (RTX 4050 laptop). No iGPU/phone data.",
+    "Same camera path and window size in all runs."
+  ]
+}

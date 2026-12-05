@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-23T01:20:28.183917+05:30",
+  "hardware": {
+    "cpu": "13th Gen Intel i5-13420H",
+    "ram_gb": 15.6,
+    "python": "3.12.10"
+  },
+  "bbox": [
+    72.985,
+    19.02,
+    73.035,
+    19.085
+  ],
+  "crs_for_area": "EPSG:32643",
+  "overture": {
+    "release": "2026-11-18.0",
+    "count": 22782,
+    "source_dataset_counts": {
+      "OpenStreetMap": 12799,
+      "Google Open Buildings": 7489,
+      "Microsoft ML Buildings": 2494
+    },
+    "area_m2": {
+      "mean": 227.9601622495859,
+      "min": 6.316030095060601,
+      "max": 52921.987820549955,
+      "p5": 15.79932600166488,
+      "p25": 39.69386441591679,
+      "p50": 90.45473925090354,
+      "p75": 207.59684383470764,
+      "p95": 728.5369989974861,
+      "p99": 2261.017563938152,
+      "total_m2": 5193388.416370066
+    },
+    "height": {
+      "n": 22782,
+      "explicit_height": 6,
+      "levels_only": 88,
+      "share_explicit_height": 0.0002633658151171978,
+      "share_levels_only": 0.003862698621718901,
+      "share_any_tag": 0.004126064436836099,
+      "share_untagged": 0.995873935563164
+    }
+  },
+  "osm": {
+    "query": "way[building] only (multipolygon relations excluded), Overpass one query",
+    "count": 12745,
+    "area_m2": {
+      "mean": 343.03158768099206,
+      "min": 6.316030095060601,
+      "max": 52921.987820549955,
+      "p5": 41.14858418116543,
+      "p25": 86.8251107483074,
+      "p50": 165.0882361722558,
+      "p75": 317.0136695180592,
+      "p95": 1016.834155785232,
+      "p99": 3079.960385487659,
+      "total_m2": 4371937.584994243
+    },
+    "height": {
+      "n": 12745,
+      "explicit_height": 6,
+      "levels_only": 85,
+      "share_explicit_height": 0.0004707728520988623,
+      "share_levels_only": 0.006669282071400549,
+      "share_any_tag": 0.007140054923499411,
+      "share_untagged": 0.9928599450765005
+    },
+    "top_building_tags": {
+      "yes": 12300,
+      "apartments": 232,
+      "industrial": 61,
+      "house": 59,
+      "school": 13,
+      "retail": 12,
+      "no": 10,
+      "residential": 8
+    }
+  },
+  "overlap": {
+    "share_osm_centroids_inside_overture_footprint": 0.991447626520204,
+    "share_overture_centroids_inside_osm_footprint": 0.5562286015275217
+  },
+  "height_estimation": {
+    "rule": "explicit height > levels*3.0m > area heuristic > default 9m",
+    "levels_to_height_m_per_level": 3.0,
+    "osm_tagged_height_m": {
+      "n": 91,
+      "p50": 21.0,
+      "mean": 31.78021978021978,
+      "max": 84.0
+    },
+    "overture_tagged_height_m": {
+      "n": 94,
+      "p50": 21.0,
+      "mean": 31.46808510638298,
+      "max": 84.0
+    },
+    "osm_tagged_median_height_by_area_bucket_m2": {
+      "(0.0, 50.0]": null,
+      "(50.0, 100.0]": 20.0,
+      "(100.0, 200.0]": 12.0,
+      "(200.0, 400.0]": 21.0,
+      "(400.0, 1000.0]": 21.0,
+      "(1000.0, 1000000000.0]": 41.0
+    },
+    "osm_tagged_spearman_area_vs_height": 0.33394619955484495
+  },
+  "merged_overture_plus_osm_tags": {
+    "n": 22782,
+    "explicit_height": 6,
+    "levels_only": 89,
+    "share_explicit_height": 0.0002633658151171978,
+    "share_levels_only": 0.003906592924238434,
+    "share_any_tag": 0.004169958739355632,
+    "share_untagged": 0.9958300412606443
+  },
+  "share_of_heights_estimated_by_policy": {
+    "overture_only": 0.9997366341848828,
+    "note": "'estimated' = no explicit height tag; levels*3m counts as derived. share_untagged requires pure heuristic/default",
+    "merged_no_explicit_height": 0.9997366341848828,
+    "merged_pure_heuristic_or_default": 0.9958300412606443
+  }
+}

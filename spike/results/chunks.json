@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-23T01:23:13.818107+05:30",
+  "hardware": {
+    "cpu": "13th Gen Intel i5-13420H",
+    "ram_gb": 15.6,
+    "python": "3.12.10"
+  },
+  "name": "navi_mumbai_vashi_nerul",
+  "chunk_m": 1000,
+  "n_chunks": 45,
+  "n_buildings": 22784,
+  "n_vertices": 115930,
+  "height_source_counts": {
+    "area_heuristic": 22687,
+    "height": 6,
+    "levels": 89
+  },
+  "height_source_shares": {
+    "area_heuristic": 0.9958300412606443,
+    "height": 0.0002633658151171978,
+    "levels": 0.003906592924238434
+  },
+  "format": {
+    "coords": "int16 decimetres, delta-encoded per ring",
+    "height": "uint8 in 0.5 m units",
+    "holes": "dropped",
+    "simplify_m": 0.3
+  },
+  "bytes": {
+    "chunks_raw": 532642,
+    "chunks_gzip9": 359733,
+    "chunks_brotli11": 307364,
+    "source_parquet": 3428069,
+    "source_geojson_wgs84": 6199774
+  },
+  "bytes_per_building": {
+    "raw": 23.379949082609077,
+    "brotli": 13.49152839961373
+  },
+  "build_secs": 17.95210886001587
+}

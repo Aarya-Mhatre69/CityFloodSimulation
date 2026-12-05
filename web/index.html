@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#06080b" />
+  <title>CityTwin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%2306080b%27/%3E%3Cpath d=%27M3 13V7l3-2v8M7 13V3l3 2v8M11 13V8l2 1v4%27 stroke=%27%23e3a56a%27 fill=%27none%27/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive 3D digital twin built from open data." />
+</head>
+<body>
+  <noscript><p class="nojs">CityTwin is an interactive 3D map and needs JavaScript and WebGL 2. Please enable JavaScript or use a current browser.</p></noscript>
+  <canvas id="gl" tabindex="0" aria-label="3D city view. Drag to orbit, scroll to zoom, W A S D to move, F to switch between orbit and fly camera."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header id="title">
+    <p class="eyebrow">Digital twin <span aria-hidden="true">/</span> open data</p>
+    <h1 id="cityName">&nbsp;</h1>
+    <button id="est" class="est" type="button" aria-describedby="estNote" hidden>
+      <span class="est-dot" aria-hidden="true"></span><span id="estText"></span>
+    </button>
+    <p id="estNote" class="est-note" role="note" hidden></p>
+  </header>
+
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Controls</button>
+  <!-- FLOOD-SCENARIO HOOK: toggle button + mount point; behaviour lives in src/sim/ (lazy chunk) -->
+  <button id="floodBtn" class="flood-toggle" type="button" aria-expanded="false" hidden>Flood demo</button>
+  <div id="floodRoot"></div>
+  <aside id="panel" aria-label="Controls">
+    <section>
+      <h2>Camera</h2>
+      <div class="seg" role="group" aria-label="Camera mode">
+        <button type="button" id="modeOrbit" aria-pressed="true">Orbit</button>
+        <button type="button" id="modeFly" aria-pressed="false">Fly</button>
+      </div>
+      <div class="seg" role="group" aria-label="Zoom">
+        <button type="button" id="zoomIn" aria-label="Zoom in">Zoom +</button>
+        <button type="button" id="zoomOut" aria-label="Zoom out">Zoom -</button>
+      </div>
+      <p class="hint" id="hint">Drag to orbit. Right-drag or Shift-drag to pan. Scroll to zoom. WASD to move. F toggles fly.</p>
+    </section>
+    <section>
+      <h2>Landmarks</h2>
+      <ul id="landmarks" class="lm"></ul>
+    </section>
+    <section>
+      <h2>Display</h2>
+      <label class="chk"><input type="checkbox" id="optLabels" checked /> Labels</label>
+      <label class="chk"><input type="checkbox" id="optStats" /> Debug stats</label>
+      <label class="chk"><input type="checkbox" id="optEst" checked /> Mark estimated heights</label>
+      <label class="sel">Quality
+        <select id="optQuality">
+          <option value="auto">Auto</option><option value="lite">Lite</option><option value="balanced">Balanced</option>
+          <option value="high">High</option><option value="ultra">Ultra</option>
+        </select>
+      </label>
+      <p class="hint" id="qualityNote"></p>
+    </section>
+  </aside>
+
+  <div id="legend" class="legend" role="group" aria-label="Height legend">
+    <span class="sw sw-est" aria-hidden="true"></span><span id="legEst"></span>
+    <span class="sw sw-meas" aria-hidden="true"></span><span id="legMeasured"></span>
+  </div>
+
+  <section id="timebar" aria-label="Time of day">
+    <div class="clock"><output id="clock" for="tod" aria-live="off">12:30</output></div>
+    <input id="tod" type="range" min="0" max="24" step="0.05" value="12.5" aria-label="Time of day in hours" />
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <footer id="attrib">
+    <span id="attribText"></span>
+    <span class="attr-actions"><button type="button" id="aboutBtn" class="link">About &amp; licences</button></span>
+  </footer>
+
+  <aside id="stats" hidden aria-label="Debug statistics" aria-live="off">
+    <pre id="statsText"></pre>
+  </aside>
+
+  <div id="notice" role="status" hidden></div>
+
+  <div id="benchBar" hidden>
+    <span id="benchText">Benchmark</span>
+    <button type="button" id="benchDownload" hidden>Download JSON</button>
+  </div>
+
+  <div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <div class="about-card">
+      <button type="button" id="aboutClose" class="close" aria-label="Close about panel">Close</button>
+      <h2 id="aboutTitle">About and licences</h2>
+      <div id="aboutBody"></div>
+    </div>
+  </div>
+
+  <div id="loading" aria-busy="true">
+    <div class="load-inner">
+      <p class="eyebrow" role="status">Loading</p>
+      <h2 id="loadCity">CityTwin</h2>
+      <div class="bar" aria-hidden="true"><i id="loadBar"></i></div>
+      <ol id="stages"></ol>
+      <p id="loadErr" class="err" role="alert" hidden></p>
+      <button type="button" id="loadRetry" hidden>Retry</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

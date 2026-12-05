@@ -1,0 +1,30 @@
+# Navi Mumbai (Vashi to Nerul). Everything city specific is here.
+name: navi_mumbai
+title: Navi Mumbai (Vashi to Nerul)
+bbox: [72.985, 19.020, 73.035, 19.085]   # west, south, east, north (degrees)
+chunk_m: 1000
+bbox_rule: centroid        # Overture returns features whose bbox INTERSECTS the query; we keep a feature iff its centroid is inside the bbox
+
+overture:
+  release: "2026-11-18.0"  # pinned
+  theme: buildings
+  type: building
+
+osm:
+  source: overpass         # only tagged buildings (height / building:levels) are requested: one small polite query
+  date: "2026-11-18T00:00:00Z"   # Overpass attic pin, matches the Overture release date
+  user_agent: "citytwin (student project; https://github.com/<placeholder>)"
+
+dem:
+  product: "Copernicus GLO-30"
+  base_url: https://copernicus-dem-30m.s3.amazonaws.com
+
+ground:
+  percentile: 10
+  window_px: 3
+  coverage_threshold: 0.2
+
+attribution:
+  buildings: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits"
+  terrain: "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  ui: "Buildings © OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits. Terrain: Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."

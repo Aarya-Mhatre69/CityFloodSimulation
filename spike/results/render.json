@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-23T01:34:53.665540+05:30",
+  "hardware": {
+    "cpu": "13th Gen Intel i5-13420H",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "ram_gb": 15.6,
+    "os": "Windows 11"
+  },
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "method": "puppeteer-core, headless Chrome (new headless, ANGLE/D3D11 real GPU), vite preview prod build, 1920x1080 dpr1; rAF frame deltas during 20 s scripted 360-deg orbit at pitch 60, zoom 13.6, centre of bbox; first 2 frames dropped",
+  "caveats": [
+    "Headless Chrome has no vsync: FPS is uncapped throughput, not display-limited 60 Hz; no GPU-timer queries, so frame time is the rAF interval",
+    "Built-in Browser pane measurement was invalid: pane was hidden, rAF throttled to ~1 fps (1006 ms frames) so discarded",
+    "Scale rows with dup>1 re-add the same footprints shifted by 350 m steps so all stay in view (overdraw/z-fighting; not real city density); terrain unchanged",
+    "Heights are 99.6% placeholder-estimated, not real data; MapLibre fill-extrusion via geojson-vt (main-thread tiling)"
+  ],
+  "bundle": {
+    "js_bytes": 1060529,
+    "js_gzip_bytes": 285175,
+    "data_bytes": 536283,
+    "terrain_png_bytes": 1387132
+  },
+  "runs": [
+    {
+      "label": "dup1",
+      "buildings": 22784,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "wall_load_ms": 4591,
+      "fetch_decode_ms": 351.1999999284744,
+      "load_to_idle_ms": 4192.5,
+      "frames": 2454,
+      "avg_fps": 122.7,
+      "frame_ms_p50": 7.5,
+      "frame_ms_p95": 11.399999999999636,
+      "frame_ms_p99": 14.900000000000546,
+      "frame_ms_max": 458.5
+    },
+    {
+      "label": "dup2",
+      "buildings": 45568,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "wall_load_ms": 6402,
+      "fetch_decode_ms": 453.39999997615814,
+      "load_to_idle_ms": 5845.100000023842,
+      "frames": 2420,
+      "avg_fps": 121,
+      "frame_ms_p50": 7.900000000001455,
+      "frame_ms_p95": 12,
+      "frame_ms_p99": 16.199999999999818,
+      "frame_ms_max": 51.70000000000073
+    },
+    {
+      "label": "dup4",
+      "buildings": 91136,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "wall_load_ms": 14790,
+      "fetch_decode_ms": 638.4000000953674,
+      "load_to_idle_ms": 14131.399999976158,
+      "frames": 2276,
+      "avg_fps": 113.8,
+      "frame_ms_p50": 8.400000000001455,
+      "frame_ms_p95": 12.600000000002183,
+      "frame_ms_p99": 23.799999999999272,
+      "frame_ms_max": 33.69999999999709
+    },
+    {
+      "label": "dup8",
+      "buildings": 182272,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "wall_load_ms": 13552,
+      "fetch_decode_ms": 578.2000000476837,
+      "load_to_idle_ms": 12256.600000023842,
+      "frames": 2275,
+      "avg_fps": 113.75,
+      "frame_ms_p50": 8.299999999999272,
+      "frame_ms_p95": 13.099999999998545,
+      "frame_ms_p99": 17.100000000000364,
+      "frame_ms_max": 94.59999999999854
+    },
+    {
+      "label": "dup16",
+      "buildings": 364544,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "wall_load_ms": 24649,
+      "fetch_decode_ms": 553,
+      "load_to_idle_ms": 24160.700000047684,
+      "frames": 2073,
+      "avg_fps": 103.65,
+      "frame_ms_p50": 7.5,
+      "frame_ms_p95": 12.900000000001455,
+      "frame_ms_p99": 59.599999999998545,
+      "frame_ms_max": 584.2999999999956
+    }
+  ]
+}
