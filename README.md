@@ -1,82 +1,101 @@
 # CityTwin
 
-An open-data 3D city viewer. First area: **Navi Mumbai, Vashi to Nerul** (about 5 x 7 km).
-Python pipeline builds compact tiles from open data; a Three.js app renders terrain, buildings, sea,
-sky and time of day. Status: **working prototype, not yet deployed.** An optional **flood scenario demo** (simple physics on the DEM, uncalibrated; see below) is included. It is **not** the FloodSense model.
+**A 3D model of a real city that runs in your web browser, built only from free, open data.**
+The first area is **Navi Mumbai, from Vashi to Nerul** (about 5 x 7 km, 22,716 buildings). You can fly around,
+change the time of day, and play a **rain-and-flood scenario** on the real ground shape.
 
-## What is measured (all numbers from `results/*.json`)
-| Item | Value | Source |
-|---|---|---|
-| Buildings rendered | 22,716 (41 chunks) | `results/pipeline_navi_mumbai.json` |
-| Tile size, buildings / terrain (brotli) | 346,796 B / 164,706 B | same |
-| Pipeline build time | 157 s live (112 s fetching) per `docs/pipeline.md`; 37 s offline is what `results/pipeline_navi_mumbai.json` now holds. i5-13420H | `docs/pipeline.md`, same |
-| JS bundle | ~135 KB gzip | `npm run build` |
-| Frame rate | Median frame 8.0 ms (125 Hz cap) in all 4 tiers, but average fps over a 20 s orbit was 69.7-126.4 (tier medians: lite 110.6, balanced 78.8, high 88.1, ultra 76.1); 0-18 frames over 33 ms per run (tier medians 5/15/12/16), worst frame ~510-525 ms. 1280x720, RTX 4050 laptop only | `results/web_2026-11-22_pipeline.json` |
+> Status: working prototype, not deployed yet. The flood part is a **visual scenario, not a forecast**.
 
-Caveats, stated plainly:
-* **Building heights are mostly guesses.** 99.59% are estimated (22,622 of 22,716). The height model has no
-  skill over a constant on held-out tagged buildings (MAE 19.2 m vs 18.6 m). The UI marks estimated buildings.
-* The refresh rate was held by the median frame only: the stalls (~500 ms frames) cost enough wall time to pull average fps well below the cap, so do not read this as a smooth 125 Hz. The fps figures are display-capped, so they are not GPU headroom. Only one GPU
-  was tested; no integrated GPU or phone. About 14 stall frames of ~500 ms per run were reproduced in a bare
-  WebGL clear loop on the same machine, so they are not attributed to this app.
-* The ground-correction step (median 2.08 m shift under footprints) has no ground-truth check.
-* The terrain is a surface model (includes rooftops and trees).
+## How it works
+
+```
+Free map data (Overture, OpenStreetMap, Copernicus terrain)
+   │
+   ▼
+pipeline/  (Python)  downloads the data, works out building heights, fixes the ground level,
+   │                 and cuts everything into small compressed tiles
+   ▼
+out/navi_mumbai/     manifest.json + building tiles + terrain tiles
+   │
+   ▼
+web/  (TypeScript + Three.js)  loads only the tiles near the camera, builds the 3D shapes in
+                               background threads, adds sky, sea, lights and the flood simulation
+```
+
+Adding another city is mostly config: copy `configs/navi_mumbai.yaml`, change the area and name, and add a city file
+under `web/src/cities/`.
+
+## What we measured
+All numbers come from files in `results/`.
+
+| What | Value |
+|---|---|
+| Buildings shown | 22,716, split into 41 tiles |
+| Download size of all tiles (compressed) | buildings 347 KB, terrain 165 KB |
+| Time to build the tiles | 157 s with downloads (112 s of that downloading); 37 s from cached data. i5-13420H laptop |
+| Size of the app's main JavaScript | ~142 KB compressed (`npm run build`) |
+| Smoothness | Typical frame 8 ms (the screen's 125 Hz limit) on all quality levels, but average 70–126 fps over a 20 s orbit because of rare ~0.5 s freezes. RTX 4050 laptop only |
+
+Honest caveats:
+* **Most building heights are guesses.** 99.6% (22,622 of 22,716) have no real height in the open data, so we estimate
+  3.5, 6 or 9 m from the footprint size. Our attempt at a smarter estimate was no better than a constant. The app marks
+  guessed buildings in a different colour.
+* The ~0.5 s freezes also happen in an empty WebGL page on the same laptop, so they seem to come from the machine, not the app.
+  Only one GPU has been tested; no phones or laptops with built-in graphics yet.
+* The terrain data is a *surface* model: it includes rooftops and trees. We lower it under buildings (by a median of about
+  2 m), but have no ground truth to check that against.
+
+## The flood scenario
+Click **Flood demo** (or open `?flood=1`). Rain falls on the map and the water flows over the real terrain, around buildings
+and into the sea. The screen says **SCENARIO DEMO: uncalibrated, not a forecast** the whole time.
+
+What the simulation does (`web/src/sim/`, runs on the graphics card):
+* **Rain:** the same rate everywhere. Either a slider, or a made-up "cloudburst" (8 mm/h with a 150 mm/h burst,
+  ~122 mm over 3 hours).
+* **Drains:** there is no real drain map, so one assumed number (default 25 mm/h) is taken away everywhere to stand in for
+  drains and soil.
+* **Water flow:** a standard 2D shallow-water method (de Almeida et al. 2012) on a 15.6 m grid (31 m on the Lite setting).
+* **Sea and tide:** low land connected to the edge of the map counts as sea; a slider sets the tide from -2 to +2.5 m.
+* **Buildings:** slow the water down and take up space, but are not solid walls.
+* **Readouts:** flooded area (deeper than 10 cm), area deeper than 1 m, deepest point, and a check that no water was created or lost.
+
+What it does **not** do: it is not checked against any real flood; it has no drains, pumps, culverts, nullahs, creek
+walls or sea walls (so high-tide flooding looks worse than reality); small terrain errors create puddles that real streets
+would not have. Treat it as a picture of "what if", not information about a real flood.
+
+How we test it: automatic tests check that a basin fills to the right level, that water is conserved, and that the
+simulation stays stable (`npm test`). In the browser, `window.__flood.selfTest()` checks the graphics-card version
+against the plain version on the real terrain.
+
+**Sharing results:** `window.__flood.exportResult()` saves the current water depths in the **FloodResult** format shared
+with the FloodSense project, so results from different sources can be compared in one format.
+
+**Not FloodSense:** the flood demo does not use the FloodSense neural network. That model was trained on a made-up
+drainage network and has no Mumbai drain data.
 
 ## Data and licences
-See `docs/data-licences.md` and `NOTICE`. Buildings: Overture Maps (ODbL; sub-sources incl. Google, Microsoft,
-Esri; Google Open Buildings and Esri are CC BY 4.0, Microsoft ML Buildings is ODbL per Overture's attribution page), OSM heights/landmarks (ODbL). Terrain: Copernicus GLO-30. Derived tiles are treated as an ODbL
-derivative database (our reading, not legal advice). **Redistribution of the terrain tiles under the full
-Copernicus licence is unverified: do not publish tiles before that is resolved.** Code is MIT.
+* Buildings: Overture Maps (ODbL), which includes Google, Microsoft and Esri building data; heights and landmarks from
+  OpenStreetMap (ODbL). Terrain: Copernicus GLO-30.
+* Credits are shown on screen at all times. Details: `docs/data-licences.md` and `NOTICE`.
+* **Do not publish the terrain tiles yet:** whether the Copernicus licence allows redistributing them is not confirmed.
+* The code itself is MIT-licensed.
 
 ## Run it
 ```bash
 pip install -r pipeline/requirements.txt
-python -m pipeline build --config configs/navi_mumbai.yaml   # writes out/navi_mumbai/
-python -m pytest tests/pipeline -q
-cd web && npm install && npm run dev                          # http://localhost:5174
-npm test && npm run build
+python -m pipeline build --config configs/navi_mumbai.yaml   # makes out/navi_mumbai/
+cd web && npm install && npm run dev                          # open http://localhost:5174
 ```
-Add a city: copy `configs/navi_mumbai.yaml`, change the bbox and name, add a city file under `web/src/cities/`.
-
-## Architecture
-```
-Overture + OSM + Copernicus DEM
-        -> pipeline/ (fetch, height join, ground correction, chunking)
-        -> out/<city>/{manifest.json, buildings CTB2, terrain CTT1}   (docs/chunk-format.md)
-        -> web/ (Vite + TypeScript + Three.js; workers build chunk meshes; LOD; quality tiers)
-```
-
-## Flood scenario (demo)
-Click **Flood demo** (or open `?flood=1`). Rain falls over the real terrain and buildings and a 2D water simulation plays out. The UI is
-labelled **SCENARIO DEMO: uncalibrated, not a forecast**. It is **not FloodSense**: the FloodSense GNN was trained on a synthetic network,
-is worse than simple baselines and has no Mumbai drainage data, so nothing here uses it.
-
-**Model** (`web/src/sim/`, WebGL2 GPU solver, CPU reference in `cpuSolver.ts` used by the tests):
-* Rain (mm/h, slider or a scripted "cloudburst": 8 mm/h plus a 150 mm/h Gaussian burst, about 122 mm in 3 h; made up, not a real event),
-  uniform over the map.
-* One uniform **drain/infiltration capacity** (assumption, default 25 mm/h) removes ponded water everywhere; no real drain network.
-* 2D shallow water, local-inertial form (de Almeida et al. 2012) with Manning n = 0.04 (assumption), cell-outflow limiter so depth stays
-  >= 0, CFL-controlled time step. Grid = the DEM nodes (15.6 m; 31 m on the Lite tier).
-* Sea: cells at or below 0 m connected to the map edge are a fixed-level boundary (tide slider -2 to +2.5 m about mean sea level).
-  Other map edges are free-outflow weirs. Inland depressions below 0 m are land and fill from rain.
-* Terrain is a surface model. The pipeline lowers it under footprints; footprints are rasterised per cell and act as **partial**
-  obstacles (porosity: less storage and conveyance, min free area 30%), not solid walls. Trees, bridges, embankments stay as the DEM has them.
-* Water is drawn depth-tinted with ripples, rain rings and foam over the existing sky/time of day; rain streaks, overcast/fog while it
-  rains, optional procedural rain sound. Building window lights are not affected.
-* Readouts come from the sim: flooded area (cells deeper than 0.10 m), area deeper than 1 m, max depth, peak so far, and a mass check.
-
-**Limits, plainly:** not calibrated against any observation; uniform rain; no drains, pumps, culverts, nullahs, creek bunds or sea defences
-(so high-tide flooding is likely exaggerated); 15 m DEM noise creates ponds that real streets would not have; max depth is often a
-single-cell DEM pit or a dense-building cell (porosity multiplies depth), so read it with the deep-area number; no water enters from outside
-the map; the cloudburst shape is invented. Treat results as a visual scenario, not information about any real flood.
-
-**Validation** (`web/tests/sim*.test.ts`, run `npm test`): basin fills to the analytic level with no NaN or negative depth; mass balance
-(rain = stored + drained + net sea/edge outflow); dam-break stability at the CFL step (and instability at 4x CFL); porosity slows conveyance;
-sea mask and footprint raster. In the browser `window.__flood.selfTest()` checks GPU vs CPU parity on the real DEM and GPU mass balance
-over a full cloudburst. Measured numbers, including frame time per quality tier with the flood on and off, are in `results/sim_<date>.json`.
-
-## Docs
-`docs/prior-art.md`, `docs/design.md`, `docs/data-licences.md`, `docs/pipeline.md`, `docs/chunk-format.md`, `docs/plan.md`, `docs/RELEASE_CHECKLIST.md`, `spike/REPORT.md`.
+Tests: `python -m pytest tests/pipeline -q`, and in `web/`: `npm test && npm run build`.
 
 ## Not done yet
-Calibrated flood modelling (the demo below is uncalibrated), shadows, deployment (see checklist below), iGPU/phone benchmarks, real height data, LOD pop between levels is now hidden by a dither dissolve (visually checked only in a still frame, no stall-frame measurement). (CI workflow exists in `.github/workflows/ci.yml` but has not run on GitHub.)
+* Real building heights.
+* A flood model checked against real events.
+* Shadows.
+* Testing on phones and laptops with built-in graphics.
+* Showing FloodSense results inside the 3D view.
+* Going live (see `docs/RELEASE_CHECKLIST.md`).
+
+## More docs
+`docs/design.md` (why it is built this way), `docs/pipeline.md`, `docs/chunk-format.md`, `docs/data-licences.md`,
+`docs/prior-art.md`, `docs/plan.md`, `docs/RELEASE_CHECKLIST.md`, `spike/REPORT.md`.
