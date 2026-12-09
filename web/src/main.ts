@@ -34,7 +34,6 @@ async function main() {
     $("cityName").textContent = m.name; $("loadCity").textContent = m.name;
     setupAttribution(m);
     setupLegend(m);
-    setupEstBadge(m);
 
     // ---- quality tier: ?q= > explicit user pref > stored auto result > GPU probe ----
     let pref = loadPref(); let probeMs: number | null = null; let probeRenderer = "";
@@ -127,9 +126,8 @@ async function main() {
     // ---- UI wiring ----
     const stats = new FrameStats();
     const statsEl = $("stats"), statsText = $("statsText");
-    const optStats = $("optStats") as HTMLInputElement, optLabels = $("optLabels") as HTMLInputElement;
-    optStats.checked = qs.get("debug") === "1" || benchMode; statsEl.hidden = !optStats.checked;
-    optStats.onchange = () => { statsEl.hidden = !optStats.checked; };
+    const optLabels = $("optLabels") as HTMLInputElement;
+    statsEl.hidden = !(qs.get("debug") === "1" || benchMode);
     renderAbout(m, tier, rendererName, (open) => { rig.inputEnabled = !open; });
     setupPanel(m, rig, ground);
 
@@ -155,7 +153,7 @@ async function main() {
 
     // quality selector
     const qSel = $("optQuality") as HTMLSelectElement, qNote = $("qualityNote");
-    const qText = () => { qNote.textContent = `${auto ? "Auto picked " : "Using "}${tier}${probeMs != null ? ` (probe ${probeMs.toFixed(0)} ms)` : ""}. ${rendererName}`; };
+    const qText = () => { qNote.textContent = `${auto ? "Auto picked " : "Using "}${tier}`; qNote.title = rendererName; };
     qSel.value = auto ? "auto" : tier; qText();
     let rebuilding = false, rebuildTimer = 0;
     // sun shadows: High (2048 map) and Ultra (4096 map) only; ?shadows=0 turns them off
@@ -291,19 +289,6 @@ function showSoftwareNotice() {
   n.append(" ", x); document.body.append(n);
 }
 
-function setupEstBadge(m: CityManifest) {
-  const b = $("est"), t = $("estText"), note = $("estNote");
-  b.hidden = false;
-  if (m.estimatedShare == null) { t.textContent = "Height provenance unknown (not in manifest)"; note.textContent = "The manifest does not state how many building heights are measured. Treat all heights as approximate."; }
-  else {
-    t.textContent = `Heights estimated for ${(m.estimatedShare * 100).toFixed(1)}% of buildings`;
-    note.textContent = `Only buildings carrying a height or levels tag are measured; the remaining ${(m.estimatedShare * 100).toFixed(1)}% get an estimated height (satellite machine-learning estimates where available, else a footprint-size guess; shares read from manifest.json). Shapes are real, heights are approximate.`;
-  }
-  // Proper disclosure: click/Enter/Space only (no hover/focus side effects, so touch can open it too).
-  note.hidden = true; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "estNote");
-  b.addEventListener("click", () => { note.hidden = !note.hidden; b.setAttribute("aria-expanded", String(!note.hidden)); });
-}
-
 function setupLegend(m: CityManifest) {
   const opt = $("optEst") as HTMLInputElement, leg = $("legend");
   const est = m.estimatedShare, pc = (v: number) => `${(v * 100).toFixed(1)}%`;
@@ -314,10 +299,8 @@ function setupLegend(m: CityManifest) {
 }
 
 function setupPanel(m: CityManifest, rig: CameraRig, ground: (e: number, n: number) => number) {
-  const orbit = $("modeOrbit"), fly = $("modeFly"), hint = $("hint");
-  const sync = () => { orbit.setAttribute("aria-pressed", String(rig.mode === "orbit")); fly.setAttribute("aria-pressed", String(rig.mode === "fly"));
-    hint.textContent = rig.mode === "orbit" ? "Drag to orbit. Right-drag or Shift-drag to pan. Scroll to zoom. WASD pans, arrows rotate, +/- zoom. F toggles fly." : "Drag to look. WASD to move, Q/E down/up, Shift to go faster, scroll changes speed. F toggles orbit."; };
-  $("zoomIn").onclick = () => rig.zoomBy(0.75); $("zoomOut").onclick = () => rig.zoomBy(1.33);
+  const orbit = $("modeOrbit"), fly = $("modeFly");
+  const sync = () => { orbit.setAttribute("aria-pressed", String(rig.mode === "orbit")); fly.setAttribute("aria-pressed", String(rig.mode === "fly"));};
   orbit.onclick = () => { rig.setMode("orbit"); sync(); }; fly.onclick = () => { rig.setMode("fly"); sync(); }; rig.onModeChange = sync;
   const ul = $("landmarks");
   m.landmarks.forEach((l, i) => {
@@ -329,7 +312,7 @@ function setupPanel(m: CityManifest, rig: CameraRig, ground: (e: number, n: numb
   const menu = $("menuBtn"), panel = $("panel");
   const setOpen = (o: boolean) => { panel.classList.toggle("open", o); menu.setAttribute("aria-expanded", String(o)); };
   menu.onclick = () => setOpen(!panel.classList.contains("open"));
-  setOpen(innerWidth > 720);
+  setOpen(false);
   addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Escape" && innerWidth <= 720) setOpen(false); });
 }
 
@@ -338,10 +321,7 @@ function setupAttribution(m: CityManifest) {
   t.append(document.createTextNode(m.attributionShort));
   // The fallback string (manifest without attribution.ui) may omit the terrain credit: never drop the Copernicus notice.
   if (!/Copernicus/i.test(m.attributionShort)) t.append(document.createTextNode(" Terrain: Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."));
-  if (m.overtureSubsources.length) t.append(document.createTextNode(` Overture footprints also include: ${m.overtureSubsources.join(", ")} (see `));
-  else t.append(document.createTextNode(" Overture source credits: "));
-  const a = document.createElement("a"); a.href = "https://docs.overturemaps.org/attribution/"; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Overture attribution";
-  t.append(a, document.createTextNode(m.overtureSubsources.length ? ")." : "."));
+  t.title = t.textContent ?? ""; // single line in the footer; the full credits are in "About & licences"
 }
 
 function probeGl() { const c = document.createElement("canvas"); return (c.getContext("webgl2") ?? c.getContext("webgl")) as WebGLRenderingContext; }

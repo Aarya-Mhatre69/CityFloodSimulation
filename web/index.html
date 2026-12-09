@@ -15,12 +15,7 @@
   <div id="labels" aria-hidden="true"></div>
 
   <header id="title">
-    <p class="eyebrow">Digital twin <span aria-hidden="true">/</span> open data</p>
     <h1 id="cityName">&nbsp;</h1>
-    <button id="est" class="est" type="button" aria-describedby="estNote" hidden>
-      <span class="est-dot" aria-hidden="true"></span><span id="estText"></span>
-    </button>
-    <p id="estNote" class="est-note" role="note" hidden></p>
   </header>
 
   <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Controls</button>
@@ -34,11 +29,6 @@
         <button type="button" id="modeOrbit" aria-pressed="true">Orbit</button>
         <button type="button" id="modeFly" aria-pressed="false">Fly</button>
       </div>
-      <div class="seg" role="group" aria-label="Zoom">
-        <button type="button" id="zoomIn" aria-label="Zoom in">Zoom +</button>
-        <button type="button" id="zoomOut" aria-label="Zoom out">Zoom -</button>
-      </div>
-      <p class="hint" id="hint">Drag to orbit. Right-drag or Shift-drag to pan. Scroll to zoom. WASD to move. F toggles fly.</p>
     </section>
     <section>
       <h2>Landmarks</h2>
@@ -47,7 +37,6 @@
     <section>
       <h2>Display</h2>
       <label class="chk"><input type="checkbox" id="optLabels" checked /> Labels</label>
-      <label class="chk"><input type="checkbox" id="optStats" /> Debug stats</label>
       <label class="chk"><input type="checkbox" id="optEst" checked /> Mark estimated heights</label>
       <label class="sel">Quality
         <select id="optQuality">
