@@ -19,8 +19,6 @@ __pycache__/
 *.state
 .env
 
-# Brotli copies are optional and not committed
-out/**/*.br
 
 .vercel
 .env*
