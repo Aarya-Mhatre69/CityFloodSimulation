@@ -258,6 +258,9 @@ def _write_tile(out, f, raw):
     return dict(file=f"{f}.bin", file_br=f"{f}.bin.br", bytes_raw=len(raw), bytes_br=len(br))
 
 
+COPDEM_LIABILITY = "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+
+
 def build(cfg, out_root="out", cache_root="cache", results_dir="results", offline=False):
     T0 = time.time()
     stage = {}
@@ -546,14 +549,14 @@ def build(cfg, out_root="out", cache_root="cache", results_dir="results", offlin
         attribution=dict(buildings=att["buildings"], terrain=att["terrain"], ui=att["ui"]),
         licence=dict(code="MIT", building_tiles="ODbL-1.0 (derived database; share-alike, our reading, not legal advice)",
                      building_tiles_url="https://opendatacommons.org/licenses/odbl/1-0/", notice_file="NOTICE.txt",
-                     terrain_tiles="Copernicus licence notice (not ODbL); keep terrain files separate from building files"),
+                     terrain_tiles="Copernicus WorldDEM-30 licence (License-COPDEM-30, Art. 4: distribution and modification allowed with notices; not ODbL); keep terrain files separate from building files. " + COPDEM_LIABILITY + ". Anyone who redistributes these terrain tiles must keep the source notice and this sentence, and bind later recipients to the same."),
         release_pins=pins)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     (out / "NOTICE.txt").write_text(
         f"{cfg.get('title', name)} tiles, built {now}\n\nBuildings (buildings/*): {att['buildings']}\n"
         "Derived database under the ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/ (see LICENSE-DATA).\n"
         "Overture sub-source licences: " + "; ".join(f"{k}: {v}" for k, v in src_lic.items()) + "\n"
-        "Details: https://docs.overturemaps.org/attribution/\n\n" + f"Terrain (terrain/*): {att['terrain']}\n", encoding="utf-8")
+        "Details: https://docs.overturemaps.org/attribution/\n\n" + f"Terrain (terrain/*): {att['terrain']}\n\n" + COPDEM_LIABILITY + "\nRedistributors of the terrain tiles must keep this notice (Copernicus licence, Art. 6).\n", encoding="utf-8")
     (out / "LICENSE-DATA").write_text(
         "The building tiles in this directory are a Produced Work / derived database of OpenStreetMap and Overture Maps data\n"
         "made available under the Open Database License (ODbL) 1.0.\nFull text: https://opendatacommons.org/licenses/odbl/1-0/\n"

@@ -27,8 +27,8 @@ const releaseGate = (): Plugin => ({
   name: "terrain-licence-gate", apply: "build",
   buildStart() {
     if (process.env.CITYTWIN_RELEASE === "1" && process.env.CITYTWIN_TERRAIN_LICENCE_OK !== "1")
-      throw new Error("Release build refused: set CITYTWIN_TERRAIN_LICENCE_OK=1 only after the Copernicus terrain tile licence has been verified (see README, Data and licences).");
-    if (process.env.CITYTWIN_TERRAIN_LICENCE_OK !== "1") this.warn("dist includes out/** terrain tiles whose redistribution licence is unverified: do not publish this build (set CITYTWIN_RELEASE=1 to enforce).");
+      throw new Error("Release build refused: set CITYTWIN_TERRAIN_LICENCE_OK=1 to confirm you keep the Copernicus notices that ship in NOTICE.txt and the About panel (see docs/data-licences.md section 3).");
+    if (process.env.CITYTWIN_TERRAIN_LICENCE_OK !== "1") this.warn("dist includes out/** Copernicus-derived terrain tiles: publishing needs the notices in NOTICE.txt (set CITYTWIN_TERRAIN_LICENCE_OK=1 for a release build).");
   },
 });
 export default defineConfig({

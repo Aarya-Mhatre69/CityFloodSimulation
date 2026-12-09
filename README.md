@@ -95,7 +95,7 @@ CityTwin is a standalone project: it does not use or connect to FloodSense or an
 * Buildings: Overture Maps (ODbL), which includes Google, Microsoft and Esri building data; heights and landmarks from
   OpenStreetMap (ODbL). Terrain: Copernicus GLO-30.
 * Credits are shown on screen at all times. Details: `docs/data-licences.md` and `NOTICE`.
-* **Do not publish the terrain tiles yet:** whether the Copernicus licence allows redistributing them is not confirmed.
+* **Terrain tiles may be published with notices:** the Copernicus WorldDEM-30 licence (read in full on 2026-12-09) allows distributing modified data if the source notice and its no-liability sentence stay with it and later recipients are bound likewise. They are in `NOTICE.txt` and the About panel. Not legal advice.
 * The code itself is MIT-licensed.
 
 ## Run it

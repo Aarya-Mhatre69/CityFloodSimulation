@@ -10,8 +10,8 @@ Do not publish tiles or a built bundle until every item is ticked.
 - [ ] Replace the placeholder User-Agent (`https://github.com/<placeholder>`) in `pipeline/config.py` and `configs/navi_mumbai.yaml` with the real repo URL or contact.
 
 ## Licences
-- [ ] Copernicus: read License-COPDEM-30.pdf and confirm redistribution of resampled, ground-corrected terrain tiles is allowed. Until then do not host `out/*/terrain/*`. NOTE: `web/vite.config.ts` `publicDir: "../out"` copies terrain into every `web/dist`.
-- [ ] Fix the manifest licence string for Google Open Buildings (CC BY 4.0 per Overture, manifest says ODbL-1.0) and rebuild.
+- [x] Copernicus: licence read 2026-12-09; redistribution of modified terrain is allowed with the notices in NOTICE and the About panel (liability sentence, no endorsement, bind recipients). `web/vite.config.ts` `publicDir: "../out"` copies terrain into every `web/dist`; the owner can now set `CITYTWIN_TERRAIN_LICENCE_OK=1` for a release build.
+- [x] Manifest licence string for Google Open Buildings is CC-BY-4.0 (fixed in an earlier build).
 - [ ] Ship ODbL notice and link (https://opendatacommons.org/licenses/odbl/1-0/) alongside building tiles, and the pipeline code.
 - [ ] Ship third-party software notices (three.js, earcut, etc.).
 - [ ] Keep the UI attribution untruncated (Overture sub-sources and the Copernicus "Produced using" notice).
@@ -24,3 +24,8 @@ Do not publish tiles or a built bundle until every item is ticked.
 
 ## Claims
 - [ ] Re-run the benchmark if the app changed; README numbers must match `results/*.json`.
+
+## Real-device test (owner, about 10 minutes)
+1. In `web/`: `npm run build` then `npm run preview -- --host`. Open the "Network" address it prints (same Wi-Fi) on the phone / laptop.
+2. Note: the picked quality (Settings > Controls > Quality line), whether it loads, how smooth orbiting feels, and whether the flood demo runs.
+3. Append `?debug=1` to the address for the frame-time panel; screenshot it. Send the numbers and the device model.
