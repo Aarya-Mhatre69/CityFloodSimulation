@@ -13,7 +13,7 @@ overture:
 osm:
   source: overpass         # only tagged buildings (height / building:levels) are requested: one small polite query
   date: "2026-11-18T00:00:00Z"   # Overpass attic pin, matches the Overture release date
-  user_agent: "citytwin (student project; https://github.com/<placeholder>)"
+  user_agent: "citytwin (student project; https://github.com/Aarya-Mhatre69/CityFloodSimulation)"
 
 dem:
   product: "Copernicus GLO-30"

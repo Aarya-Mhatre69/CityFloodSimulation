@@ -1,0 +1,21 @@
+name: Device test report
+description: Tell us how it runs on your phone or laptop
+labels: [testing, good first issue]
+body:
+  - type: input
+    id: device
+    attributes: { label: Device and graphics card, placeholder: "Pixel 7 / Intel Iris Xe laptop" }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and version }
+    validations: { required: true }
+  - type: dropdown
+    id: tier
+    attributes: { label: Quality tier chosen by Auto, options: [Lite, Balanced, High, Ultra, Not sure] }
+  - type: input
+    id: fps
+    attributes: { label: Rough frame rate (add ?debug=1 to the URL to see it) }
+  - type: textarea
+    id: notes
+    attributes: { label: Anything odd, description: Layout problems, slow loading, flood demo behaviour }

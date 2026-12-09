@@ -115,4 +115,4 @@ def test_overpass_query_uses_pin_and_only_tagged():
 
 def test_user_agent_has_no_personal_info():
     ua = _cfg()["osm"]["user_agent"]
-    assert ua == "citytwin (student project; https://github.com/<placeholder>)"
+    assert ua == "citytwin (student project; https://github.com/Aarya-Mhatre69/CityFloodSimulation)"

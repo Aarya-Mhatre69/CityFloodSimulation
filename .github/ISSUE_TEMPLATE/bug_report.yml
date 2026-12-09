@@ -1,0 +1,17 @@
+name: Bug report
+description: Something looks wrong or broke
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, description: Include the URL options you used (for example ?q=high&flood=1) }
+  - type: input
+    id: env
+    attributes: { label: Browser, OS and graphics card }
+  - type: textarea
+    id: shot
+    attributes: { label: Screenshot or console output }

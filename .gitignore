@@ -1,6 +1,7 @@
 # data and caches
 cache/
-out/
+out/*
+!out/navi_mumbai/
 spike/data/
 spike/web/public/
 spike/web/dist/
@@ -17,3 +18,6 @@ __pycache__/
 *.parquet
 *.state
 .env
+
+# Brotli copies are optional and not committed
+out/**/*.br

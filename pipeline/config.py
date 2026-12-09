@@ -21,7 +21,7 @@ DEFAULTS = {
         "date": None,
         "require_pin": False,      # True: fail when Overpass answers with data newer than `date` (attic pin not honoured)
         "min_elements": 1,         # fail loudly if fewer tagged elements come back (0 disables the check)
-        "user_agent": "citytwin (student project; https://github.com/<placeholder>)",
+        "user_agent": "citytwin (student project; https://github.com/Aarya-Mhatre69/CityFloodSimulation)",
     },
     "dem": {
         "product": "Copernicus GLO-30",

@@ -1,0 +1,16 @@
+name: Feature idea
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would you like to see, description: And why would it help? }
+    validations: { required: true }
+  - type: textarea
+    id: ref
+    attributes: { label: References, description: Screenshots, links to open data or similar projects }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help build it?
+      options: [{ label: "I would like to work on this" }]

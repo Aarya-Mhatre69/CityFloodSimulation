@@ -1,0 +1,11 @@
+Navi Mumbai (Vashi to Nerul) tiles, built 2026-12-09T17:03:58+05:30
+
+Buildings (buildings/*): © OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits; building heights partly from Google Open Buildings 2.5D Temporal (CC BY 4.0)
+Derived database under the ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/ (see LICENSE-DATA).
+Overture sub-source licences: Google Open Buildings: CC-BY-4.0; Microsoft ML Buildings: ODbL-1.0; OpenStreetMap: ODbL-1.0
+Details: https://docs.overturemaps.org/attribution/
+
+Terrain (terrain/*): Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
+Redistributors of the terrain tiles must keep this notice (Copernicus licence, Art. 6).

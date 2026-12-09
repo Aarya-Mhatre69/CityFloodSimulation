@@ -1,0 +1,1310 @@
+{
+ "schema": "citytwin-manifest/1",
+ "name": "navi_mumbai",
+ "title": "Navi Mumbai (Vashi to Nerul)",
+ "build_date": "2026-12-09T17:03:58+05:30",
+ "bbox": [
+  72.985,
+  19.02,
+  73.035,
+  19.085
+ ],
+ "projection": {
+  "type": "local-equirectangular",
+  "origin_lonlat": [
+   72.985,
+   19.02
+  ],
+  "m_per_deg": [
+   105258.91034880391,
+   110692.68920673565
+  ],
+  "axes": "X east, Y north, Z up (metres)",
+  "vertical_datum": "EGM2008 (Copernicus DEM)"
+ },
+ "chunk_m": 1000,
+ "grid": {
+  "nx": 6,
+  "ny": 8
+ },
+ "buildings": {
+  "format": "CTB2",
+  "unit_m": 0.1,
+  "count": 22704,
+  "height_source_enum": {
+   "osm_height": 0,
+   "osm_levels": 1,
+   "overture": 2,
+   "estimated": 3,
+   "satellite_ml": 4
+  },
+  "height_source_counts": {
+   "osm_height": 0,
+   "osm_levels": 83,
+   "overture": 9,
+   "estimated": 2956,
+   "satellite_ml": 19656
+  },
+  "height_source_shares": {
+   "osm_height": 0.0,
+   "osm_levels": 0.0036557434813248766,
+   "overture": 0.0003964059196617336,
+   "estimated": 0.13019732205778717,
+   "satellite_ml": 0.8657505285412262
+  },
+  "bbox_rule": "centroid",
+  "chunks": [
+   {
+    "cx": 0,
+    "cy": 4,
+    "n": 44,
+    "rings": 44,
+    "verts": 190,
+    "file": "buildings/0_4.bin",
+    "file_br": "buildings/0_4.bin.br",
+    "bytes_raw": 1188,
+    "bytes_br": 709
+   },
+   {
+    "cx": 0,
+    "cy": 5,
+    "n": 1179,
+    "rings": 1181,
+    "verts": 5258,
+    "file": "buildings/0_5.bin",
+    "file_br": "buildings/0_5.bin.br",
+    "bytes_raw": 31688,
+    "bytes_br": 16196
+   },
+   {
+    "cx": 0,
+    "cy": 6,
+    "n": 225,
+    "rings": 228,
+    "verts": 1611,
+    "file": "buildings/0_6.bin",
+    "file_br": "buildings/0_6.bin.br",
+    "bytes_raw": 8516,
+    "bytes_br": 4659
+   },
+   {
+    "cx": 1,
+    "cy": 2,
+    "n": 1,
+    "rings": 1,
+    "verts": 4,
+    "file": "buildings/1_2.bin",
+    "file_br": "buildings/1_2.bin.br",
+    "bytes_raw": 68,
+    "bytes_br": 63
+   },
+   {
+    "cx": 1,
+    "cy": 3,
+    "n": 1,
+    "rings": 1,
+    "verts": 4,
+    "file": "buildings/1_3.bin",
+    "file_br": "buildings/1_3.bin.br",
+    "bytes_raw": 68,
+    "bytes_br": 59
+   },
+   {
+    "cx": 1,
+    "cy": 4,
+    "n": 226,
+    "rings": 226,
+    "verts": 1455,
+    "file": "buildings/1_4.bin",
+    "file_br": "buildings/1_4.bin.br",
+    "bytes_raw": 7888,
+    "bytes_br": 4449
+   },
+   {
+    "cx": 1,
+    "cy": 5,
+    "n": 557,
+    "rings": 568,
+    "verts": 3426,
+    "file": "buildings/1_5.bin",
+    "file_br": "buildings/1_5.bin.br",
+    "bytes_raw": 18780,
+    "bytes_br": 9804
+   },
+   {
+    "cx": 1,
+    "cy": 6,
+    "n": 1125,
+    "rings": 1127,
+    "verts": 7602,
+    "file": "buildings/1_6.bin",
+    "file_br": "buildings/1_6.bin.br",
+    "bytes_raw": 40580,
+    "bytes_br": 21619
+   },
+   {
+    "cx": 1,
+    "cy": 7,
+    "n": 220,
+    "rings": 220,
+    "verts": 1112,
+    "file": "buildings/1_7.bin",
+    "file_br": "buildings/1_7.bin.br",
+    "bytes_raw": 6460,
+    "bytes_br": 3535
+   },
+   {
+    "cx": 2,
+    "cy": 0,
+    "n": 101,
+    "rings": 102,
+    "verts": 469,
+    "file": "buildings/2_0.bin",
+    "file_br": "buildings/2_0.bin.br",
+    "bytes_raw": 2828,
+    "bytes_br": 1585
+   },
+   {
+    "cx": 2,
+    "cy": 1,
+    "n": 686,
+    "rings": 687,
+    "verts": 3697,
+    "file": "buildings/2_1.bin",
+    "file_br": "buildings/2_1.bin.br",
+    "bytes_raw": 21000,
+    "bytes_br": 10592
+   },
+   {
+    "cx": 2,
+    "cy": 2,
+    "n": 693,
+    "rings": 702,
+    "verts": 4056,
+    "file": "buildings/2_2.bin",
+    "file_br": "buildings/2_2.bin.br",
+    "bytes_raw": 22520,
+    "bytes_br": 11330
+   },
+   {
+    "cx": 2,
+    "cy": 3,
+    "n": 190,
+    "rings": 190,
+    "verts": 1008,
+    "file": "buildings/2_3.bin",
+    "file_br": "buildings/2_3.bin.br",
+    "bytes_raw": 5776,
+    "bytes_br": 3284
+   },
+   {
+    "cx": 2,
+    "cy": 4,
+    "n": 643,
+    "rings": 644,
+    "verts": 4950,
+    "file": "buildings/2_4.bin",
+    "file_br": "buildings/2_4.bin.br",
+    "bytes_raw": 25628,
+    "bytes_br": 13358
+   },
+   {
+    "cx": 2,
+    "cy": 5,
+    "n": 1140,
+    "rings": 1141,
+    "verts": 5157,
+    "file": "buildings/2_5.bin",
+    "file_br": "buildings/2_5.bin.br",
+    "bytes_raw": 30924,
+    "bytes_br": 15894
+   },
+   {
+    "cx": 2,
+    "cy": 6,
+    "n": 700,
+    "rings": 703,
+    "verts": 3112,
+    "file": "buildings/2_6.bin",
+    "file_br": "buildings/2_6.bin.br",
+    "bytes_raw": 18788,
+    "bytes_br": 10036
+   },
+   {
+    "cx": 2,
+    "cy": 7,
+    "n": 86,
+    "rings": 87,
+    "verts": 427,
+    "file": "buildings/2_7.bin",
+    "file_br": "buildings/2_7.bin.br",
+    "bytes_raw": 2520,
+    "bytes_br": 1506
+   },
+   {
+    "cx": 3,
+    "cy": 0,
+    "n": 804,
+    "rings": 815,
+    "verts": 4508,
+    "file": "buildings/3_0.bin",
+    "file_br": "buildings/3_0.bin.br",
+    "bytes_raw": 25324,
+    "bytes_br": 13601
+   },
+   {
+    "cx": 3,
+    "cy": 1,
+    "n": 1266,
+    "rings": 1278,
+    "verts": 6364,
+    "file": "buildings/3_1.bin",
+    "file_br": "buildings/3_1.bin.br",
+    "bytes_raw": 36908,
+    "bytes_br": 19471
+   },
+   {
+    "cx": 3,
+    "cy": 2,
+    "n": 1581,
+    "rings": 1590,
+    "verts": 7249,
+    "file": "buildings/3_2.bin",
+    "file_br": "buildings/3_2.bin.br",
+    "bytes_raw": 43284,
+    "bytes_br": 22677
+   },
+   {
+    "cx": 3,
+    "cy": 3,
+    "n": 1064,
+    "rings": 1065,
+    "verts": 6182,
+    "file": "buildings/3_3.bin",
+    "file_br": "buildings/3_3.bin.br",
+    "bytes_raw": 34340,
+    "bytes_br": 17330
+   },
+   {
+    "cx": 3,
+    "cy": 4,
+    "n": 994,
+    "rings": 995,
+    "verts": 5075,
+    "file": "buildings/3_4.bin",
+    "file_br": "buildings/3_4.bin.br",
+    "bytes_raw": 29284,
+    "bytes_br": 14833
+   },
+   {
+    "cx": 3,
+    "cy": 5,
+    "n": 1557,
+    "rings": 1557,
+    "verts": 6658,
+    "file": "buildings/3_5.bin",
+    "file_br": "buildings/3_5.bin.br",
+    "bytes_raw": 40688,
+    "bytes_br": 20143
+   },
+   {
+    "cx": 3,
+    "cy": 6,
+    "n": 1435,
+    "rings": 1435,
+    "verts": 6150,
+    "file": "buildings/3_6.bin",
+    "file_br": "buildings/3_6.bin.br",
+    "bytes_raw": 37556,
+    "bytes_br": 18850
+   },
+   {
+    "cx": 3,
+    "cy": 7,
+    "n": 219,
+    "rings": 219,
+    "verts": 992,
+    "file": "buildings/3_7.bin",
+    "file_br": "buildings/3_7.bin.br",
+    "bytes_raw": 5980,
+    "bytes_br": 3274
+   },
+   {
+    "cx": 4,
+    "cy": 0,
+    "n": 431,
+    "rings": 434,
+    "verts": 2743,
+    "file": "buildings/4_0.bin",
+    "file_br": "buildings/4_0.bin.br",
+    "bytes_raw": 14896,
+    "bytes_br": 8180
+   },
+   {
+    "cx": 4,
+    "cy": 1,
+    "n": 484,
+    "rings": 486,
+    "verts": 3376,
+    "file": "buildings/4_1.bin",
+    "file_br": "buildings/4_1.bin.br",
+    "bytes_raw": 17896,
+    "bytes_br": 9794
+   },
+   {
+    "cx": 4,
+    "cy": 2,
+    "n": 662,
+    "rings": 676,
+    "verts": 3475,
+    "file": "buildings/4_2.bin",
+    "file_br": "buildings/4_2.bin.br",
+    "bytes_raw": 19920,
+    "bytes_br": 11017
+   },
+   {
+    "cx": 4,
+    "cy": 3,
+    "n": 666,
+    "rings": 666,
+    "verts": 3045,
+    "file": "buildings/4_3.bin",
+    "file_br": "buildings/4_3.bin.br",
+    "bytes_raw": 18208,
+    "bytes_br": 9614
+   },
+   {
+    "cx": 4,
+    "cy": 4,
+    "n": 647,
+    "rings": 647,
+    "verts": 3280,
+    "file": "buildings/4_4.bin",
+    "file_br": "buildings/4_4.bin.br",
+    "bytes_raw": 18984,
+    "bytes_br": 10033
+   },
+   {
+    "cx": 4,
+    "cy": 5,
+    "n": 875,
+    "rings": 875,
+    "verts": 3823,
+    "file": "buildings/4_5.bin",
+    "file_br": "buildings/4_5.bin.br",
+    "bytes_raw": 23208,
+    "bytes_br": 12092
+   },
+   {
+    "cx": 4,
+    "cy": 6,
+    "n": 922,
+    "rings": 922,
+    "verts": 3939,
+    "file": "buildings/4_6.bin",
+    "file_br": "buildings/4_6.bin.br",
+    "bytes_raw": 24088,
+    "bytes_br": 12564
+   },
+   {
+    "cx": 4,
+    "cy": 7,
+    "n": 171,
+    "rings": 171,
+    "verts": 725,
+    "file": "buildings/4_7.bin",
+    "file_br": "buildings/4_7.bin.br",
+    "bytes_raw": 4480,
+    "bytes_br": 2430
+   },
+   {
+    "cx": 5,
+    "cy": 0,
+    "n": 54,
+    "rings": 57,
+    "verts": 349,
+    "file": "buildings/5_0.bin",
+    "file_br": "buildings/5_0.bin.br",
+    "bytes_raw": 1924,
+    "bytes_br": 1173
+   },
+   {
+    "cx": 5,
+    "cy": 1,
+    "n": 166,
+    "rings": 166,
+    "verts": 671,
+    "file": "buildings/5_1.bin",
+    "file_br": "buildings/5_1.bin.br",
+    "bytes_raw": 4212,
+    "bytes_br": 2149
+   },
+   {
+    "cx": 5,
+    "cy": 2,
+    "n": 47,
+    "rings": 47,
+    "verts": 192,
+    "file": "buildings/5_2.bin",
+    "file_br": "buildings/5_2.bin.br",
+    "bytes_raw": 1232,
+    "bytes_br": 720
+   },
+   {
+    "cx": 5,
+    "cy": 3,
+    "n": 319,
+    "rings": 319,
+    "verts": 1338,
+    "file": "buildings/5_3.bin",
+    "file_br": "buildings/5_3.bin.br",
+    "bytes_raw": 8264,
+    "bytes_br": 4138
+   },
+   {
+    "cx": 5,
+    "cy": 4,
+    "n": 96,
+    "rings": 96,
+    "verts": 410,
+    "file": "buildings/5_4.bin",
+    "file_br": "buildings/5_4.bin.br",
+    "bytes_raw": 2536,
+    "bytes_br": 1395
+   },
+   {
+    "cx": 5,
+    "cy": 5,
+    "n": 172,
+    "rings": 172,
+    "verts": 719,
+    "file": "buildings/5_5.bin",
+    "file_br": "buildings/5_5.bin.br",
+    "bytes_raw": 4456,
+    "bytes_br": 2357
+   },
+   {
+    "cx": 5,
+    "cy": 6,
+    "n": 238,
+    "rings": 238,
+    "verts": 1022,
+    "file": "buildings/5_6.bin",
+    "file_br": "buildings/5_6.bin.br",
+    "bytes_raw": 6264,
+    "bytes_br": 3282
+   },
+   {
+    "cx": 5,
+    "cy": 7,
+    "n": 17,
+    "rings": 17,
+    "verts": 70,
+    "file": "buildings/5_7.bin",
+    "file_br": "buildings/5_7.bin.br",
+    "bytes_raw": 476,
+    "bytes_br": 331
+   }
+  ]
+ },
+ "terrain": {
+  "format": "CTT1",
+  "grid_n": 65,
+  "unit_m": 0.1,
+  "chunks": [
+   {
+    "cx": 0,
+    "cy": 0,
+    "file": "terrain/0_0.bin",
+    "file_br": "terrain/0_0.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 26
+   },
+   {
+    "cx": 1,
+    "cy": 0,
+    "file": "terrain/1_0.bin",
+    "file_br": "terrain/1_0.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 672
+   },
+   {
+    "cx": 2,
+    "cy": 0,
+    "file": "terrain/2_0.bin",
+    "file_br": "terrain/2_0.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 2832
+   },
+   {
+    "cx": 3,
+    "cy": 0,
+    "file": "terrain/3_0.bin",
+    "file_br": "terrain/3_0.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3554
+   },
+   {
+    "cx": 4,
+    "cy": 0,
+    "file": "terrain/4_0.bin",
+    "file_br": "terrain/4_0.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 4240
+   },
+   {
+    "cx": 5,
+    "cy": 0,
+    "file": "terrain/5_0.bin",
+    "file_br": "terrain/5_0.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 4594
+   },
+   {
+    "cx": 0,
+    "cy": 1,
+    "file": "terrain/0_1.bin",
+    "file_br": "terrain/0_1.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 27
+   },
+   {
+    "cx": 1,
+    "cy": 1,
+    "file": "terrain/1_1.bin",
+    "file_br": "terrain/1_1.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 1067
+   },
+   {
+    "cx": 2,
+    "cy": 1,
+    "file": "terrain/2_1.bin",
+    "file_br": "terrain/2_1.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3281
+   },
+   {
+    "cx": 3,
+    "cy": 1,
+    "file": "terrain/3_1.bin",
+    "file_br": "terrain/3_1.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 4077
+   },
+   {
+    "cx": 4,
+    "cy": 1,
+    "file": "terrain/4_1.bin",
+    "file_br": "terrain/4_1.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 4292
+   },
+   {
+    "cx": 5,
+    "cy": 1,
+    "file": "terrain/5_1.bin",
+    "file_br": "terrain/5_1.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 5150
+   },
+   {
+    "cx": 0,
+    "cy": 2,
+    "file": "terrain/0_2.bin",
+    "file_br": "terrain/0_2.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 27
+   },
+   {
+    "cx": 1,
+    "cy": 2,
+    "file": "terrain/1_2.bin",
+    "file_br": "terrain/1_2.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 1735
+   },
+   {
+    "cx": 2,
+    "cy": 2,
+    "file": "terrain/2_2.bin",
+    "file_br": "terrain/2_2.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3506
+   },
+   {
+    "cx": 3,
+    "cy": 2,
+    "file": "terrain/3_2.bin",
+    "file_br": "terrain/3_2.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3798
+   },
+   {
+    "cx": 4,
+    "cy": 2,
+    "file": "terrain/4_2.bin",
+    "file_br": "terrain/4_2.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 4133
+   },
+   {
+    "cx": 5,
+    "cy": 2,
+    "file": "terrain/5_2.bin",
+    "file_br": "terrain/5_2.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 5861
+   },
+   {
+    "cx": 0,
+    "cy": 3,
+    "file": "terrain/0_3.bin",
+    "file_br": "terrain/0_3.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 171
+   },
+   {
+    "cx": 1,
+    "cy": 3,
+    "file": "terrain/1_3.bin",
+    "file_br": "terrain/1_3.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 2665
+   },
+   {
+    "cx": 2,
+    "cy": 3,
+    "file": "terrain/2_3.bin",
+    "file_br": "terrain/2_3.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3077
+   },
+   {
+    "cx": 3,
+    "cy": 3,
+    "file": "terrain/3_3.bin",
+    "file_br": "terrain/3_3.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3558
+   },
+   {
+    "cx": 4,
+    "cy": 3,
+    "file": "terrain/4_3.bin",
+    "file_br": "terrain/4_3.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3794
+   },
+   {
+    "cx": 5,
+    "cy": 3,
+    "file": "terrain/5_3.bin",
+    "file_br": "terrain/5_3.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 6470
+   },
+   {
+    "cx": 0,
+    "cy": 4,
+    "file": "terrain/0_4.bin",
+    "file_br": "terrain/0_4.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 1960
+   },
+   {
+    "cx": 1,
+    "cy": 4,
+    "file": "terrain/1_4.bin",
+    "file_br": "terrain/1_4.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3242
+   },
+   {
+    "cx": 2,
+    "cy": 4,
+    "file": "terrain/2_4.bin",
+    "file_br": "terrain/2_4.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3289
+   },
+   {
+    "cx": 3,
+    "cy": 4,
+    "file": "terrain/3_4.bin",
+    "file_br": "terrain/3_4.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3367
+   },
+   {
+    "cx": 4,
+    "cy": 4,
+    "file": "terrain/4_4.bin",
+    "file_br": "terrain/4_4.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3692
+   },
+   {
+    "cx": 5,
+    "cy": 4,
+    "file": "terrain/5_4.bin",
+    "file_br": "terrain/5_4.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 6485
+   },
+   {
+    "cx": 0,
+    "cy": 5,
+    "file": "terrain/0_5.bin",
+    "file_br": "terrain/0_5.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3363
+   },
+   {
+    "cx": 1,
+    "cy": 5,
+    "file": "terrain/1_5.bin",
+    "file_br": "terrain/1_5.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3537
+   },
+   {
+    "cx": 2,
+    "cy": 5,
+    "file": "terrain/2_5.bin",
+    "file_br": "terrain/2_5.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3201
+   },
+   {
+    "cx": 3,
+    "cy": 5,
+    "file": "terrain/3_5.bin",
+    "file_br": "terrain/3_5.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3752
+   },
+   {
+    "cx": 4,
+    "cy": 5,
+    "file": "terrain/4_5.bin",
+    "file_br": "terrain/4_5.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3799
+   },
+   {
+    "cx": 5,
+    "cy": 5,
+    "file": "terrain/5_5.bin",
+    "file_br": "terrain/5_5.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 6075
+   },
+   {
+    "cx": 0,
+    "cy": 6,
+    "file": "terrain/0_6.bin",
+    "file_br": "terrain/0_6.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 2888
+   },
+   {
+    "cx": 1,
+    "cy": 6,
+    "file": "terrain/1_6.bin",
+    "file_br": "terrain/1_6.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3392
+   },
+   {
+    "cx": 2,
+    "cy": 6,
+    "file": "terrain/2_6.bin",
+    "file_br": "terrain/2_6.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 2668
+   },
+   {
+    "cx": 3,
+    "cy": 6,
+    "file": "terrain/3_6.bin",
+    "file_br": "terrain/3_6.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3633
+   },
+   {
+    "cx": 4,
+    "cy": 6,
+    "file": "terrain/4_6.bin",
+    "file_br": "terrain/4_6.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3973
+   },
+   {
+    "cx": 5,
+    "cy": 6,
+    "file": "terrain/5_6.bin",
+    "file_br": "terrain/5_6.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 6033
+   },
+   {
+    "cx": 0,
+    "cy": 7,
+    "file": "terrain/0_7.bin",
+    "file_br": "terrain/0_7.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 2731
+   },
+   {
+    "cx": 1,
+    "cy": 7,
+    "file": "terrain/1_7.bin",
+    "file_br": "terrain/1_7.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3441
+   },
+   {
+    "cx": 2,
+    "cy": 7,
+    "file": "terrain/2_7.bin",
+    "file_br": "terrain/2_7.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3419
+   },
+   {
+    "cx": 3,
+    "cy": 7,
+    "file": "terrain/3_7.bin",
+    "file_br": "terrain/3_7.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3762
+   },
+   {
+    "cx": 4,
+    "cy": 7,
+    "file": "terrain/4_7.bin",
+    "file_br": "terrain/4_7.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 3840
+   },
+   {
+    "cx": 5,
+    "cy": 7,
+    "file": "terrain/5_7.bin",
+    "file_br": "terrain/5_7.bin.br",
+    "bytes_raw": 8468,
+    "bytes_br": 6308
+   }
+  ]
+ },
+ "groundmap": {
+  "px_m": 3.0,
+  "size": [
+   1755,
+   2399
+  ],
+  "class_codes": {
+   "ground": 0,
+   "grass": 1,
+   "forest": 2,
+   "sand": 3,
+   "bare": 4,
+   "wetland": 5,
+   "residential": 6,
+   "industrial": 7,
+   "water": 8,
+   "crop": 9
+  },
+  "road_codes": {
+   "none": 0,
+   "path": 1,
+   "minor": 2,
+   "main": 3,
+   "major": 4,
+   "rail": 5
+  },
+  "class_share": {
+   "ground": 0.2711,
+   "grass": 0.1078,
+   "forest": 0.0549,
+   "sand": 0.0,
+   "bare": 0.065,
+   "wetland": 0.127,
+   "residential": 0.0235,
+   "industrial": 0.147,
+   "water": 0.2023,
+   "crop": 0.0014
+  },
+  "road_share": 0.1288,
+  "trees": 39269,
+  "mapped_trees": 819,
+  "mapped_shrubs": 106,
+  "generated_by_area": {
+   "forest": 18030,
+   "wetland": 16357,
+   "grass": 5351
+  },
+  "note": "Surface classes come from Overture land/land_cover/land_use/water; trees inside forest, wetland and park are generated on a seeded grid for looks",
+  "file": "ground.png",
+  "png_bytes": 246417,
+  "trees_file": "trees.bin",
+  "tree_floats_per_tree": 4,
+  "layers_release": "2026-11-18.0",
+  "layer_rows": {
+   "land": 955,
+   "land_cover": 151,
+   "land_use": 649,
+   "water": 96,
+   "segment": 8895
+  }
+ },
+ "height_model": {
+  "n_tagged": 92,
+  "min_tagged": 30,
+  "cv": {
+   "folds": 5,
+   "repeats": 5,
+   "seed": 0,
+   "note": "random k-fold out-of-fold error on tagged buildings (no spatial blocking: tagged buildings cluster, so this is optimistic)"
+  },
+  "selected": "prior_by_footprint_class",
+  "calibrated": false,
+  "candidates_cv": {
+   "constant_median": {
+    "mae_m": 18.565217391304348,
+    "rmse_m": 25.056457989039906,
+    "median_abs_err_m": 12.0,
+    "bias_m": -10.434782608695652
+   },
+   "ln_area": {
+    "mae_m": 19.59484260049764,
+    "rmse_m": 25.008045630380508,
+    "median_abs_err_m": 15.12799479095467,
+    "bias_m": -7.265088222528034
+   },
+   "ln_area_compactness": {
+    "mae_m": 19.7327726145285,
+    "rmse_m": 25.054793240058046,
+    "median_abs_err_m": 15.008891700152763,
+    "bias_m": -7.149223037845642
+   }
+  },
+  "baseline_constant_median_cv": {
+   "mae_m": 18.565217391304348,
+   "rmse_m": 25.056457989039906,
+   "median_abs_err_m": 12.0,
+   "bias_m": -10.434782608695652
+  },
+  "held_out": {
+   "mae_m": 19.59484260049764,
+   "rmse_m": 25.008045630380508,
+   "median_abs_err_m": 15.12799479095467,
+   "bias_m": -7.265088222528034
+  },
+  "improvement_vs_constant_mae_m": -1.0296252091932914,
+  "shows_skill_vs_constant": false,
+  "model": {
+   "kind": "prior_classes",
+   "classes": [
+    {
+     "max_area_m2": 60,
+     "height_m": 3.5
+    },
+    {
+     "max_area_m2": 200,
+     "height_m": 6.0
+    },
+    {
+     "height_m": 9.0
+    }
+   ]
+  },
+  "estimate_clip_m": [
+   2.5,
+   9.0
+  ],
+  "tagged_height_m": {
+   "min": 3.0,
+   "median": 21.0,
+   "max": 84.0
+  },
+  "fit_calibrated": true,
+  "fit_selected": "ln_area",
+  "estimate_mode": {
+   "requested": "auto",
+   "used": "prior",
+   "reason": "fitted model has no held-out skill vs a constant median; tagged median footprint is 5.9x the untagged one (limit 3.0x)",
+   "tagged_to_untagged_median_footprint_ratio": 5.882992461193873,
+   "shows_skill_vs_constant": false
+  },
+  "prior_classes": [
+   {
+    "max_area_m2": 60,
+    "height_m": 3.5
+   },
+   {
+    "max_area_m2": 200,
+    "height_m": 6.0
+   },
+   {
+    "height_m": 9.0
+   }
+  ],
+  "heldout_on_tagged": {
+   "note": "tagged buildings are a biased sample (mostly towers): these errors say the estimators cannot recover tower heights, which is expected; they are NOT the error on the untagged huts. No ground truth exists for those.",
+   "fit_cv_mae_m": 19.59484260049764,
+   "constant_median_cv_mae_m": 18.565217391304348,
+   "prior_mae_m": 23.26086956521739,
+   "flat_mae_m": 25.58695652173913,
+   "tagged_median_m": 21.0
+  },
+  "raster_heights": {
+   "n_compared": 92,
+   "min_validation": 20,
+   "min_spearman": 0.3,
+   "mode": "auto",
+   "caveat": "compared only on buildings that carry an OSM/Overture height tag, mostly towers: this is the only check available, it is not representative of the small untagged buildings",
+   "raster_mae_m": 10.592934626600016,
+   "raster_bias_m": -3.953804428162782,
+   "spearman": 0.6941838383307469,
+   "baseline_mae_m": 23.26086956521739,
+   "tagged_median_m": 21.0,
+   "raster_median_m": 17.65000057220459,
+   "used": true,
+   "reason": "raster shows skill against tagged heights",
+   "footprints_with_raster_height": 19748,
+   "untagged_with_raster_height": 19656,
+   "untagged_total": 22612,
+   "raster_height_m_untagged": {
+    "n": 19656,
+    "mean": 6.966592897001107,
+    "min": 0.5,
+    "p5": 1.0,
+    "p25": 3.200000047683716,
+    "p50": 5.900000095367432,
+    "p75": 9.049999475479126,
+    "p95": 15.612500190734863,
+    "p99": 28.399999618530273,
+    "max": 92.0999984741211
+   },
+   "applied_to": 19656
+  },
+  "m_per_level": 3.0,
+  "m_per_level_source": "config_default",
+  "level_height_pairs": 5,
+  "estimates_clipped": 0,
+  "tag_outliers_dropped": {
+   "overture_height": 0,
+   "osm_height": 0,
+   "overture_levels": 0,
+   "osm_levels": 0,
+   "max_height_m": 850.0,
+   "max_levels": 200
+  },
+  "tagged_median_footprint_m2": 526.6893715283225,
+  "untagged_median_footprint_m2": 89.52745987735602,
+  "heights_clamped_to_uint16": 0,
+  "estimated_height_m": {
+   "n": 22612,
+   "mean": 5.855541305501504,
+   "min": 3.5,
+   "p5": 3.5,
+   "p25": 3.5,
+   "p50": 6.0,
+   "p75": 9.0,
+   "p95": 9.0,
+   "p99": 9.0,
+   "max": 9.0
+  },
+  "caveat": "Heights of untagged buildings are ESTIMATES (height_source=estimated). Tagged buildings are few and skew to larger towers, so a model fitted on them would paint every hut as a tower; when it shows no held-out skill a footprint-class prior is used instead (see estimate_mode). No ground truth exists for the untagged buildings."
+ },
+ "ground_correction": {
+  "method": "low-percentile of the DSM in a window, applied only on built-up DEM pixels; water/void pixels are excluded from the window; building base = median of that surface under the footprint (vertices + representative point)",
+  "mode": "footprint_percentile",
+  "percentile": 10,
+  "window_px": 3,
+  "coverage_threshold": 0.2,
+  "water_max_m": 0.0,
+  "dem_pixels": 122472,
+  "built_up_pixels": 10628,
+  "built_up_share": 0.0867790188777843,
+  "water_or_void_pixels": 40670,
+  "water_or_void_share": 0.3320759030635574,
+  "dem_nodata_set_to_zero_px": 0,
+  "dem_nodata_interpolated_px": 0,
+  "dem_nodata_filled_px": 0,
+  "dsm_minus_ground_at_buildings_m": {
+   "n": 22704,
+   "mean": 2.536312145120563,
+   "min": 0.0,
+   "p5": 0.0,
+   "p25": 0.7141146580774937,
+   "p50": 1.9636959460266636,
+   "p75": 3.541259806713507,
+   "p95": 6.963707633498795,
+   "p99": 13.089180867584124,
+   "max": 30.57863756323922
+  },
+  "coastal_buildings": 222,
+  "dsm_minus_ground_coastal_buildings_m": {
+   "n": 222,
+   "mean": 1.2748203492850974,
+   "min": 0.0,
+   "p5": 0.0,
+   "p25": 0.0,
+   "p50": 0.39875603716525587,
+   "p75": 1.7436776366477467,
+   "p95": 4.851012217713473,
+   "p99": 9.213051800285227,
+   "max": 12.631813121134128
+  },
+  "dsm_minus_ground_inland_buildings_m": {
+   "n": 22482,
+   "mean": 2.5487688295203252,
+   "min": 0.0,
+   "p5": 0.0,
+   "p25": 0.7275646058274106,
+   "p50": 1.9740308259354942,
+   "p75": 3.551138529227055,
+   "p95": 6.971008578723063,
+   "p99": 13.17535673597942,
+   "max": 30.57863756323922
+  },
+  "share_buildings_lowered_over_1m": 0.6939746300211417,
+  "share_buildings_lowered_over_3m": 0.32179351656095845,
+  "median_shift_m_by_percentile": {
+   "5": 2.3819493083821928,
+   "10": 1.9636959460266636,
+   "25": 1.1384553705537073,
+   "50": 0.2498970782168577
+  },
+  "raw_dsm_at_buildings_m": {
+   "n": 22704,
+   "mean": 15.271760178612235,
+   "min": -1.6139720940101774,
+   "p5": 5.217939769154492,
+   "p25": 8.29674435104573,
+   "p50": 12.204634489774204,
+   "p75": 18.24343690161575,
+   "p95": 35.37427926881199,
+   "p99": 52.51198248602838,
+   "max": 90.55856313637952
+  },
+  "corrected_ground_at_buildings_m": {
+   "n": 22704,
+   "mean": 12.735448033491673,
+   "min": -1.6139720940101774,
+   "p5": 4.3003460924764,
+   "p25": 6.22019447917672,
+   "p50": 9.457441042138003,
+   "p75": 15.67538381548256,
+   "p95": 31.863101242689925,
+   "p99": 51.208147597687905,
+   "max": 90.55856313637952
+  },
+  "validated_against_dtm": false,
+  "flood_use_gate": "NOT validated against a DTM or survey benchmarks: do not present flood depths from this ground as accurate",
+  "caveat": "No ground-truth DTM in the pipeline: this measures how much the correction moves the surface, not its accuracy. At 30 m a pixel mixes roofs, trees and ground; a low percentile reduces the bias, it is not a bare-earth DTM."
+ },
+ "sources": [
+  {
+   "id": "overture",
+   "name": "Overture Maps Foundation buildings",
+   "licence": "ODbL-1.0 theme; sub-sources: Google Open Buildings: CC-BY-4.0; Microsoft ML Buildings: ODbL-1.0; OpenStreetMap: ODbL-1.0",
+   "source_licences": {
+    "Google Open Buildings": "CC-BY-4.0",
+    "Microsoft ML Buildings": "ODbL-1.0",
+    "OpenStreetMap": "ODbL-1.0"
+   },
+   "licences_declared_in_data": {
+    "Google Open Buildings": [
+     "ODbL-1.0"
+    ],
+    "Microsoft ML Buildings": [
+     "ODbL-1.0"
+    ],
+    "OpenStreetMap": [
+     "ODbL-1.0"
+    ]
+   },
+   "licence_note": "source_licences follow https://docs.overturemaps.org/attribution/; licences_declared_in_data is the raw `license` field of the downloaded parquet, which can disagree",
+   "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits; building heights partly from Google Open Buildings 2.5D Temporal (CC BY 4.0)",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "pin": "2026-11-18.0",
+   "footprint_dataset_counts": {
+    "Google Open Buildings": 7477,
+    "Microsoft ML Buildings": 2486,
+    "OpenStreetMap": 12751
+   },
+   "footprint_dataset_membership_counts": {
+    "Google Open Buildings": 7477,
+    "Microsoft ML Buildings": 2486,
+    "OpenStreetMap": 12751
+   },
+   "sha256": "fb79e6365c3fa9df812773261f0239fa4916607bfd6fc5201c8e972babe3e8b7"
+  },
+  {
+   "id": "osm",
+   "name": "OpenStreetMap height/levels tags",
+   "licence": "ODbL-1.0",
+   "attribution": "\u00a9 OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "pin": "2026-11-22T20:37:19Z",
+   "pinned_to_requested_date": false,
+   "sha256": "c6c814321b283dcfe538d01c5adebb705036dd733f8efc89d1facf0815c45eeb"
+  },
+  {
+   "id": "open-buildings-temporal",
+   "name": "Google Open Buildings 2.5D Temporal (building height)",
+   "licence": "CC BY 4.0 or ODbL 1.0 (user's choice)",
+   "attribution": "Building heights (where marked satellite_ml): Google Open Buildings 2.5D Temporal Dataset, Sentinel-2 based ML estimates",
+   "url": "https://sites.research.google/gr/open-buildings/temporal/",
+   "pin": "v1 2023",
+   "used": true,
+   "sha256": "6a37c8b46999ff5e86f8771ef688038b764a5934c788eeeae48fa7547bd35b7b"
+  },
+  {
+   "id": "copernicus-dem",
+   "name": "Copernicus DEM GLO-30",
+   "licence": "Copernicus free licence (modification notice required)",
+   "attribution": "Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+   "url": "https://doi.org/10.5270/ESA-c5d3d65",
+   "pin": "Copernicus GLO-30 tiles Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif, Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif",
+   "sha256": {
+    "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif": "b90f91a2b8cd69da327d8c133417d119a44f9880c8bb080114be5d8e9cf3dcdd",
+    "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif": "9e2f952a8d5b1a880382a4e440bd44637c6f0011edf59ca35a4e352c7f4bfceb"
+   },
+   "missing_tiles": [],
+   "footprints_over_missing_tiles": 0
+  }
+ ],
+ "attribution": {
+  "buildings": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits; building heights partly from Google Open Buildings 2.5D Temporal (CC BY 4.0)",
+  "terrain": "Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "ui": "Buildings \u00a9 OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits; heights partly Google Open Buildings 2.5D Temporal (CC BY 4.0). Terrain: Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+ },
+ "licence": {
+  "code": "MIT",
+  "building_tiles": "ODbL-1.0 (derived database; share-alike, our reading, not legal advice)",
+  "building_tiles_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "notice_file": "NOTICE.txt",
+  "terrain_tiles": "Copernicus WorldDEM-30 licence (License-COPDEM-30, Art. 4: distribution and modification allowed with notices; not ODbL); keep terrain files separate from building files. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Anyone who redistributes these terrain tiles must keep the source notice and this sentence, and bind later recipients to the same."
+ },
+ "release_pins": {
+  "overture": "2026-11-18.0",
+  "osm": "2026-11-22T20:37:19Z",
+  "osm_requested_date": "2026-11-18T00:00:00Z",
+  "osm_pinned": false,
+  "dem": "Copernicus GLO-30 tiles Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif, Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif",
+  "dem_accessed": "2026-12-09",
+  "sha256": {
+   "overture_parquet": "fb79e6365c3fa9df812773261f0239fa4916607bfd6fc5201c8e972babe3e8b7",
+   "osm_json": "c6c814321b283dcfe538d01c5adebb705036dd733f8efc89d1facf0815c45eeb",
+   "dem": {
+    "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif": "b90f91a2b8cd69da327d8c133417d119a44f9880c8bb080114be5d8e9cf3dcdd",
+    "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif": "9e2f952a8d5b1a880382a4e440bd44637c6f0011edf59ca35a4e352c7f4bfceb"
+   }
+  }
+ }
+}
