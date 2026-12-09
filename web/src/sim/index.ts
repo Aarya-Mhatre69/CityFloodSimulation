@@ -50,7 +50,7 @@ export function createFlood(deps: FloodDeps): FloodApi {
   const { renderer, scene } = deps;
   let tier = deps.tier;
   const scn: Scenario = { ...DEFAULTS };
-  let enabled = false, playing = true, timeScale = deps.timeScale ?? 120, soundOn = false, rainFxOn = true;
+  let enabled = false, playing = true, timeScale = deps.timeScale ?? 120, soundOn = true, rainFxOn = true;
   let ready = false, building: Promise<void> | null = null, failed = "";
   let grid: SimGrid | null = null, solver: GpuSolver | null = null, water: WaterHandle | null = null, rain: RainHandle | null = null;
   let nBuildings = 0, buildFootprintMs = 0;
@@ -166,7 +166,7 @@ export function createFlood(deps: FloodDeps): FloodApi {
       water.uniforms.uTide.value = scn.tideM;
       water.uniforms.uRain.value = Math.min(1, rainNow / 120) * 0.9;
       water.mesh.visible = true; rain.mesh.visible = rainFxOn;
-      const v = deps.view(); rain.update(v.focus, v.size, Math.min(1, Math.pow(rainNow / 90, 0.7)), rainTime);
+      const v = deps.view(); rain.update(v.focus, v.size, Math.min(1, Math.pow(rainNow / 90, 0.7)), rainTime, renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight));
       if (soundOn) audio.setLevel(Math.min(1, rainNow / 100));
 
       if (now - lastHud > 250 && stats) {

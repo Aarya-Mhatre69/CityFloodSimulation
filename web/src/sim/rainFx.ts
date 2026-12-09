@@ -4,8 +4,8 @@ import * as THREE from "three";
 import { U } from "../env";
 
 export interface RainHandle {
-  mesh: THREE.LineSegments;
-  update(focus: THREE.Vector3, size: number, amount: number, time: number): void;
+  mesh: THREE.Object3D;
+  update(focus: THREE.Vector3, size: number, amount: number, time: number, aspect?: number): void;
   dispose(): void;
 }
 
@@ -52,10 +52,36 @@ export function createRain(count: number): RainHandle {
         #include <colorspace_fragment>
       }`,
   });
-  const mesh = new THREE.LineSegments(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 7; mesh.visible = false;
+  const streaks = new THREE.LineSegments(geo, mat); streaks.frustumCulled = false; streaks.renderOrder = 7;
+  // Map-wide rain: slanted streaks drawn over the whole view, so rain is visible everywhere on screen, not only in the box around the focus.
+  const sheetU = { uAmt: { value: 0 }, uT: { value: 0 }, uAsp: { value: 1.5 } };
+  const sheetMat = new THREE.ShaderMaterial({
+    uniforms: sheetU, transparent: true, depthTest: false, depthWrite: false,
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: /* glsl */ `
+      uniform float uAmt, uT, uAsp; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float layer(vec2 uv, float cols, float speed, float len, float seedOff){
+        vec2 p = vec2((uv.x * uAsp + uv.y * 0.12) * cols, uv.y * cols * 0.5 + uT * speed);
+        vec2 id = floor(p), f = fract(p);
+        float r = h(id + seedOff);
+        float x = abs(f.x - (0.25 + 0.5 * h(id + 7.0 + seedOff)));
+        float on = step(r, uAmt) * (1.0 - smoothstep(0.0, 0.05, x)) * (1.0 - smoothstep(0.0, len, abs(f.y - 0.5)));
+        return on;
+      }
+      void main(){
+        float a = layer(vUv, 90.0, 9.0, 0.45, 0.0) * 0.16 + layer(vUv, 150.0, 13.0, 0.4, 5.0) * 0.12 + layer(vUv, 60.0, 6.0, 0.5, 9.0) * 0.2;
+        gl_FragColor = vec4(0.8, 0.86, 0.93, a * 0.6);
+      }`,
+  });
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), sheetMat); sheet.frustumCulled = false; sheet.renderOrder = 9;
+  const mesh = new THREE.Group(); mesh.add(streaks, sheet); mesh.visible = false;
   return {
     mesh,
-    update(focus, size, amount, time) { uniforms.uFocus.value.copy(focus); uniforms.uS.value = size; uniforms.uAmt.value = amount; uniforms.uRainTime.value = time; },
-    dispose() { geo.dispose(); mat.dispose(); },
+    update(focus, size, amount, time, aspect = 1.5) {
+      uniforms.uFocus.value.copy(focus); uniforms.uS.value = size; uniforms.uAmt.value = amount; uniforms.uRainTime.value = time;
+      sheetU.uAmt.value = amount * 0.5; sheetU.uT.value = time; sheetU.uAsp.value = aspect;
+    },
+    dispose() { geo.dispose(); mat.dispose(); sheet.geometry.dispose(); sheetMat.dispose(); },
   };
 }

@@ -68,7 +68,7 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
   setMode(DEFAULTS.mode);
 
   const fx = el("div", undefined, "flood-fx");
-  const rainFx = chk("Rain streaks", cb.onRainFx, true), sound = chk("Rain sound", cb.onSound, false);
+  const rainFx = chk("Rain streaks", cb.onRainFx, true), sound = chk("Rain sound", cb.onSound, true);
   fx.append(rainFx.l, sound.l);
 
   const ro = el("dl", undefined, "flood-readouts"); ro.setAttribute("aria-live", "off");
