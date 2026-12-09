@@ -15,7 +15,9 @@ Real buildings. Real terrain. Real rain physics on your GPU. Built only from fre
 
 **[▶ Live demo](https://cityfloodsimulation.vercel.app)** · [Contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/Aarya-Mhatre69/CityFloodSimulation/labels/good%20first%20issue) · [How it works](docs/design.md)
 
-<img src="docs/media/shot-dusk.jpg" alt="Navi Mumbai at dusk: 22,716 buildings, trees, roads and terrain rendered in the browser" width="860">
+<img src="docs/media/demo.gif" alt="20-second tour: golden-hour orbit, night, street level, then the rain and flood scenario" width="860">
+
+<sub>20-second tour: golden hour → night → street level → rain and flood. [Full quality MP4](docs/media/demo.mp4)</sub>
 
 </div>
 
@@ -34,8 +36,22 @@ Real buildings. Real terrain. Real rain physics on your GPU. Built only from fre
 | ⚡ **Small and fast** | Main script about 146 KB compressed; four quality tiers from integrated graphics to ultra |
 | 🔓 **Fully open** | Open data in, MIT code out, every number in the README traced to a file in `results/` |
 
+## 📸 Gallery
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/shot-dusk.jpg" alt="Golden hour over Vashi towers"><br><sub><b>Golden hour</b> over the Vashi towers, with sun shadows and haze</sub></td>
+<td width="50%"><img src="docs/media/shot-night.jpg" alt="Night view with lit windows"><br><sub><b>Night</b>: glowing windows, moonlit ground and sky</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/media/shot-street.jpg" alt="Street-level view with trees and roads"><br><sub><b>Street level</b>: roads, parks, ~150,000 trees and the Parsik hills</sub></td>
+<td width="50%"><img src="docs/media/shot-flood.jpg" alt="Flood scenario with ponding water"><br><sub><b>Flood scenario</b>: water pooling on the real terrain (uncalibrated demo)</sub></td>
+</tr>
+</table>
+
 <div align="center">
-<img src="docs/media/shot-rain.jpg" alt="The flood demo with rain falling across the whole view and the scenario banner" width="640">
+<img src="docs/media/shot-rain.jpg" alt="Rain falling across the whole view with the scenario banner" width="640"><br>
+<sub>Rain streaks cover the whole screen, with sound on by default</sub>
 </div>
 
 ## 🚀 Run it in two minutes
