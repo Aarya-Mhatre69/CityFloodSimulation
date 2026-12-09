@@ -80,6 +80,11 @@ the 77th to 84th percentile of peak depth, so the model does not single those pl
 unsurveyed reports, no measured depths) and it shows the scenario is too uniform to rank places, which fits it having no
 drains or pumps. Run it with `HOTSPOTS=1 npx vitest run tests/hotspots.test.ts` in `web/`.
 
+**Tried and dropped (2026-12-09): burning mapped waterways into the terrain.** OSM has 45 drains, canals and streams (about 20 km)
+here. Cutting them 1 m into the 30 m terrain changed the flooded share at peak from 22.1% to 21.9% and moved no landmark by more
+than one percentile, so the code was not kept. The uniform ponding comes from the assumed rain, the single drain number and
+the flat terrain, not from missing channels. Real drain capacity data (NMMC) is the missing piece.
+
 How we test it: automatic tests check that a basin fills to the right level, that water is conserved, and that the
 simulation stays stable (`npm test`). In the browser, `window.__flood.selfTest()` checks the graphics-card version
 against the plain version on the real terrain.
