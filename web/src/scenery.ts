@@ -38,7 +38,7 @@ function buildTrees(a: Float32Array, hf: Heightfield, tex: THREE.Texture): Scene
     let l = cells.get(k); if (!l) cells.set(k, (l = []));
     l.push(e, y, -n, a[i + 2] + Math.min(0.99, Math.max(0, (a[i + 3] - 0.7) / 0.6))); // w = kind (integer part) + scale (fraction)
   }
-  const base = new THREE.IcosahedronGeometry(1, 0);
+  const base = new THREE.IcosahedronGeometry(1, 1);
   const material = new THREE.ShaderMaterial({
     uniforms: { ...U },
     vertexShader: /* glsl */ `
@@ -84,7 +84,7 @@ function buildTrees(a: Float32Array, hf: Heightfield, tex: THREE.Texture): Scene
   let range = 2500, on = true;
   return {
     trees: group, count,
-    setTier(dd, enabled) { range = Math.min(dd * 0.4, 4500); on = enabled; group.visible = enabled; },
+    setTier(dd, enabled) { range = Math.min(dd * 0.3, 3000); on = enabled; group.visible = enabled; },
     update(cam) { if (!on) return; for (const m of meshes) m.visible = m.geometry.boundingSphere!.center.distanceTo(cam) < range + CELL; },
     dispose() { group.removeFromParent(); for (const m of meshes) m.geometry.dispose(); material.dispose(); base.dispose(); tex.dispose(); GU.uGOn.value = 0; GU.uGround.value = null; },
   };

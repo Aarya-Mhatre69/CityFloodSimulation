@@ -116,11 +116,19 @@ export function buildTerrain(hf: Heightfield, stepPx: number, waterQuality: numb
           if (guv.x > 0.0 && guv.x < 1.0 && guv.y > 0.0 && guv.y < 1.0) {
             vec3 g = texture2D(uGround, guv).rgb * 255.0 + 0.5;
             int k = int(g.r), rd = int(g.g);
-            if (k > 0 && k != 8 && h > -0.5) { c = mix(c, surf(k) * (0.85 + 0.3 * nz), 0.92); gh = 1.0; }
+            // bilinear coverage of the road mask removes the stair-stepping of the 3 m texels
+            vec2 px = guv * uGSize / 3.0 - 0.5, fp = fract(px); vec2 b = (floor(px) + 0.5) * 3.0 / uGSize;
+            vec2 o = 3.0 / uGSize;
+            vec4 r4 = vec4(texture2D(uGround, b).g, texture2D(uGround, b + vec2(o.x, 0.0)).g, texture2D(uGround, b + vec2(0.0, o.y)).g, texture2D(uGround, b + o).g);
+            vec4 rm = step(0.5 / 255.0, r4);
+            float cov = mix(mix(rm.x, rm.y, fp.x), mix(rm.z, rm.w, fp.x), fp.y);
+            float rcov = smoothstep(0.35, 0.65, cov);
+            if (rd == 0) { float mx = max(max(r4.x, r4.y), max(r4.z, r4.w)); rd = int(mx * 255.0 + 0.5); }
+            if (k > 0 && k != 8 && h > -0.5) { c = mix(c, surf(k) * (0.9 + 0.3 * nz), 0.92); gh = 1.0; }
             if (k == 8 && h > 0.4) { c = vec3(0.06, 0.17, 0.17); wet = 1.0; }
             if (rd > 0 && k != 8) {
-              vec3 rc = rd == 1 ? vec3(0.36, 0.33, 0.29) : rd == 5 ? vec3(0.16, 0.15, 0.14) : rd == 4 ? vec3(0.17, 0.17, 0.18) : vec3(0.2, 0.2, 0.21);
-              c = mix(c, rc, rd == 1 ? 0.7 : 0.95);
+              vec3 rc = rd == 1 ? vec3(0.4, 0.36, 0.3) : rd == 5 ? vec3(0.16, 0.15, 0.14) : rd == 4 ? vec3(0.19, 0.19, 0.2) : vec3(0.23, 0.23, 0.24);
+              c = mix(c, rc, rcov * (rd == 1 ? 0.7 : 0.95));
             }
           }
         }
