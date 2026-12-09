@@ -109,11 +109,12 @@ Useful URL options: `?q=lite|balanced|high|ultra` (quality), `?shadows=0` (turn 
 Tests: `python -m pytest tests/pipeline -q`, and in `web/`: `npm test && npm run build`.
 
 ## Not done yet
-* Real building heights.
-* A flood model checked against real events.
+* Measured building heights (86.6% are satellite estimates, 13.0% footprint guesses; only 0.4% are real tags).
+* A flood model checked against real events: needs gauge rainfall and measured depths, which NMMC does not publish as open data.
 * Testing on a real phone and a laptop with built-in graphics (only emulated so far).
 * Going live (see `docs/RELEASE_CHECKLIST.md`).
 
 ## More docs
 `docs/design.md` (why it is built this way), `docs/pipeline.md`, `docs/chunk-format.md`, `docs/data-licences.md`,
 `docs/prior-art.md`, `docs/plan.md`, `docs/RELEASE_CHECKLIST.md`, `spike/REPORT.md`.
+`docs/observations/` holds 31 press-sourced flood reports (about 14 dated events) and the list of sources tried; it is enough for a qualitative spot-check, not for calibration (no hourly rain, depths or drain capacities).
