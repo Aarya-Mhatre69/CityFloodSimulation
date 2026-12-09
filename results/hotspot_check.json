@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-09",
+ "scenario": {
+  "rainMmH": 60,
+  "drainMmH": 25,
+  "tideM": 0,
+  "manning": 0.04,
+  "mode": "cloudburst",
+  "note": "default scripted cloudburst, 3 h, ~122 mm; drain 25 mm/h assumed; tide 0 m",
+  "grid_m": 31.25,
+  "radius_m": 200
+ },
+ "city": {
+  "land_cells": 42686,
+  "flooded_share_at_peak": 0.221,
+  "peak_max_depth_m": 5.93,
+  "flood_threshold_m": 0.1
+ },
+ "landmarks": [
+  {
+   "name": "Inorbit Mall Vashi",
+   "peak_depth_max_m": 0.93,
+   "peak_depth_mean_m": 0.09,
+   "percentile_of_mean_among_land_cells": 77,
+   "reported_waterlogged": null
+  },
+  {
+   "name": "Sanpada Station",
+   "peak_depth_max_m": 0.79,
+   "peak_depth_mean_m": 0.12,
+   "percentile_of_mean_among_land_cells": 79,
+   "reported_waterlogged": "Sanpada reported waterlogged in the first heavy showers (news, 2025); the exact spot is not known"
+  },
+  {
+   "name": "APMC Fruit & Vegetable Market",
+   "peak_depth_max_m": 1.13,
+   "peak_depth_mean_m": 0.16,
+   "percentile_of_mean_among_land_cells": 81,
+   "reported_waterlogged": "APMC market area reported waterlogged (Free Press Journal, 2025)"
+  },
+  {
+   "name": "Nerul Railway Station",
+   "peak_depth_max_m": 1.35,
+   "peak_depth_mean_m": 0.13,
+   "percentile_of_mean_among_land_cells": 80,
+   "reported_waterlogged": null
+  },
+  {
+   "name": "Dr. DY Patil Sports Stadium",
+   "peak_depth_max_m": 1.77,
+   "peak_depth_mean_m": 0.21,
+   "percentile_of_mean_among_land_cells": 83,
+   "reported_waterlogged": null
+  },
+  {
+   "name": "Jewel of Navi Mumbai",
+   "peak_depth_max_m": 0.55,
+   "peak_depth_mean_m": 0.19,
+   "percentile_of_mean_among_land_cells": 82,
+   "reported_waterlogged": null
+  },
+  {
+   "name": "Wonders Park",
+   "peak_depth_max_m": 1.59,
+   "peak_depth_mean_m": 0.23,
+   "percentile_of_mean_among_land_cells": 84,
+   "reported_waterlogged": null
+  }
+ ],
+ "caveat": "Only 2 of 7 landmarks have any press report of waterlogging, and neither is a surveyed point. The scenario is uncalibrated (no drains, pumps, sea walls). Passing or failing this proves nothing either way; it only shows whether the model is wildly off."
+}

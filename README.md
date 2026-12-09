@@ -74,6 +74,12 @@ What it does **not** do: it is not checked against any real flood; it has no dra
 walls or sea walls (so high-tide flooding looks worse than reality); small terrain errors create puddles that real streets
 would not have. Treat it as a picture of "what if", not information about a real flood.
 
+**Spot-check against the news (2026-12-09, `results/hotspot_check.json`):** with the default cloudburst the scenario floods 22% of
+the land at its peak. Every landmark, including the two where the press reports waterlogging (APMC market, Sanpada), sits in
+the 77th to 84th percentile of peak depth, so the model does not single those places out. This is a weak check (two
+unsurveyed reports, no measured depths) and it shows the scenario is too uniform to rank places, which fits it having no
+drains or pumps. Run it with `HOTSPOTS=1 npx vitest run tests/hotspots.test.ts` in `web/`.
+
 How we test it: automatic tests check that a basin fills to the right level, that water is conserved, and that the
 simulation stays stable (`npm test`). In the browser, `window.__flood.selfTest()` checks the graphics-card version
 against the plain version on the real terrain.
