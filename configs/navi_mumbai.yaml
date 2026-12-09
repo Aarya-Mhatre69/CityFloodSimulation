@@ -24,6 +24,10 @@ heights:
     enabled: true     # Google Open Buildings 2.5D Temporal (satellite ML), used only if it shows skill on tagged buildings
     year: 2023
 
+landmap:
+  enabled: true   # ground colours, roads and trees from Overture land / land_cover / land_use / water / segment
+  px_m: 3.0
+
 ground:
   percentile: 10
   window_px: 3

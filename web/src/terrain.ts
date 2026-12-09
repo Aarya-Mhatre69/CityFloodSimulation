@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { SHADOW_LAYER } from "./shadows";
 import { GLSL_COMMON, U } from "./env";
+import { GU } from "./scenery";
 import { hfExtent, sampleHF, type Heightfield } from "./data/heightfield";
 
 export interface TerrainHandle {
@@ -79,11 +80,23 @@ export function buildTerrain(hf: Heightfield, stepPx: number, waterQuality: numb
   const uWaterY = { value: waterSurfaceY };
 
   const tmat = new THREE.ShaderMaterial({
-    uniforms: { ...U },
+    uniforms: { ...U, ...GU },
     vertexShader: `varying vec3 vW; varying vec3 vN; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN = normal; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
       ${GLSL_COMMON}
+      uniform sampler2D uGround; uniform vec2 uGSize; uniform float uGOn;
       varying vec3 vW; varying vec3 vN;
+      vec3 surf(int k){
+        if (k == 1) return vec3(0.17, 0.27, 0.085);   // grass / park
+        if (k == 2) return vec3(0.055, 0.15, 0.06);   // forest
+        if (k == 3) return vec3(0.52, 0.45, 0.30);    // sand
+        if (k == 4) return vec3(0.33, 0.27, 0.20);    // bare / construction
+        if (k == 5) return vec3(0.09, 0.17, 0.10);    // wetland / mangrove
+        if (k == 6) return vec3(0.30, 0.27, 0.23);    // residential ground
+        if (k == 7) return vec3(0.27, 0.27, 0.28);    // industrial / commercial
+        if (k == 9) return vec3(0.22, 0.25, 0.10);    // farmland
+        return vec3(0.0);
+      }
       void main(){
         vec3 n = normalize(vN);
         float h = vW.y, slope = 1.0 - n.y;
@@ -97,11 +110,25 @@ export function buildTerrain(hf: Heightfield, stepPx: number, waterQuality: numb
         c = mix(c, low, smoothstep(0.8, 3.5, h));
         c = mix(c, hill, smoothstep(25.0, 60.0, h));
         c = mix(c, rock, smoothstep(0.18, 0.5, slope));
+        float gh = 0.0, wet = 0.0;
+        if (uGOn > 0.5) {
+          vec2 guv = vec2(vW.x / uGSize.x, 1.0 + vW.z / uGSize.y);
+          if (guv.x > 0.0 && guv.x < 1.0 && guv.y > 0.0 && guv.y < 1.0) {
+            vec3 g = texture2D(uGround, guv).rgb * 255.0 + 0.5;
+            int k = int(g.r), rd = int(g.g);
+            if (k > 0 && k != 8 && h > -0.5) { c = mix(c, surf(k) * (0.85 + 0.3 * nz), 0.92); gh = 1.0; }
+            if (k == 8 && h > 0.4) { c = vec3(0.06, 0.17, 0.17); wet = 1.0; }
+            if (rd > 0 && k != 8) {
+              vec3 rc = rd == 1 ? vec3(0.36, 0.33, 0.29) : rd == 5 ? vec3(0.16, 0.15, 0.14) : rd == 4 ? vec3(0.17, 0.17, 0.18) : vec3(0.2, 0.2, 0.21);
+              c = mix(c, rc, rd == 1 ? 0.7 : 0.95);
+            }
+          }
+        }
         // faint 100 m survey grid near the camera
         vec2 g = abs(fract(vW.xz / 100.0 - 0.5) - 0.5) / fwidth(vW.xz / 100.0);
         float line = 1.0 - min(min(g.x, g.y), 1.0);
         float dist = length(vW - cameraPosition);
-        c += vec3(0.03, 0.035, 0.04) * line * (1.0 - smoothstep(400.0, 2500.0, dist)) * step(0.0, h);
+        c += vec3(0.03, 0.035, 0.04) * line * (1.0 - gh) * (1.0 - smoothstep(400.0, 2500.0, dist)) * step(0.0, h);
         gSun = sunShadow(vW, n);
         vec3 col = lightLambert(n, c);
         col = applyFog(col, dist);

@@ -23,6 +23,10 @@ export class CameraRig {
   private cTarget = new THREE.Vector3(); private cDist = 1800; private cYaw = 25 * D2R; private cPitch = 38 * D2R;
   pos = new THREE.Vector3(); private vel = new THREE.Vector3();
   flySpeed = 120;
+  /** Cinematic drift: slow orbit around the target with a gentle breathing dolly and pitch; any input stops it. */
+  cinematic = false; private cineT = 0;
+  onCinematic: (on: boolean) => void = () => {};
+  setCinematic(on: boolean) { if (on === this.cinematic) return; if (on && this.mode !== "orbit") this.setMode("orbit"); this.cinematic = on; this.cineT = 0; this.onCinematic(on); }
   private keys = new Set<string>();
   private pointers = new Map<number, { x: number; y: number }>();
   private lastPinch = 0;
@@ -80,7 +84,7 @@ export class CameraRig {
   private down = (e: PointerEvent) => {
     if (!this.inputEnabled) return;
     this.el.setPointerCapture(e.pointerId); this.el.focus({ preventScroll: true });
-    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.anim = null;
+    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.anim = null; this.setCinematic(false);
     if (this.pointers.size === 2) { const [a, b] = [...this.pointers.values()]; this.lastPinch = Math.hypot(a.x - b.x, a.y - b.y); }
   };
   private up = (e: PointerEvent) => { this.pointers.delete(e.pointerId); };
@@ -100,7 +104,7 @@ export class CameraRig {
     else { this.yaw += dx * 0.004; this.pitch = clamp(this.pitch + dy * 0.004, -85 * D2R, 88 * D2R); }
   };
   private wheel = (e: WheelEvent) => {
-    e.preventDefault(); if (!this.inputEnabled) return; this.anim = null;
+    e.preventDefault(); if (!this.inputEnabled) return; this.anim = null; this.setCinematic(false);
     const k = wheelZoomFactor(e.deltaY, e.deltaMode, e.ctrlKey);
     if (this.mode === "orbit") this.dist = clamp(this.dist * k, 40, 16000);
     else this.flySpeed = clamp(this.flySpeed / k, 10, 4000);
@@ -119,7 +123,7 @@ export class CameraRig {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === "KeyF") { this.setMode(this.mode === "orbit" ? "fly" : "orbit"); return; }
     if (/^(Key[WASDQE]|Arrow(Up|Down|Left|Right)|Equal|Minus|NumpadAdd|NumpadSubtract|Space|ShiftLeft)$/.test(e.code)) {
-      this.keys.add(e.code); this.anim = null;
+      this.keys.add(e.code); this.anim = null; this.setCinematic(false);
       if (e.code.startsWith("Arrow") || e.code === "Space") { if (t === document.body || t === this.el) e.preventDefault(); }
     }
   };
@@ -134,6 +138,12 @@ export class CameraRig {
       this.cYaw = a.from.y + (a.to.y - a.from.y) * e; this.cPitch = a.from.p + (a.to.p - a.from.p) * e;
       this.target.copy(this.cTarget); this.dist = this.cDist; this.yaw = this.cYaw; this.pitch = this.cPitch;
       if (u >= 1) this.anim = null;
+    }
+    if (this.cinematic && this.mode === "orbit" && !this.anim) {
+      this.cineT += dt;
+      this.yaw -= dt * 0.05;
+      this.pitch = clamp(0.5 + 0.12 * Math.sin(this.cineT * 0.11), 4 * D2R, 88 * D2R);
+      this.dist = clamp(this.dist * (1 + 0.012 * Math.cos(this.cineT * 0.17) * dt), 150, 16000);
     }
     if (this.mode === "orbit") {
       const pv = 1.6 * dt, c = Math.cos(this.yaw), s = Math.sin(this.yaw), mv = this.dist * 0.6 * dt * fast;

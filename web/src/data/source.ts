@@ -30,6 +30,8 @@ export interface CityManifest {
   buildDate: string;
   /** Names of Overture footprint sub-sources present in this build (from manifest.sources). */
   overtureSubsources: string[];
+  /** Ground map (surface + road classes) and tree points, when the build has them. */
+  scenery: { groundUrl: string; treesUrl: string; sizeM: [number, number] } | null;
 }
 
 const cityModules = import.meta.glob("../cities/*.json", { eager: true, import: "default" }) as Record<string, any>;
@@ -85,6 +87,7 @@ export async function loadManifest(id: string, base: string = import.meta.env.BA
     landmarks: m.landmarks ?? cfg.landmarks ?? [], landmarkSource: cfg.source ?? "",
     attributionShort: m.attribution?.ui ?? "© OpenStreetMap contributors, Overture Maps Foundation, Copernicus WorldDEM-30",
     sources: m.sources ?? [], licence: m.licence ?? {}, buildDate: m.build_date ?? "",
+    scenery: m.groundmap?.file && m.groundmap?.trees_file ? { groundUrl: root + m.groundmap.file + q, treesUrl: root + m.groundmap.trees_file + q, sizeM: [(m.bbox[2] - m.bbox[0]) * m.projection.m_per_deg[0], (m.bbox[3] - m.bbox[1]) * m.projection.m_per_deg[1]] } : null,
     overtureSubsources: Object.keys(((m.sources ?? []).find((x: any) => x.id === "overture") ?? {}).footprint_dataset_counts ?? {}).filter((n) => n !== "OpenStreetMap"),
   };
 }

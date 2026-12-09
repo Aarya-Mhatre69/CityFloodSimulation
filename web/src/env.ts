@@ -65,7 +65,7 @@ export function setHour(hour: number, drawDistance: number): void {
   grad(AMB_SKY, sinE, U.uAmbSky.value);
   U.uAmbGround.value.copy(U.uAmbSky.value).multiplyScalar(0.35).lerp(c("#2a2420"), 0.35);
   U.uFogColor.value.copy(U.uHorizon.value).lerp(U.uZenith.value, 0.12);
-  U.uFogDensity.value = FOG_K / drawDistance; // f = 1-exp(-(d*k)^2) >= 0.98 at 0.9*drawDistance, so culling is invisible
+  U.uFogDensity.value = FOG_K / drawDistance * 0.7; // f = 1-exp(-(d*k)^2) >= 0.98 at 0.9*drawDistance, so culling is invisible
   U.uNight.value = 1 - ss(-0.14, 0.03, sinE);
   U.uSunVis.value = ss(-0.1, 0.02, sinE);
 }

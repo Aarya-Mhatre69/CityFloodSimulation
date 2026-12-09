@@ -45,6 +45,8 @@ DEFAULTS = {
                 # mode: auto = use only if it shows skill on tagged buildings | always | never
                 "raster": {"enabled": False, "year": 2023, "block": 4, "mode": "auto", "min_validation": 20, "min_spearman": 0.3,
                            "min_cells": 2, "min_share": 0.3}},
+    # Ground map (surface classes + roads) and trees for the viewer, from Overture base/transportation layers.
+    "landmap": {"enabled": False, "px_m": 3.0, "seed": 0},
     "terrain": {"grid_n": 65},
 }
 

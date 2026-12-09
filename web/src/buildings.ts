@@ -45,9 +45,11 @@ export function createBuildingMaterial(windows: boolean): THREE.ShaderMaterial {
         float dist = length(vW - cameraPosition);
         bool wall = n.y < 0.5;
         // concrete palette: cool grey to warm sand, a few tinted facades
-        vec3 base = mix(vec3(0.30, 0.30, 0.31), vec3(0.42, 0.37, 0.32), fract(seed * 7.13));
-        base = mix(base, vec3(0.34, 0.38, 0.42), step(0.8, fract(seed * 3.7)) * 0.7);
-        if (!wall) base *= 0.75;
+        // Indian city palette: whitewash, sand, ochre, terracotta, pale blue/green wash, a few grey concrete blocks
+        float pk = fract(seed * 7.13), pj = fract(seed * 3.7);
+        vec3 base = pk < 0.25 ? vec3(0.62, 0.60, 0.55) : pk < 0.45 ? vec3(0.66, 0.56, 0.42) : pk < 0.6 ? vec3(0.62, 0.40, 0.30) : pk < 0.72 ? vec3(0.68, 0.62, 0.38) : pk < 0.84 ? vec3(0.46, 0.55, 0.58) : vec3(0.40, 0.40, 0.41);
+        base *= 0.85 + 0.3 * pj;
+        if (!wall) base = mix(vec3(0.34, 0.33, 0.32), base * 0.7, step(0.55, fract(seed * 5.9)));
         if (uEstMode > 0.5) {
           if (vEst > 0.5) {
             // estimated height: flat, desaturated slate; roofs hatched so the height is visibly 'not real'

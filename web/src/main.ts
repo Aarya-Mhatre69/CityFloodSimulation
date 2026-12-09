@@ -8,6 +8,7 @@ import { SunShadow } from "./shadows";
 import { buildTerrain, type TerrainHandle } from "./terrain";
 import { BuildingManager } from "./buildings";
 import { CameraRig } from "./camera";
+import { loadScenery } from "./scenery";
 import { SETTINGS, SOFTWARE_RE, TIERS, autoPrefFresh, fitPixelRatio, gpuString, loadPref, probeGpu, savePref, stepDown, type Tier } from "./quality";
 import { Bench, FrameStats, downloadJson } from "./stats";
 import { Loading, renderAbout, $ } from "./ui";
@@ -97,6 +98,9 @@ async function main() {
 
     const hf: Heightfield = await stage("tiles", () => loadHeightfield(m, (d, t) => loading.progress("tiles", d / t, `${d}/${t}`)));
     let terrain: TerrainHandle = await stage("mesh", () => buildTerrain(hf, Q.terrainStepPx, Q.waterLevel));
+    const scenery = await loadScenery(m, hf);
+    scenery?.setTier(Q.drawDistance, tier !== "lite");
+    if (scenery) scene.add(scenery.trees);
     const sky = createSky();
     scene.add(sky, terrain.group);
     setHour(17.6, Q.drawDistance);
@@ -166,7 +170,7 @@ async function main() {
     syncShadow();
     const applyTier = (t: Tier) => {
       const next = SETTINGS[t];
-      tier = t; Q = next; syncShadow(); applySize(true); bm.setQuality(Q, Q.windows); applyHour(Number(tod.value)); qText(); flood?.setTier(t, Q); // FLOOD-SCENARIO HOOK
+      tier = t; Q = next; syncShadow(); applySize(true); bm.setQuality(Q, Q.windows); scenery?.setTier(Q.drawDistance, tier !== "lite"); applyHour(Number(tod.value)); qText(); flood?.setTier(t, Q); // FLOOD-SCENARIO HOOK
       clearTimeout(rebuildTimer);                       // coalesce rapid switches: only the latest target is built
       if (terrain.waterQuality === Q.waterLevel && terrain.stepPx === Q.terrainStepPx) { rebuilding = false; $("notice").hidden = true; return; }
       const nt = $("notice"); rebuilding = true; nt.hidden = false; nt.textContent = "Rebuilding terrain for the new quality tier...";
@@ -231,6 +235,7 @@ async function main() {
       rig.update(dt / 1000);
       if (now - lastStream > 200) { lastStream = now; bm.update(camera.position); }
       sky.position.copy(camera.position);
+      if (now - lastStream < 1) scenery?.update(camera.position);
       flood?.update(dt, now); // FLOOD-SCENARIO HOOK: runs the sim passes before the per-frame render stats reset
       if (shadow) { if (rig.mode === "orbit") shadow.update(renderer, scene, rig.target, Math.min(1500, Math.max(300, rig.dist * 0.8)));
         else shadow.update(renderer, scene, camera.position.clone().addScaledVector(camera.getWorldDirection(v3), 250), 400); }
@@ -302,6 +307,7 @@ function setupPanel(m: CityManifest, rig: CameraRig, ground: (e: number, n: numb
   const orbit = $("modeOrbit"), fly = $("modeFly");
   const sync = () => { orbit.setAttribute("aria-pressed", String(rig.mode === "orbit")); fly.setAttribute("aria-pressed", String(rig.mode === "fly"));};
   orbit.onclick = () => { rig.setMode("orbit"); sync(); }; fly.onclick = () => { rig.setMode("fly"); sync(); }; rig.onModeChange = sync;
+  const cine = $("modeCine"); cine.onclick = () => { rig.setCinematic(!rig.cinematic); if (rig.cinematic) rig.dist = Math.min(Math.max(rig.dist, 500), 1600); }; rig.onCinematic = (on) => cine.setAttribute("aria-pressed", String(on));
   const ul = $("landmarks");
   m.landmarks.forEach((l, i) => {
     const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = l.name;

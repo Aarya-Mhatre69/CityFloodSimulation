@@ -18,7 +18,7 @@ from shapely.ops import linemerge, polygonize
 from shapely.strtree import STRtree
 
 from . import chunks as ch
-from . import fetch, heights as hz, rasterheights as rh, terrain as tr
+from . import fetch, heights as hz, landmap as lm, rasterheights as rh, terrain as tr
 from .geo import Frame
 
 
@@ -499,6 +499,18 @@ def build(cfg, out_root="out", cache_root="cache", results_dir="results", offlin
             t_chunks.append(dict(cx=cx, cy=cy, **e))
     stage["terrain_secs"] = round(time.time() - t, 2)
 
+    # 8b. ground map + trees (viewer scenery)
+    t = time.time()
+    lm_rep, lm_meta = None, None
+    if cfg["landmap"]["enabled"]:
+        lm_meta = lm.fetch_layers(cfg, cache / "layers", offline=offline)
+        gimg, gtrees, lm_rep = lm.build_ground(cfg, cache / "layers", frame, float(cfg["landmap"]["px_m"]), int(cfg["landmap"]["seed"]))
+        lm.write_png(out / "ground.png", gimg)
+        (out / "trees.bin").write_bytes(gtrees.tobytes())
+        lm_rep.update(file="ground.png", png_bytes=(out / "ground.png").stat().st_size, trees_file="trees.bin", tree_floats_per_tree=4,
+                      layers_release=lm_meta["release"], layer_rows=lm_meta["rows"])
+    stage["landmap_secs"] = round(time.time() - t, 2)
+
     # 9. manifest + results
     sde = os.environ.get("SOURCE_DATE_EPOCH")
     if sde and sde.isdigit():
@@ -544,7 +556,7 @@ def build(cfg, out_root="out", cache_root="cache", results_dir="results", offlin
         chunk_m=CH, grid=dict(nx=nx, ny=ny),
         buildings=dict(format="CTB2", unit_m=0.1, count=n_written, height_source_enum=ch.SOURCE_ENUM, height_source_counts=counts,
                        height_source_shares=shares, bbox_rule=cfg["bbox_rule"], chunks=b_chunks),
-        terrain=dict(format="CTT1", grid_n=N, unit_m=0.1, chunks=t_chunks),
+        terrain=dict(format="CTT1", grid_n=N, unit_m=0.1, chunks=t_chunks), groundmap=lm_rep,
         height_model=hrep, ground_correction=ground_report, sources=sources,
         attribution=dict(buildings=att["buildings"], terrain=att["terrain"], ui=att["ui"]),
         licence=dict(code="MIT", building_tiles="ODbL-1.0 (derived database; share-alike, our reading, not legal advice)",
