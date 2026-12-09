@@ -21,3 +21,6 @@ __pycache__/
 
 # Brotli copies are optional and not committed
 out/**/*.br
+
+.vercel
+.env*
