@@ -1,6 +1,6 @@
 {
   "name": "navi_mumbai",
-  "date": "2026-11-23T18:01:32+05:30",
+  "date": "2026-12-09T12:24:52+05:30",
   "hardware": {
     "python": "3.12.10",
     "os": "Windows-11-10.0.26200-SP0",
@@ -19,14 +19,14 @@
     6,
     8
   ],
-  "build_secs_total": 28.16,
+  "build_secs_total": 35.02,
   "stage_secs": {
-    "fetch_secs": 0.22,
-    "read_join_prep_secs": 4.64,
-    "dem_ground_secs": 11.61,
-    "heights_secs": 0.02,
-    "chunks_secs": 4.0,
-    "terrain_secs": 0.95
+    "fetch_secs": 0.09,
+    "read_join_prep_secs": 3.59,
+    "dem_ground_secs": 8.98,
+    "heights_secs": 11.85,
+    "chunks_secs": 8.6,
+    "terrain_secs": 1.82
   },
   "release_pins": {
     "overture": "2026-11-18.0",
@@ -34,7 +34,7 @@
     "osm_requested_date": "2026-11-18T00:00:00Z",
     "osm_pinned": false,
     "dem": "Copernicus GLO-30 tiles Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif, Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif",
-    "dem_accessed": "2026-11-23",
+    "dem_accessed": "2026-12-09",
     "sha256": {
       "overture_parquet": "fb79e6365c3fa9df812773261f0239fa4916607bfd6fc5201c8e972babe3e8b7",
       "osm_json": "c6c814321b283dcfe538d01c5adebb705036dd733f8efc89d1facf0815c45eeb",
@@ -84,13 +84,15 @@
     "osm_height": 0,
     "osm_levels": 83,
     "overture": 9,
-    "estimated": 22612
+    "estimated": 2956,
+    "satellite_ml": 19656
   },
   "height_source_shares": {
     "osm_height": 0.0,
     "osm_levels": 0.0036557434813248766,
     "overture": 0.0003964059196617336,
-    "estimated": 0.9959478505990134
+    "estimated": 0.13019732205778717,
+    "satellite_ml": 0.8657505285412262
   },
   "height_calibration": {
     "n_tagged": 92,
@@ -191,6 +193,37 @@
       "prior_mae_m": 23.26086956521739,
       "flat_mae_m": 25.58695652173913,
       "tagged_median_m": 21.0
+    },
+    "raster_heights": {
+      "n_compared": 92,
+      "min_validation": 20,
+      "min_spearman": 0.3,
+      "mode": "auto",
+      "caveat": "compared only on buildings that carry an OSM/Overture height tag, mostly towers: this is the only check available, it is not representative of the small untagged buildings",
+      "raster_mae_m": 10.592934626600016,
+      "raster_bias_m": -3.953804428162782,
+      "spearman": 0.6941838383307469,
+      "baseline_mae_m": 23.26086956521739,
+      "tagged_median_m": 21.0,
+      "raster_median_m": 17.65000057220459,
+      "used": true,
+      "reason": "raster shows skill against tagged heights",
+      "footprints_with_raster_height": 19748,
+      "untagged_with_raster_height": 19656,
+      "untagged_total": 22612,
+      "raster_height_m_untagged": {
+        "n": 19656,
+        "mean": 6.966592897001107,
+        "min": 0.5,
+        "p5": 1.0,
+        "p25": 3.200000047683716,
+        "p50": 5.900000095367432,
+        "p75": 9.049999475479126,
+        "p95": 15.612500190734863,
+        "p99": 28.399999618530273,
+        "max": 92.0999984741211
+      },
+      "applied_to": 19656
     },
     "m_per_level": 3.0,
     "m_per_level_source": "config_default",
@@ -311,11 +344,11 @@
   },
   "bytes": {
     "buildings_raw": 669628,
-    "buildings_brotli": 332572,
+    "buildings_brotli": 350126,
     "terrain_raw": 406464,
     "terrain_brotli": 164457,
-    "buildings_brotli_per_building": 14.648167723749118,
-    "manifest": 28504,
+    "buildings_brotli_per_building": 15.421335447498238,
+    "manifest": 30391,
     "overture_parquet": 3428273,
     "osm_json": 84455,
     "dem_tifs": 59202100
@@ -361,7 +394,7 @@
         "Copernicus_DSM_COG_10_N19_00_E072_00_DEM.tif": "b90f91a2b8cd69da327d8c133417d119a44f9880c8bb080114be5d8e9cf3dcdd",
         "Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif": "9e2f952a8d5b1a880382a4e440bd44637c6f0011edf59ca35a4e352c7f4bfceb"
       },
-      "secs": 0.21
+      "secs": 0.09
     }
   }
 }

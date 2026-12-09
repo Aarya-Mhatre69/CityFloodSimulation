@@ -390,7 +390,7 @@ def test_encoder_validates_ring_count_source_and_lengths():
     with pytest.raises(ValueError):
         ch.encode_buildings(0, 0, 1000, [10], [0], [3], [[]])
     with pytest.raises(ValueError):
-        ch.encode_buildings(0, 0, 1000, [10], [0], [4], [[sq]])
+        ch.encode_buildings(0, 0, 1000, [10], [0], [5], [[sq]])
     with pytest.raises(ValueError):
         ch.encode_buildings(0, 0, 1000, [10, 11], [0], [3], [[sq]])
 

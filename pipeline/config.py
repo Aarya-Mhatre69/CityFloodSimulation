@@ -40,7 +40,11 @@ DEFAULTS = {
                 # estimate: auto = fitted model only if it shows held-out skill vs a constant AND the tagged sample is
                 # not much larger than the untagged one, else footprint-class prior; fit | prior | flat force a choice.
                 "estimate": "auto", "max_footprint_ratio": 3.0,
-                "prior": [{"max_area_m2": 60, "height_m": 3.5}, {"max_area_m2": 200, "height_m": 6.0}, {"height_m": 9.0}]},
+                "prior": [{"max_area_m2": 60, "height_m": 3.5}, {"max_area_m2": 200, "height_m": 6.0}, {"height_m": 9.0}],
+                # Google Open Buildings 2.5D Temporal heights (satellite ML) for untagged buildings; off unless a city config turns it on.
+                # mode: auto = use only if it shows skill on tagged buildings | always | never
+                "raster": {"enabled": False, "year": 2023, "block": 4, "mode": "auto", "min_validation": 20, "min_spearman": 0.3,
+                           "min_cells": 2, "min_share": 0.3}},
     "terrain": {"grid_n": 65},
 }
 
@@ -90,6 +94,9 @@ def validate(cfg: dict) -> dict:
         raise ValueError("heights: need 0<m_per_level<=10 and 0<min_estimate_m<=fallback_height_m<=max_height_m")
     if h["max_height_m"] > 6553.5 or h["max_levels"] < 1 or h["cv_folds"] < 2 or h["cv_repeats"] < 1:
         raise ValueError("heights: max_height_m<=6553.5, max_levels>=1, cv_folds>=2, cv_repeats>=1")
+    r = h["raster"]
+    if r["mode"] not in ("auto", "always", "never") or r["block"] < 1 or r["min_validation"] < 3:
+        raise ValueError("heights.raster: mode auto|always|never, block>=1, min_validation>=3")
     if not h["prior"] or h["prior"][-1].get("max_area_m2") is not None:
         raise ValueError("heights.prior must be a list of classes ending with one that has no max_area_m2")
     if cfg["osm"].get("user_agent", "").find("<placeholder>") >= 0:

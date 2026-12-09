@@ -31,8 +31,3 @@
   .flood-banner { top: auto; bottom: calc(var(--stack-h, 210px) + 8px); font-size: 10px; letter-spacing: 0.08em; }
   .flood-panel { top: auto; left: 0; right: 0; width: auto; bottom: var(--attrib-h, 44px); max-height: 56dvh; border-radius: 16px 16px 0 0; border-width: 1px 0 0; background: rgba(10, 13, 18, 0.94); }
 }
-.flood-src { border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: grid; gap: 6px; }
-.flood-src h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
-.flood-src-now { margin: 0; font-size: 12px; }
-.flood-src .flood-ctrl { grid-template-columns: 1fr 1fr; }
-.flood-src .flood-btn { padding: 6px 4px; font-size: 12px; }

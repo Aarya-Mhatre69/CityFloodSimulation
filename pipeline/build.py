@@ -18,7 +18,7 @@ from shapely.ops import linemerge, polygonize
 from shapely.strtree import STRtree
 
 from . import chunks as ch
-from . import fetch, heights as hz, terrain as tr
+from . import fetch, heights as hz, rasterheights as rh, terrain as tr
 from .geo import Frame
 
 
@@ -412,6 +412,22 @@ def build(cfg, out_root="out", cache_root="cache", results_dir="results", offlin
     est, n_clipped = hz.estimate(model, area, perim, clip)
     H = np.where(tagged, h_poly, est)
     S = np.where(tagged, s_poly, hz.SRC_ESTIMATED).astype(np.uint8)
+    rcfg, raster_rep, raster_meta = hcfg["raster"], None, None
+    if rcfg["enabled"] and rcfg["mode"] != "never":
+        raster_meta = rh.fetch_heights(cfg, cache / "open_buildings_heights.tif", offline=offline)
+        rast_h, _ = rh.footprint_heights(cache / "open_buildings_heights.tif", polys_ll, rcfg["min_cells"], rcfg["min_share"])
+        base, _ = hz.estimate(model, area[tagged], perim[tagged], clip)
+        use, raster_rep = hz.check_raster(rast_h[tagged], h_poly[tagged], base, rcfg)
+        have = np.isfinite(rast_h)
+        raster_rep.update(footprints_with_raster_height=int(have.sum()), untagged_with_raster_height=int((have & ~tagged).sum()),
+                          untagged_total=int((~tagged).sum()), raster_height_m_untagged=dist(rast_h[have & ~tagged]) if (have & ~tagged).any() else None)
+        if use:
+            take = have & ~tagged
+            H = np.where(take, np.clip(rast_h, clip[0], hcfg["max_height_m"]), H)
+            S = np.where(take, hz.SRC_SATELLITE_ML, S).astype(np.uint8)
+            raster_rep["applied_to"] = int(take.sum())
+        log(f"satellite-ML heights: {raster_rep['reason']} (used={use})")
+    hrep["raster_heights"] = raster_rep
     hdm = np.rint(H * 10).astype(np.int64)
     n_over = int((hdm > 65535).sum())
     if n_over:
@@ -439,7 +455,7 @@ def build(cfg, out_root="out", cache_root="cache", results_dir="results", offlin
         groups.setdefault((int(cxs[i]), int(cys[i])), []).append(i)
     b_chunks, tot_raw, tot_br = [], 0, 0
     n_written = n_dropped = n_rings = n_holes = n_verts = 0
-    src_counts = np.zeros(4, int)
+    src_counts = np.zeros(len(ch.SOURCE_ENUM), int)
     for (cx, cy), idxs in sorted(groups.items()):
         origin = (cx * CH, cy * CH)
         bl, hh, gg, ss = [], [], [], []
@@ -510,6 +526,10 @@ def build(cfg, out_root="out", cache_root="cache", results_dir="results", offlin
              sha256=meta["overture"].get("sha256")),
         dict(id="osm", name="OpenStreetMap height/levels tags", licence="ODbL-1.0", attribution="© OpenStreetMap contributors",
              url="https://www.openstreetmap.org/copyright", pin=pins["osm"], pinned_to_requested_date=pinned, sha256=meta["osm"].get("sha256")),
+        *([dict(id="open-buildings-temporal", name="Google Open Buildings 2.5D Temporal (building height)", licence=raster_meta["licence"],
+                attribution="Building heights (where marked satellite_ml): Google Open Buildings 2.5D Temporal Dataset, Sentinel-2 based ML estimates",
+                url=raster_meta["url"], pin=f"v1 {raster_meta['year']}", used=bool(raster_rep and raster_rep.get("used")), sha256=raster_meta["sha256"])]
+          if raster_meta else []),
         dict(id="copernicus-dem", name="Copernicus DEM GLO-30", licence="Copernicus free licence (modification notice required)",
              attribution=att["terrain"], url="https://doi.org/10.5270/ESA-c5d3d65", pin=pins["dem"], sha256=meta["dem"]["sha256"],
              missing_tiles=missing_tiles, footprints_over_missing_tiles=over_missing),

@@ -297,7 +297,7 @@ function setupEstBadge(m: CityManifest) {
   if (m.estimatedShare == null) { t.textContent = "Height provenance unknown (not in manifest)"; note.textContent = "The manifest does not state how many building heights are measured. Treat all heights as approximate."; }
   else {
     t.textContent = `Heights estimated for ${(m.estimatedShare * 100).toFixed(1)}% of buildings`;
-    note.textContent = `Only buildings carrying a height or levels tag are measured; the remaining ${(m.estimatedShare * 100).toFixed(1)}% get a height estimated by the data pipeline (share read from manifest.json). Shapes are real, heights mostly are not.`;
+    note.textContent = `Only buildings carrying a height or levels tag are measured; the remaining ${(m.estimatedShare * 100).toFixed(1)}% get an estimated height (satellite machine-learning estimates where available, else a footprint-size guess; shares read from manifest.json). Shapes are real, heights are approximate.`;
   }
   // Proper disclosure: click/Enter/Space only (no hover/focus side effects, so touch can open it too).
   note.hidden = true; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "estNote");

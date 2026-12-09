@@ -19,12 +19,17 @@ dem:
   product: "Copernicus GLO-30"
   base_url: https://copernicus-dem-30m.s3.amazonaws.com
 
+heights:
+  raster:
+    enabled: true     # Google Open Buildings 2.5D Temporal (satellite ML), used only if it shows skill on tagged buildings
+    year: 2023
+
 ground:
   percentile: 10
   window_px: 3
   coverage_threshold: 0.2
 
 attribution:
-  buildings: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits"
+  buildings: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits; building heights partly from Google Open Buildings 2.5D Temporal (CC BY 4.0)"
   terrain: "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
-  ui: "Buildings © OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits. Terrain: Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  ui: "Buildings © OpenStreetMap contributors, Overture Maps Foundation (ODbL) and source credits; heights partly Google Open Buildings 2.5D Temporal (CC BY 4.0). Terrain: Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."

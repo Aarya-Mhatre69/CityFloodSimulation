@@ -18,7 +18,7 @@ MapLibre stays as a fallback and for a 2D minimap if useful. Unverified: integra
 5. Mark estimated heights in the UI with the measured share; calibrate the height heuristic against tagged
    buildings and report the error.
 6. Benchmarks: capped-vsync fps on iGPU and a phone, 5 runs, report variance.
-7. Flood overlay only after FloodSense is re-measured; label "scenario/demo".
+7. Flood overlay is a standalone scenario; label "scenario/demo".
 
 ## Open risks
 Heights ~99% estimated; DSM rooftop bias unproven; ODbL share-alike for hosted tiles is our reading, not legal advice.

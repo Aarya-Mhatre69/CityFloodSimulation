@@ -37,9 +37,9 @@ describe.skipIf(!HAVE_OUT)("CTB2 buildings parser (real chunk)", () => {
   });
   it("estimated share over all chunks equals manifest counts", () => {
     let est = 0, n = 0;
-    for (const r of man.buildings.chunks) { const k = decodeBuildings(ab(fs.readFileSync(path.join(out, r.file)))); n += k.count; est += k.source.filter((s) => s === 3).length; }
+    for (const r of man.buildings.chunks) { const k = decodeBuildings(ab(fs.readFileSync(path.join(out, r.file)))); n += k.count; est += k.source.filter((s) => s >= 3).length; }
     expect(n).toBe(man.buildings.count);
-    expect(est).toBe(man.buildings.height_source_counts.estimated);
+    const c = man.buildings.height_source_counts; expect(est).toBe(c.estimated + (c.satellite_ml ?? 0));
   });
   it("rejects wrong magic", () => { expect(() => decodeBuildings(new ArrayBuffer(64))).toThrow(/CTB2/); });
 });

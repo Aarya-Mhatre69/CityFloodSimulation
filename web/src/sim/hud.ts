@@ -10,7 +10,6 @@ export interface HudCallbacks {
   onMode(m: RainMode): void;
   onRain(v: number): void; onDrain(v: number): void; onTide(v: number): void;
   onRainFx(on: boolean): void; onSound(on: boolean): void;
-  onOpenFile(f: File): void; onApi(): void; onSave(): void; onLive(): void;
 }
 export interface Readouts {
   simTime: string; deep: string; rainNow: string; rainTotal: string; area: string; maxDepth: string; peak: string; mass: string; sim: string;
@@ -22,8 +21,6 @@ export interface Hud {
   setEnabled(on: boolean): void;
   setPlaying(p: boolean): void;
   open(o: boolean): void;
-  /** null = live scenario sim; otherwise the provenance label and disclaimer of a loaded FloodResult. */
-  setSource(src: { label: string; disclaimer: string } | null): void;
 }
 
 const TIMESCALES = [30, 60, 120, 300, 600];
@@ -32,7 +29,7 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
   const banner = el("div", "SCENARIO DEMO: uncalibrated, not a forecast", "flood-banner"); banner.id = "floodBanner"; banner.setAttribute("role", "note"); banner.hidden = true;
   const panel = el("aside", undefined, "flood-panel"); panel.id = "floodPanel"; panel.setAttribute("aria-label", "Flood scenario (demo)"); panel.hidden = true;
   const head = el("div", undefined, "flood-head");
-  head.append(el("h2", "Flood scenario (demo)"), el("p", "Uncalibrated physical scenario on the real terrain. Not FloodSense model output, not a forecast.", "flood-warn"));
+  head.append(el("h2", "Flood scenario (demo)"), el("p", "Uncalibrated physical scenario on the real terrain. Not a forecast.", "flood-warn"));
 
   const chk = (label: string, onChange: (v: boolean) => void, checked = false) => {
     const l = el("label", undefined, "chk"), i = el("input"); i.type = "checkbox"; i.checked = checked; i.onchange = () => onChange(i.checked); l.append(i, document.createTextNode(" " + label)); return { l, i };
@@ -96,7 +93,6 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
   const det = el("details", undefined, "flood-det"); det.append(el("summary", "Assumptions and limits"));
   const ul = el("ul");
   for (const t of [
-    "Not FloodSense. The FloodSense GNN was trained on a synthetic network, is worse than simple baselines, and has no Mumbai drainage data. Nothing here uses it.",
     "Physics: 2D shallow-water (local-inertial, Manning n = 0.04 everywhere) on a Copernicus 30 m DEM resampled to about 15.6 m. No calibration against any observed flood.",
     "Rain is uniform over the whole area. Drain capacity is one uniform number (infiltration and storm drains together); real drains, pumps, culverts, nullahs and their blockage are not in the model.",
     "The DEM is a surface model; the pipeline lowers it under building footprints. Footprints reduce storage and conveyance (porosity) but are not solid walls. Trees, rooftops without footprints, bridges and embankments stay as the DEM has them.",
@@ -106,21 +102,7 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
   ]) ul.append(el("li", t));
   det.append(ul);
 
-  const srcBox = el("div", undefined, "flood-src"); srcBox.setAttribute("role", "group"); srcBox.setAttribute("aria-label", "Data source");
-  const srcNow = el("p", "Showing: live scenario simulation", "flood-src-now");
-  const fileIn = el("input"); fileIn.type = "file"; fileIn.accept = ".json,application/json"; fileIn.hidden = true;
-  fileIn.onchange = () => { const f = fileIn.files?.[0]; if (f) cb.onOpenFile(f); fileIn.value = ""; };
-  const bOpen = el("button", "Open FloodResult file", "flood-btn"), bApi = el("button", "Ask FloodSense API", "flood-btn");
-  const bSave = el("button", "Save current water", "flood-btn"), bLive = el("button", "Back to live sim", "flood-btn");
-  for (const b of [bOpen, bApi, bSave, bLive]) b.type = "button";
-  bOpen.onclick = () => fileIn.click(); bApi.onclick = () => cb.onApi(); bSave.onclick = () => cb.onSave(); bLive.onclick = () => cb.onLive();
-  bApi.title = "Requests this city at the constant-rain value from the FloodSense API (/api/v1/flood-result).";
-  bSave.title = "Downloads the water on screen as a FloodResult JSON file.";
-  bLive.hidden = true;
-  const srcBtns = el("div", undefined, "flood-ctrl"); srcBtns.append(bOpen, bApi, bSave, bLive);
-  srcBox.append(el("h3", "Data source"), srcNow, srcBtns, fileIn);
-
-  panel.append(head, enable.l, status, srcBox, ctrl, modes, rainSl.row, drainSl.row, tideSl.row, fx, ro, legend, det);
+  panel.append(head, enable.l, status, ctrl, modes, rainSl.row, drainSl.row, tideSl.row, fx, ro, legend, det);
   root.append(banner, panel);
 
   const setOpen = (o: boolean) => { panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); if (o && innerWidth <= 720) { document.getElementById("panel")?.classList.remove("open"); document.getElementById("menuBtn")?.setAttribute("aria-expanded", "false"); } };
@@ -135,11 +117,5 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
     setEnabled(on) { enable.i.checked = on; banner.hidden = !on; btn.classList.toggle("on", on); },
     setPlaying: setPlay,
     open: setOpen,
-    setSource(src) {
-      srcNow.textContent = src ? `Showing: loaded result: ${src.label}` : "Showing: live scenario simulation";
-      banner.textContent = src ? `LOADED RESULT: ${src.label}. ${src.disclaimer.split(/(?<=\.)\s/)[0]}` : "SCENARIO DEMO: uncalibrated, not a forecast";
-      banner.title = src ? src.disclaimer : "";
-      bLive.hidden = !src;
-    },
   };
 }

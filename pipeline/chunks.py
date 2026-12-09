@@ -8,7 +8,7 @@ import numpy as np
 
 MAGIC = b"CTB2"
 HEADER = struct.Struct("<4sIIIiiII")  # 32 bytes
-SOURCE_ENUM = {"osm_height": 0, "osm_levels": 1, "overture": 2, "estimated": 3}
+SOURCE_ENUM = {"osm_height": 0, "osm_levels": 1, "overture": 2, "estimated": 3, "satellite_ml": 4}
 I16 = (-32768, 32767)
 
 
@@ -44,8 +44,8 @@ def encode_buildings(cx, cy, chunk_m, height_dm, ground_dm, source, buildings):
         raise ValueError("height/ground/source/buildings length mismatch")
     if nB and (min(len(b) for b in buildings) < 1):
         raise ValueError("every building needs ring_count >= 1")
-    if len(source) and (np.min(source) < 0 or np.max(source) > 3):
-        raise ValueError("source code must be 0..3")
+    if len(source) and (np.min(source) < 0 or np.max(source) > 4):
+        raise ValueError("source code must be 0..4")
     ring_count = np.array([len(b) for b in buildings], "<u2")
     ring_verts = np.array([len(r) for b in buildings for r in b], dtype=np.int64)
     if ring_verts.size and (ring_verts.min() < 3 or ring_verts.max() > 65535):
@@ -106,7 +106,7 @@ def decode_buildings(buf: bytes) -> dict:
     if nR and (rverts.min() < 3 or int(rverts.astype(np.int64).sum()) != nV):
         raise ValueError("ringVerts must be >= 3 and sum to nV")
     if src.size and src.max() > 3:
-        raise ValueError("source code > 3")
+        raise ValueError("source code > 4")
     rings, v, r = [], 0, 0
     for i in range(nB):
         bl = []

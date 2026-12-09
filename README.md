@@ -26,28 +26,6 @@ web/  (TypeScript + Three.js)  loads only the tiles near the camera, builds the 
                                background threads, adds sky, sea, lights and the flood simulation
 ```
 
-How it connects to FloodSense:
-
-```mermaid
-flowchart LR
-  subgraph FS["FloodSense (separate repo)"]
-    SWMM["SWMM 5.2 on a synthetic<br/>257-node network"] -->|400 storms| TRAIN["training/<br/>MLP, GNN, baselines"]
-    TRAIN -->|checkpoint + results/eval.json| API["FastAPI<br/>/predict  /flood-result"]
-    API --> DASH["React dashboard"]
-    METEO["Open-Meteo rain"] -.->|live rain, real cities only| API
-  end
-  subgraph CT["CityTwin (this repo)"]
-    DATA["Overture + OSM + Copernicus DEM"] --> PIPE["pipeline/ (Python)<br/>heights, ground, tiles"]
-    PIPE --> TILES["out/city/ tiles"]
-    TILES --> WEB["3D viewer (Three.js)"]
-    SIM["GPU flood scenario<br/>(uncalibrated)"] --> WEB
-  end
-  API ==>|"FloodResult v1 JSON<br/>(labels travel with the data)"| WEB
-  SIM ==>|"FloodResult v1 (save / load)"| WEB
-```
-Thick arrows are the shared **FloodResult** format ([FloodSense docs/FLOOD_RESULT_CONTRACT.md](https://github.com/Aarya-Mhatre69/Flood-sense/blob/main/docs/FLOOD_RESULT_CONTRACT.md)). The 3D viewer
-refuses any result made for a different city, so today it shows FloodSense output only once a real Navi Mumbai network exists.
-
 Adding another city is mostly config: copy `configs/navi_mumbai.yaml`, change the area and name, and add a city file
 under `web/src/cities/`.
 
@@ -66,9 +44,12 @@ All numbers come from files in `results/`.
 | Phone-sized screen (emulated) | Auto picks Balanced; layout works; 64 fps, but this still used the laptop's GPU, so it is **not** a phone measurement |
 
 Honest caveats:
-* **Most building heights are guesses.** 99.6% (22,622 of 22,716) have no real height in the open data, so we estimate
-  3.5, 6 or 9 m from the footprint size. Our attempt at a smarter estimate was no better than a constant. The app marks
-  guessed buildings in a different colour.
+* **Most building heights are estimates, not measurements.** Only 0.4% (92 of 22,716) carry a real height or floor count in
+  the open data. For 86.6% (19,656) we use the satellite machine-learning heights of Google's Open Buildings 2.5D Temporal
+  dataset (2023). On the buildings that do have a real height they correlate well (rank correlation 0.69, mean error 10.6 m,
+  and they run about 4 m low on towers), and beat our old footprint-size guess (mean error 23 m), so they are used. That check
+  covers mostly towers, not the small buildings that make up the city. The remaining 13.0% (2,956) have no satellite height
+  and still get a 3.5, 6 or 9 m guess from the footprint size. The app marks every non-measured building in a different colour.
 * The ~0.5 s freezes also happen in an empty WebGL page on the same laptop, so they seem to come from the machine, not the app.
   Only one real GPU has been tested. Phones and built-in laptop graphics were only approximated (software rendering and
   phone emulation above); a real phone test is still needed. When the app detects software rendering it shows a notice.
@@ -97,18 +78,7 @@ How we test it: automatic tests check that a basin fills to the right level, tha
 simulation stays stable (`npm test`). In the browser, `window.__flood.selfTest()` checks the graphics-card version
 against the plain version on the real terrain.
 
-**Data source box** (in the flood panel): the water on screen can come from three places, all in the **FloodResult**
-format shared with FloodSense:
-* the live simulation (default);
-* **Open FloodResult file**: e.g. one you saved earlier with **Save current water**; press Play to keep simulating from it;
-* **Ask FloodSense API**: asks the FloodSense model for this city. FloodSense has no Navi Mumbai drainage data yet, so it
-  answers "no network for this city", and nothing is drawn. Results made for another place are always refused, so nothing
-  is shown in the wrong spot.
-The banner always says where the water came from (scenario, model status, synthetic or not, calibrated or not).
-In development, `/api` is forwarded to the FloodSense API (`FLOODSENSE_API`, default `http://localhost:8000`).
-
-**Not FloodSense:** the flood demo does not use the FloodSense neural network. That model was trained on a made-up
-drainage network and has no Mumbai drain data.
+CityTwin is a standalone project: it does not use or connect to FloodSense or any other flood model.
 
 ## Data and licences
 * Buildings: Overture Maps (ODbL), which includes Google, Microsoft and Esri building data; heights and landmarks from
@@ -131,7 +101,6 @@ Tests: `python -m pytest tests/pipeline -q`, and in `web/`: `npm test && npm run
 * Real building heights.
 * A flood model checked against real events.
 * Testing on a real phone and a laptop with built-in graphics (only emulated so far).
-* FloodSense results for this city (needs a real drainage network first).
 * Going live (see `docs/RELEASE_CHECKLIST.md`).
 
 ## More docs

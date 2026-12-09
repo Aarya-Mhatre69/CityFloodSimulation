@@ -6,7 +6,7 @@ import re
 
 import numpy as np
 
-SRC_OSM_HEIGHT, SRC_OSM_LEVELS, SRC_OVERTURE, SRC_ESTIMATED = 0, 1, 2, 3
+SRC_OSM_HEIGHT, SRC_OSM_LEVELS, SRC_OVERTURE, SRC_ESTIMATED, SRC_SATELLITE_ML = 0, 1, 2, 3, 4
 FT = 0.3048
 # thousands-separated ("1,200", "1,234.5") or plain with decimal point/comma ("12", "12.5", "12,5")
 _NUM = re.compile(r"[-+]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)")
@@ -263,3 +263,39 @@ def select_estimator(area_t, per_t, h_t, area_u, cfg):
         tagged_median_m=cm)
     rep["model"] = model
     return model, clip, rep
+
+
+def check_raster(raster_h, tagged_h, baseline_h, cfg):
+    """Decide whether satellite-ML raster heights may replace estimates, judged on tagged buildings that also have a raster height.
+
+    Used only if there are at least `min_validation` such buildings, the rank correlation with the tagged heights is at least
+    `min_spearman`, and the raster's MAE beats `baseline_h` (the estimate it would replace) on the same buildings.
+    mode "always" uses the raster regardless (the report still says how it did); "never" skips it. Returns (use, report).
+    """
+    from scipy.stats import spearmanr
+    r, t, b = (np.asarray(x, float) for x in (raster_h, tagged_h, baseline_h))
+    ok = np.isfinite(r) & np.isfinite(t)
+    n = int(ok.sum())
+    rep = dict(n_compared=n, min_validation=cfg["min_validation"], min_spearman=cfg["min_spearman"], mode=cfg["mode"],
+               caveat="compared only on buildings that carry an OSM/Overture height tag, mostly towers: this is the only check available, "
+                      "it is not representative of the small untagged buildings")
+    if n:
+        e = r[ok] - t[ok]
+        rho = float(spearmanr(r[ok], t[ok]).statistic) if n >= 3 and np.ptp(r[ok]) > 0 else float("nan")
+        rep.update(raster_mae_m=float(np.mean(np.abs(e))), raster_bias_m=float(np.mean(e)), spearman=rho,
+                   baseline_mae_m=float(np.mean(np.abs(b[ok] - t[ok]))), tagged_median_m=float(np.median(t[ok])),
+                   raster_median_m=float(np.median(r[ok])))
+    if cfg["mode"] == "never":
+        use, why = False, "heights.raster.mode=never"
+    elif cfg["mode"] == "always":
+        use, why = True, "heights.raster.mode=always (forced)"
+    elif n < cfg["min_validation"]:
+        use, why = False, f"only {n} tagged buildings have a raster height (< {cfg['min_validation']}): cannot validate"
+    elif not (rep["spearman"] >= cfg["min_spearman"]):
+        use, why = False, f"rank correlation {rep['spearman']:.2f} with tagged heights is below {cfg['min_spearman']}"
+    elif not (rep["raster_mae_m"] < rep["baseline_mae_m"]):
+        use, why = False, f"raster MAE {rep['raster_mae_m']:.1f} m is not better than the estimate's {rep['baseline_mae_m']:.1f} m"
+    else:
+        use, why = True, "raster shows skill against tagged heights"
+    rep.update(used=use, reason=why)
+    return use, rep

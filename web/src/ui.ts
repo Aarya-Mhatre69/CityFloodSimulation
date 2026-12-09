@@ -50,14 +50,14 @@ export function renderAbout(m: CityManifest, tier: string, renderer: string, onT
   body.append(el("h3", "Building heights"));
   if (m.estimatedShare == null) body.append(el("p", "The manifest does not state how heights were obtained. Treat all heights as approximate."));
   else {
-    body.append(el("p", `${pc(m.estimatedShare)} of buildings have an estimated height (share from manifest.json). Footprints come from the data; most heights do not. ${m.heightModelNote} Estimated buildings are drawn desaturated with hatched roofs; measured ones in amber (toggle: Mark estimated heights).`));
+    body.append(el("p", `${pc(m.estimatedShare)} of buildings have an estimated height (share from manifest.json): from satellite machine-learning estimates where available, otherwise a guess from footprint size. Footprints come from the data; most heights are approximate. ${m.heightModelNote} Estimated buildings are drawn desaturated with hatched roofs; measured ones in amber (toggle: Mark estimated heights).`));
     if (m.heightShares) body.append(table(Object.entries(m.heightShares).map(([k, v]) => [k, pc(v)])));
   }
   body.append(el("h3", "Terrain"), el("p", "Copernicus DEM is a surface model (it includes buildings and trees); the pipeline lowers it under built-up pixels. See the build notes for the measured effect."));
   if (m.buildingCount != null) body.append(el("h3", "Coverage"), el("p", `${m.buildingCount.toLocaleString("en")} buildings in ${m.chunks.length} chunks. Build date ${m.buildDate}.`));
   if (m.landmarks.length) body.append(el("h3", "Landmarks"), el("p", `Coordinates from OpenStreetMap (ODbL)${m.landmarkSource ? `: ${m.landmarkSource}` : ""}.`), table(m.landmarks.map((l) => [l.name, `${l.lat.toFixed(5)}, ${l.lon.toFixed(5)}`, l.osm ?? ""])));
   // FLOOD-SCENARIO HOOK: honesty note for the optional flood demo (src/sim/)
-  body.append(el("h3", "Flood scenario (demo)"), el("p", "The optional Flood demo is a simple, uncalibrated shallow-water scenario on the terrain above: uniform rain, one assumed drain capacity, a fixed tide level. It is not a forecast and does not use the FloodSense model. Footprints act as partial obstacles; drains, pumps, creek bunds and sea defences are not modelled."));
+  body.append(el("h3", "Flood scenario (demo)"), el("p", "The optional Flood demo is a simple, uncalibrated shallow-water scenario on the terrain above: uniform rain, one assumed drain capacity, a fixed tide level. It is not a forecast. Footprints act as partial obstacles; drains, pumps, creek bunds and sea defences are not modelled."));
   body.append(el("h3", "Software"), el("p", `three.js (MIT), earcut (ISC). Quality tier: ${tier}. GPU: ${renderer}.`));
   const about = $("about"), open = $("aboutBtn"), close = $("aboutClose");
   const hide = () => { about.hidden = true; onToggle(false); open.focus(); };

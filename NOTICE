@@ -47,3 +47,12 @@ re-verify at the URLs below before public release (see docs/data-licences.md).
   The pipeline sends one polite Overpass API query per city (descriptive User-Agent, no
   parallel requests) and reads public S3 buckets anonymously. OSM and Overture data are
   fetched fresh by the build; they are not stored in this repository.
+
+4. Building heights: Google Open Buildings 2.5D Temporal Dataset
+-----------------------------------------------------------------
+  Heights marked satellite_ml come from the building_height band of the Open Buildings 2.5D Temporal
+  Dataset (Google Research, Sentinel-2 machine-learning estimates, v1, year 2023), licence CC BY 4.0
+  (or ODbL 1.0). https://sites.research.google/gr/open-buildings/temporal/
+  They are estimates, not measurements. Changes: the 0.5 m raster is averaged to 2 m cells and the
+  median per footprint is taken. Used only where it agreed with tagged heights (see manifest height_model.raster_heights).
+

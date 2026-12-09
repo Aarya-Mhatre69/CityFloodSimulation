@@ -1,15 +1,17 @@
 // Pure parsers for docs/chunk-format.md (CTB2 buildings, CTT1 terrain). No DOM, usable in workers and tests.
 // Input must be the raw (already brotli-decoded) bytes.
 
-export const HEIGHT_SOURCES = ["osm_height", "osm_levels", "overture", "estimated"] as const;
+export const HEIGHT_SOURCES = ["osm_height", "osm_levels", "overture", "estimated", "satellite_ml"] as const;
 export const SRC_ESTIMATED = 3;
+/** Heights that are not measured (a footprint prior or a satellite-ML estimate): drawn as "estimated". */
+export const isEstimatedSource = (s: number) => s >= SRC_ESTIMATED;
 
 export interface BuildingsChunk {
   cx: number; cy: number; chunkM: number;
   count: number; nRings: number; nVerts: number;
   heightM: Float32Array;      // above own base
   groundM: Float32Array;      // base elevation
-  source: Uint8Array;         // 0 osm_height, 1 osm_levels, 2 overture, 3 estimated
+  source: Uint8Array;         // 0 osm_height, 1 osm_levels, 2 overture, 3 estimated, 4 satellite_ml
   ringCount: Uint16Array;     // rings per building (ring 0 exterior, rest holes)
   ringVerts: Uint16Array;     // vertices per ring
   xy: Float32Array;           // metres relative to the chunk origin (east, north), unclosed rings
@@ -56,7 +58,7 @@ export function decodeBuildings(buf: ArrayBuffer, expect: BuildingsExpect = {}):
   let rc = 0;
   for (let i = 0; i < nB; i++) {
     if (ringCount[i] < 1) bad("ringCount", `building ${i} has no ring`);
-    if (source[i] > 3) bad("source", `building ${i} source ${source[i]}`);
+    if (source[i] > 4) bad("source", `building ${i} source ${source[i]}`);
     if (heightDm[i] > MAX_HEIGHT_DM) bad("heightDm", `building ${i} height ${heightDm[i] / 10} m`);
     rc += ringCount[i];
   }

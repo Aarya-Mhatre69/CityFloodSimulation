@@ -70,7 +70,8 @@ export async function loadManifest(id: string, base: string = import.meta.env.BA
   validateManifest(m);
   const q = m.build_date ? `?v=${encodeURIComponent(String(m.build_date))}` : ""; // cache-bust chunk URLs per build
   const b = m.buildings, shares: Record<string, number> | null = b.height_source_shares ?? null;
-  const est = shares && typeof shares.estimated === "number" ? shares.estimated : null;
+  // not measured = footprint-prior estimates plus satellite-ML estimates
+  const est = shares && typeof shares.estimated === "number" ? shares.estimated + (shares.satellite_ml ?? 0) : null;
   const cfg = cityModules[`../cities/${id}.json`] ?? {};
   const hm = m.height_model;
   return {

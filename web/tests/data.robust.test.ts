@@ -53,7 +53,7 @@ describe("CTB2 structural validation (C1)", () => {
   });
   it("ring with <3 vertices", () => { const b = ctb2(good()); const dv = new DataView(b); const oRV = a4(a4(a4(a4(32 + 4) + 4) + 2) + 4); dv.setUint16(oRV, 2, true); dv.setUint16(oRV + 2, 6, true); expect(field(() => decodeBuildings(b))).toBe("ringVerts"); });
   it("zero rings for a building", () => { const b = ctb2(good()); const dv = new DataView(b); const oRC = a4(a4(a4(32 + 4) + 4) + 2); dv.setUint16(oRC, 0, true); dv.setUint16(oRC + 2, 3, true); expect(field(() => decodeBuildings(b))).toBe("ringCount"); });
-  it("source > 3 and absurd height", () => {
+  it("source > 4 and absurd height", () => {
     expect(field(() => decodeBuildings(ctb2([{ h: 5, src: 9, rings: [sq(0, 0, 5)] }])))).toBe("source");
     expect(field(() => decodeBuildings(ctb2([{ h: 6000, rings: [sq(0, 0, 5)] }])))).toBe("heightDm");
   });

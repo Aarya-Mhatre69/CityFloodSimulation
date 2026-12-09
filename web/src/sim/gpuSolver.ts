@@ -16,12 +16,6 @@ bool inb(ivec2 p){ return p.x >= 0 && p.y >= 0 && p.x < uSize.x && p.y < uSize.y
 `;
 const VERT = "void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }";
 
-// Copies a depth field into the state (depth, drained 0, sea 0, peak = depth); used to show a loaded FloodResult.
-const LOAD_FRAG = /* glsl */ `
-${COMMON}
-uniform sampler2D tSrc;
-void main(){ ivec2 p = ivec2(gl_FragCoord.xy); float d = texelFetch(tTerr, p, 0).z > 0.5 ? 0.0 : max(texelFetch(tSrc, p, 0).x, 0.0); gl_FragColor = vec4(d, 0.0, 0.0, d); }`;
-
 const FLUX_FRAG = /* glsl */ `
 ${COMMON}
 uniform float uN2;
@@ -158,21 +152,6 @@ export class GpuSolver {
       r.setClearColor(cc, ca);
     });
     this.cur = 0; this.rainCumM = 0; this.initialM = 0; this.pending = null;
-  }
-
-  /** Replace the water with `depth` (w*h, metres; sea cells ignored). Resets counters; initialM keeps the mass check honest. */
-  loadDepth(depth: Float32Array) {
-    if (depth.length !== this.w * this.h) throw new Error(`loadDepth: expected ${this.w * this.h} values, got ${depth.length}`);
-    this.reset();
-    const n = this.w * this.h, rgba = new Float32Array(n * 4); let init = 0;
-    for (let k = 0; k < n; k++) { const d = this.grid.sea[k] ? 0 : Math.max(0, depth[k] || 0); rgba[k * 4] = d; init += d * this.grid.psi[k]; }
-    const src = new THREE.DataTexture(rgba, this.w, this.h, THREE.RGBAFormat, THREE.FloatType);
-    src.minFilter = src.magFilter = THREE.NearestFilter; src.needsUpdate = true;
-    const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: LOAD_FRAG, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
-      uniforms: { tSrc: { value: src }, tTerr: { value: this.terrTex }, tState: { value: null }, tFlux: { value: null }, uSize: { value: new THREE.Vector2(this.w, this.h) }, uDt: { value: 0 }, uDx: { value: this.dx }, uTide: { value: 0 } } });
-    this.withState(() => this.pass(mat, this.state[this.cur]));
-    mat.dispose(); src.dispose();
-    this.initialM = init;
   }
 
   /** One time step. rain and drain in m/s; dt in s. Order and arithmetic mirror CpuSolver.step. */

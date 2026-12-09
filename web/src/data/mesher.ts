@@ -1,7 +1,7 @@
 // Chunk mesher (pure, no worker globals so it is unit-testable): CTB2 decode -> earcut -> one merged indexed mesh per chunk.
 // World: x = east, y = up, z = -north (metres from city origin); x/z positions are relative to the chunk origin, y is absolute.
 import earcut from "earcut";
-import { decodeBuildings, SRC_ESTIMATED, type BuildingsExpect } from "./formats";
+import { decodeBuildings, isEstimatedSource, type BuildingsExpect } from "./formats";
 
 export interface MeshResult {
   id: string; count: number;
@@ -65,7 +65,7 @@ export function meshChunk(id: string, buf: ArrayBuffer, expect: BuildingsExpect 
     return p++;
   };
   for (let oi = 0; oi < order.length; oi++) {
-    const b = order[oi].b, H = Math.max(ch.heightM[b], MIN_HEIGHT_M), est = ch.source[b] === SRC_ESTIMATED ? 127 : 0;
+    const b = order[oi].b, H = Math.max(ch.heightM[b], MIN_HEIGHT_M), est = isEstimatedSource(ch.source[b]) ? 127 : 0;
     if (est) estimated++;
     curRank = oi / Math.max(1, order.length);
     const yTop = ch.groundM[b] + H, yBot = ch.groundM[b] - SKIRT;

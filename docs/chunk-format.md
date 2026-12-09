@@ -47,8 +47,9 @@ views on the decompressed buffer are always legal:
 | 6 | i16 | 2*nV | `coords`: interleaved `x,y` pairs, decimetres, see below |
 
 `heightSource`: `0 = osm_height` (OSM `height` tag), `1 = osm_levels` (OSM `building:levels` x metres per level),
-`2 = overture` (Overture `height` or `num_floors` x metres per level), `3 = estimated` (calibrated model from footprint, **not real data**: the UI
-must mark these). Priority when several exist: Overture `height` > OSM `height` > OSM levels > Overture `num_floors` > estimated.
+`2 = overture` (Overture `height` or `num_floors` x metres per level), `3 = estimated` (footprint-size prior or fitted model, **not real data**), `4 = satellite_ml` (Google Open Buildings 2.5D
+Temporal height, a machine-learning estimate from Sentinel-2, **not a measurement**). The UI must mark 3 and 4 as not measured.
+Priority when several exist: Overture `height` > OSM `height` > OSM levels > Overture `num_floors` > satellite_ml > estimated.
 
 `coords`: vertices of each ring are consecutive, **unclosed** (last vertex is not repeated). Per ring the first vertex is absolute,
 relative to the chunk origin, in decimetres; each later vertex is a **delta** from the previous vertex (decimetres).
@@ -85,7 +86,7 @@ lowered under built-up pixels, see docs/pipeline.md), the same surface that `gro
   "grid": {"nx": 6, "ny": 8},
   "buildings": {
     "format": "CTB2", "unit_m": 0.1, "count": 0,
-    "height_source_enum": {"osm_height": 0, "osm_levels": 1, "overture": 2, "estimated": 3},
+    "height_source_enum": {"osm_height": 0, "osm_levels": 1, "overture": 2, "estimated": 3, "satellite_ml": 4},
     "height_source_counts": {}, "height_source_shares": {},
     "chunks": [{"cx": 0, "cy": 0, "n": 0, "rings": 0, "verts": 0,
                 "file": "buildings/0_0.bin", "file_br": "buildings/0_0.bin.br", "bytes_raw": 0, "bytes_br": 0}]
@@ -102,4 +103,4 @@ lowered under built-up pixels, see docs/pipeline.md), the same surface that `gro
 ```
 
 `buildings.chunks` lists only non-empty chunks; `terrain.chunks` lists the full grid. Paths are relative to the manifest. The UI must show
-`attribution.ui` and mark `height_source == 3` as estimated, quoting `height_source_shares.estimated`.
+`attribution.ui` and mark `height_source >= 3` as not measured, quoting `height_source_shares.estimated + height_source_shares.satellite_ml`.
