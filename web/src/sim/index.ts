@@ -12,6 +12,7 @@ import { createHud, type Hud } from "./hud";
 import { CLOUDBURST_TOTAL_MM, cflDt, DEFAULTS, FLOOD_THRESHOLD_M, MM_H, rainAt, type RainMode, type Scenario } from "./params";
 import { createRain, type RainHandle } from "./rainFx";
 import { RainAudio } from "./audio";
+import { loadAudioPrefs, saveSound, saveVolume } from "./audioPrefs";
 import { createWaterMesh, type WaterHandle } from "./waterMesh";
 import { applyWeather } from "./weather";
 
@@ -50,7 +51,7 @@ export function createFlood(deps: FloodDeps): FloodApi {
   const { renderer, scene } = deps;
   let tier = deps.tier;
   const scn: Scenario = { ...DEFAULTS };
-  let enabled = false, playing = true, timeScale = deps.timeScale ?? 120, soundOn = true, rainFxOn = true;
+  let enabled = false, playing = true, timeScale = deps.timeScale ?? 120, soundOn = loadAudioPrefs().sound, rainFxOn = true;
   let ready = false, building: Promise<void> | null = null, failed = "";
   let grid: SimGrid | null = null, solver: GpuSolver | null = null, water: WaterHandle | null = null, rain: RainHandle | null = null;
   let nBuildings = 0, buildFootprintMs = 0;
@@ -59,7 +60,7 @@ export function createFlood(deps: FloodDeps): FloodApi {
   let statsMeta = { rainCumM: 0, initialM: 0 };
   let lastStats = 0, lastHud = 0, stats: SimStats | null = null, statsMs = 0, stepCpuMs = 0, stepsLastFrame = 0, lastDt = 0;
   let stepsTotal = 0;
-  const audio = new RainAudio();
+  const audio = new RainAudio(); audio.setVolume(loadAudioPrefs().volume);
   const hud: Hud = createHud(deps.root, deps.btn, {
     onEnable: (on) => void api.setEnabled(on),
     onPlay: (p) => { playing = p; },
@@ -69,7 +70,8 @@ export function createFlood(deps: FloodDeps): FloodApi {
     onRain: (v) => { scn.rainMmH = v; }, onDrain: (v) => { scn.drainMmH = v; },
     onTide: (v) => { scn.tideM = v; applyTide(); },
     onRainFx: (on) => { rainFxOn = on; },
-    onSound: (on) => { soundOn = on; if (on) audio.start(); else audio.stop(); },
+    onSound: (on) => { soundOn = on; saveSound(on); if (on) audio.start(); else audio.stop(); },
+    onVolume: (v) => { audio.setVolume(v); saveVolume(v); },
   }, timeScale);
 
   const applyTide = () => { if (solver) solver.tide = scn.tideM; const p = deps.seaPlane(); if (p) p.position.y = enabled ? scn.tideM : 0; };

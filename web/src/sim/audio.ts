@@ -1,6 +1,9 @@
 // Procedural rain ambience (no audio assets): filtered noise whose level follows rain intensity, plus occasional distant thunder
 // in heavy rain. Created on first use, which must happen inside a user gesture (browser autoplay policy).
+import { DEFAULT_VOLUME, clampVolume } from "./audioPrefs";
+
 export class RainAudio {
+  private volume = DEFAULT_VOLUME; private running = false;
   private ctx?: AudioContext; private hiss?: GainNode; private rumble?: GainNode; private master?: GainNode;
   private nextThunder = 0;
 
@@ -21,9 +24,12 @@ export class RainAudio {
       this.rumble = ctx.createGain(); this.rumble.gain.value = 0; b.connect(lp).connect(this.rumble).connect(this.master); b.start();
     }
     void this.ctx!.resume();
-    this.master!.gain.setTargetAtTime(0.9, this.ctx!.currentTime, 0.15);
+    this.running = true;
+    this.master!.gain.setTargetAtTime(this.volume, this.ctx!.currentTime, 0.15);
   }
-  stop() { if (this.ctx && this.master) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1); }
+  stop() { this.running = false; if (this.ctx && this.master) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1); }
+  /** Master volume 0..1. Stored always; applied to the output only while the sound is on, so it never starts audio by itself. */
+  setVolume(v: number) { this.volume = clampVolume(v); if (this.running && this.ctx && this.master) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05); }
   /** level 0..1 from rain intensity */
   setLevel(level: number) {
     if (!this.ctx || !this.hiss || !this.rumble) return;
