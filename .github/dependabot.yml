@@ -11,6 +11,9 @@ updates:
   - package-ecosystem: pip
     directory: /pipeline
     schedule: { interval: monthly }
+    ignore:
+      # scipy 1.18+ needs Python 3.12; we still support 3.11, so keep the lower bound
+      - dependency-name: "scipy"
     open-pull-requests-limit: 3
   - package-ecosystem: github-actions
     directory: /
