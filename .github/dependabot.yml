@@ -15,6 +15,7 @@ updates:
       # scipy 1.18+ needs Python 3.12; we still support 3.11, so keep the lower bound
       - dependency-name: "scipy"
       - dependency-name: "rasterio"   # 1.5+ also needs Python 3.12
+      - dependency-name: "numpy"      # 2.5+ needs Python 3.12
     open-pull-requests-limit: 3
   - package-ecosystem: github-actions
     directory: /
