@@ -16,7 +16,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@types/earcut": "^3.0.0",
+    "@types/earcut": "^3.2.4",
     "@types/node": "^22.20.7",
     "@types/three": "^0.187.0",
     "puppeteer-core": "^26.1.0",

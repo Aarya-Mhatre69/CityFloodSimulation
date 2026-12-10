@@ -8,6 +8,9 @@ updates:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 3
+    groups:
+      all-updates:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /pipeline
     schedule: { interval: monthly }
@@ -17,6 +20,12 @@ updates:
       - dependency-name: "rasterio"   # 1.5+ also needs Python 3.12
       - dependency-name: "numpy"      # 2.5+ needs Python 3.12
     open-pull-requests-limit: 3
+    groups:
+      all-updates:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups:
+      all-updates:
+        patterns: ["*"]
