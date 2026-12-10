@@ -107,7 +107,7 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
 
   const setOpen = (o: boolean) => { panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); if (o && innerWidth <= 720) { document.getElementById("panel")?.classList.remove("open"); document.getElementById("menuBtn")?.setAttribute("aria-expanded", "false"); } };
   btn.setAttribute("aria-controls", "floodPanel"); btn.setAttribute("aria-expanded", "false");
-  btn.onclick = () => setOpen(panel.hidden);
+  btn.onclick = () => setOpen(!!panel.hidden);
   addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Escape" && innerWidth <= 720 && !panel.hidden) setOpen(false); });
   setPlay(true);
 
