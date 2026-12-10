@@ -1,6 +1,7 @@
 // Flood scenario UI: built with safe DOM helpers (textContent only). The only fixed DOM it relies on is #floodBtn in index.html.
 import { DEFAULTS, DEPTH_STOPS, LIMITS, FLOOD_THRESHOLD_M, type RainMode } from "./params";
 import { el } from "../ui";
+import { loadAudioPrefs } from "./audioPrefs";
 
 export interface HudCallbacks {
   onEnable(on: boolean): void;
@@ -9,7 +10,7 @@ export interface HudCallbacks {
   onTimeScale(x: number): void;
   onMode(m: RainMode): void;
   onRain(v: number): void; onDrain(v: number): void; onTide(v: number): void;
-  onRainFx(on: boolean): void; onSound(on: boolean): void;
+  onRainFx(on: boolean): void; onSound(on: boolean): void; onVolume(v: number): void;
 }
 export interface Readouts {
   simTime: string; deep: string; rainNow: string; rainTotal: string; area: string; maxDepth: string; peak: string; mass: string; sim: string;
@@ -68,8 +69,10 @@ export function createHud(root: HTMLElement, btn: HTMLElement, cb: HudCallbacks,
   setMode(DEFAULTS.mode);
 
   const fx = el("div", undefined, "flood-fx");
-  const rainFx = chk("Rain streaks", cb.onRainFx, true), sound = chk("Rain sound", cb.onSound, true);
-  fx.append(rainFx.l, sound.l);
+  const prefs = loadAudioPrefs();
+  const rainFx = chk("Rain streaks", cb.onRainFx, true), sound = chk("Rain sound", cb.onSound, prefs.sound);
+  const vol = slider("floodVolume", "Rain volume", 0, 100, 5, Math.round(prefs.volume * 100), (v) => `${v}%`, (v) => cb.onVolume(v / 100));
+  fx.append(rainFx.l, sound.l, vol.row);
 
   const ro = el("dl", undefined, "flood-readouts"); ro.setAttribute("aria-live", "off");
   const cells: Record<string, HTMLElement> = {};
