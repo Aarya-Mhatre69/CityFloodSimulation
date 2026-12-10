@@ -13,12 +13,12 @@
   },
   "dependencies": {
     "earcut": "^3.0.0",
-    "three": "^0.170.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/earcut": "^3.0.0",
     "@types/node": "^22.20.7",
-    "@types/three": "^0.170.0",
+    "@types/three": "^0.187.0",
     "puppeteer-core": "^24.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
