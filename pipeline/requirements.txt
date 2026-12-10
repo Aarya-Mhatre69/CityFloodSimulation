@@ -7,5 +7,5 @@ rasterio>=1.5.2,<2
 affine>=2.4,<4
 brotli>=1.1,<2
 PyYAML>=6.0.4,<7
-requests>=2.31,<3
+requests>=2.34.2,<3
 overturemaps>=1.0,<2
