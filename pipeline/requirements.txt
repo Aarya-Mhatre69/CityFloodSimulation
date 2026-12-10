@@ -1,7 +1,7 @@
 # Python >= 3.11 (developed on 3.12). Lower bounds are the versions the shipped results were built with; upper bounds are the next major.
 numpy>=2.0,<3
 scipy>=1.13,<2
-shapely>=2.0,<3
+shapely>=2.2.0,<3
 pyarrow>=16,<25
 rasterio>=1.4,<2
 affine>=3.0.1,<4
